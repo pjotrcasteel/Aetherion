@@ -42,3 +42,16 @@ Source-backed examples and test inventory: [engine audit](../retrospective/P01-0
 | L18 | Isolated test modules already exist for several good patterns; their presence does not establish integration or runtime success. | Test actual composition, substitution and integrated scenarios; record real evidence. |
 
 No new architectural decisions are approved by this audit. No historical runtime tests executed.
+
+## P01.3 product and history additions
+
+See [product history](../retrospective/P01-03-PRODUCT-HISTORY.md).
+
+| ID | Observation | Prevention |
+| --- | --- | --- |
+| L19 | 9 Nov V1 experiment record explicitly permits HTML/JS for rapid standalone iteration, not production replacement; V2 expanded the browser path into game-facing candidate. | Explicit experiment exit/promotion decision; language gates before production. |
+| L20 | Closed-unmerged V1 Town and source-skin PRs were explicitly cancelled/archived; stale handover called merged PR 499 draft. | Record rejected decisions and reconcile actual Git metadata rather than resurrecting old work. |
+| L21 | V1 Fire-first design and V2 full-expedition correction prioritize actual player experience over laboratory scope. | First complete fun slice; separate content ambition and engine acceptance. |
+| L22 | Historical lighting acceptance was appearance-only with device gates deferred. | Explicit evidence tiers and residual limits; no implied full acceptance. |
+
+No new Aetherion product or technology decisions approved.
