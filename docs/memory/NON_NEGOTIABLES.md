@@ -1,0 +1,14 @@
+# Non-negotiables
+
+1. C# is the engine implementation foundation; do not substitute JavaScript for convenience. Final framework/runtime and presentation technology require validation and approval.
+2. Engines do not directly reference, invoke or depend on one another's implementation. All inter-engine coordination is mediated by the World Kernel via contracts.
+3. Each engine owns its state. No shared mutable world state; the Kernel is not a domain-logic dumping ground.
+4. Simulation and presentation are independent. Engines are independently testable and replaceable within their contracts.
+5. Keep the project isolated from unrelated work. Preserve V1/V2 as historical references; do not modify or reuse their runtime code by default.
+6. Favor correctness, simplicity, reproducible evidence, measurable performance and small complete changes over speed or volume.
+7. Do not leave completed PRs/issues open; do not close unresolved issues to make metrics look good.
+8. Persist owner intent, decisions, current state and handover. Never rely on chat memory.
+9. Do not change architecture, technology, scope or advance a preparation approval gate without explicit owner approval.
+10. No production implementation until preparation and architecture are approved.
+
+If a conflict arises, record it and resolve it with the owner before changing the affected boundary. These requirements may not be silently weakened by an AI.

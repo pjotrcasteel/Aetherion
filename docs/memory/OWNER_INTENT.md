@@ -1,0 +1,14 @@
+# Owner intent
+
+Confirmed through the project discussions, 2026-12-05:
+
+- V1 was a test; its concept is appealing. V2 was a first serious attempt. Its JavaScript implementation was a major mismatch. Prefer learning and starting fresh over repairing V2.
+- Aetherion is the new name and repository. WyrmForge no longer captures the full platform ambition.
+- One central organ controls and coordinates all engines. Engines are loosely coupled, have no knowledge of one another's implementations, and communicate through that central organ.
+- Proceed calmly. Discuss preparation phases together; implementation autonomy begins only within approved boundaries.
+- Complete each PR properly. Address discovered issues promptly rather than accumulating unfinished work. Keep the repository clean.
+- Cross-chat continuity is a first-class requirement: a new AI session must recover the project direction from durable repository records, not rely on remembered conversations.
+- This is a separate personal project. Do not bring other projects' terminology, requirements or technology choices into it.
+- Start by recording the project foundation, then undertake a full V1/V2 retrospective before implementation.
+
+The owner authorized P00 documentation setup in the newly created repository. No permission to start production coding or approve all candidate technologies is implied. Record further owner decisions here when received; preserve the rationale and date.
