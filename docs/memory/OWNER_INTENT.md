@@ -12,3 +12,5 @@ Confirmed through the project discussions, 2026-12-05:
 - Start by recording the project foundation, then undertake a full V1/V2 retrospective before implementation.
 
 The owner authorized P00 documentation setup in the newly created repository. No permission to start production coding or approve all candidate technologies is implied. Record further owner decisions here when received; preserve the rationale and date.
+
+- 2026-12-05: Owner explicitly authorized starting P01 after updating repository settings. Authorization covers retrospective work only; subsequent preparation phases remain gated.

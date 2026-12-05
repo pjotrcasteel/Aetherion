@@ -2,7 +2,7 @@
 
 Resolve in the relevant preparation phase, not by assumption.
 
-- P01: exact V1/V2 repositories, branches and revision baselines; original product requirements, what succeeded, what failed, what was never completed.
+- P01: baseline repositories and revisions are established in [P01.1](../retrospective/P01-01-BASELINE.md). Remaining: engine-by-engine findings, original product requirements, technology choice history, what succeeded/failed/remained incomplete, and evidence reconciliation.
 - P02: game vision, gameplay loop, platform targets, art direction and success criteria.
 - P03: identity details beyond the selected project name Aetherion.
 - P04: engine decomposition, contract ownership, tick scheduling, event/query semantics, data consistency, failure behavior, lifecycle and performance budgets.

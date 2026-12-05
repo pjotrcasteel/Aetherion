@@ -18,4 +18,4 @@ Aetherion proceeds deliberately. This is the single preparation sequence; detail
 
 Candidate implementation sequence: minimal Kernel + two test engines, diagnostic tooling and renderer feasibility, world foundation, early playable slice, living-world interactions, gameplay/intelligence, persistence/scale, presentation and release verification. Refine during P09; no authorization implied.
 
-Current authorized work: P00 only. See [current state](../memory/CURRENT_STATE.md) and live issue/PR records. P01 follows only after owner approval.
+Current authorized work: P01 retrospective (owner authorized 2026-12-05). P00 merged. See [P01.1 baseline and proposed remaining slices](../retrospective/P01-01-BASELINE.md), [current state](../memory/CURRENT_STATE.md) and live issue/PR records. P02 requires owner acceptance of P01.
