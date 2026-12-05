@@ -14,3 +14,5 @@ Confirmed through the project discussions, 2026-12-05:
 The owner authorized P00 documentation setup in the newly created repository. No permission to start production coding or approve all candidate technologies is implied. Record further owner decisions here when received; preserve the rationale and date.
 
 - 2026-12-05: Owner explicitly authorized starting P01 after updating repository settings. Authorization covers retrospective work only; subsequent preparation phases remain gated.
+
+- 2026-12-06: Owner requested continuation of P01 after P01.2. Complete remaining retrospective slices; P02 requires separate acceptance. Historical product decisions are not automatically new requirements.
