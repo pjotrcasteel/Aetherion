@@ -26,3 +26,19 @@ See [pinned baseline and detailed sources](../retrospective/P01-01-BASELINE.md).
 | L11 | V1 and V2 both contained valuable governance rules. | Verify actual adherence and evidence, not document presence alone. |
 
 Do not infer the original reasons for the JS choice without reviewing historical decisions. No current runtime or device test was run.
+
+## P01.2 engine audit additions
+
+Source-backed examples and test inventory: [engine audit](../retrospective/P01-02-ENGINE-AUDIT.md).
+
+| ID | Observation | Prevention candidate |
+| --- | --- | --- |
+| L12 | V1 terrain is a heightfield; V2 volumetric occupancy and micro-surfaces introduce different physical semantics. | Explicit geometry authority, distinguish unknown from empty and validate physical queries. |
+| L13 | V2 port commits before synchronous notifications; listener exceptions are recorded, not rolled back; fluids subscribe directly. | Kernel-mediated committed events and explicit recovery/resync policy, bounded delivery. |
+| L14 | Structural handoff directly clears/restores world cells; cluster physics imports handoff and actor. | Define ownership transfer and revision checks, conservation and cross-owner recovery. |
+| L15 | V2 horde constructs navigation/steering/spatial adapter and mixes waves, contacts and movement. V1 AgentRuntime has action request/results. | Preserve intent/execution separation and generic contracts. |
+| L16 | Camera and physical queries, object art and actor constants, rendering and lab shader helpers are coupled in representative modules. | Keep camera, material descriptors, physical data and renderer backend boundaries explicit. |
+| L17 | V1 has stable emitter snapshots, profile-driven animation and audio delta tests; V2 has distinct terrain and fluid saves. | Use stable identities, transient event vs snapshot semantics and consistent multi-owner checkpoints. |
+| L18 | Isolated test modules already exist for several good patterns; their presence does not establish integration or runtime success. | Test actual composition, substitution and integrated scenarios; record real evidence. |
+
+No new architectural decisions are approved by this audit. No historical runtime tests executed.

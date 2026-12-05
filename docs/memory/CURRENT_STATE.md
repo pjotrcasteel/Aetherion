@@ -1,7 +1,7 @@
 # Current state
 
-P00 foundation [PR #2](https://github.com/pjotrcasteel/Aetherion/pull/2) merged at 6a85819b3e74dfd8a99c77075504e5be262135bc; issue #1 closed. Owner authorized P01 on 2026-12-05. Auto-merge and automatic head branch deletion were verified enabled through repository settings; the old P00 branch was still present at P01 startup. No CI/independent review configured yet.
+P00 [PR #2](https://github.com/pjotrcasteel/Aetherion/pull/2) merged; P01.1 [PR #4](https://github.com/pjotrcasteel/Aetherion/pull/4) merged at a5e4f3d3f97fbe7c072c3599257751924140d97c, issue #3 closed. Owner authorized P01.2. Auto-merge and delete-on-merge enabled; old P00 branch still present at startup. No CI/independent review configured yet.
 
-P01.1 [issue #3](https://github.com/pjotrcasteel/Aetherion/issues/3): both historical main revisions pinned, tree inventories and representative source reviewed; [baseline report](../retrospective/P01-01-BASELINE.md) records evidence and limitations. Reconcile merge/issue status and current SHA via live GitHub. No production code, runtime tests or device measurements performed. Neither historical repository modified.
+P01.2 [issue #5](https://github.com/pjotrcasteel/Aetherion/issues/5): [engine responsibility audit](../retrospective/P01-02-ENGINE-AUDIT.md), representative source paths, coupling, test examples and unverified domains recorded for both pinned versions. Verify live merge and issue state. No runtime tests, exhaustive dependency graph or physical performance measurements performed. Neither historical repository modified.
 
-Next: P01.2 engine-by-engine source audit at the pinned revisions. P01 remains incomplete; P02 and implementation are not authorized. See [handover](HANDOVER.md).
+Next: P01.3 product and development history, then P01.4 evidence/synthesis. P01 incomplete; P02 and implementation are not authorized. See [handover](HANDOVER.md).

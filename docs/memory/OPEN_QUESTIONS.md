@@ -2,7 +2,7 @@
 
 Resolve in the relevant preparation phase, not by assumption.
 
-- P01: baseline repositories and revisions are established in [P01.1](../retrospective/P01-01-BASELINE.md). Remaining: engine-by-engine findings, original product requirements, technology choice history, what succeeded/failed/remained incomplete, and evidence reconciliation.
+- P01: baseline repositories and revisions are established in [P01.1](../retrospective/P01-01-BASELINE.md). Representative engine audit is in [P01.2](../retrospective/P01-02-ENGINE-AUDIT.md). Remaining: original product requirements, technology choice history, what succeeded/failed/remained incomplete, and evidence reconciliation. Detailed ownership granularity, delivery failure policy, structural transfer consistency and snapshot coordination are P04 questions.
 - P02: game vision, gameplay loop, platform targets, art direction and success criteria.
 - P03: identity details beyond the selected project name Aetherion.
 - P04: engine decomposition, contract ownership, tick scheduling, event/query semantics, data consistency, failure behavior, lifecycle and performance budgets.
