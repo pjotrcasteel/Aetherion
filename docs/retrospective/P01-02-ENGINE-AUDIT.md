@@ -66,7 +66,7 @@ Test inventory (existence only) also includes V2 world-generation-v2, hunt-cell-
 4. Distinguish transient events from current state snapshots. Publish committed facts; use bounded batches/read-only buffers for hot paths. Verify allocation/latency on representative hardware before selecting a mechanism.
 5. Keep world coordinates, units, material identity and collider shapes consistent across all contracts; make camera/projection one-way presentation concern.
 6. Establish lifecycle and stale-work rules across epoch, tick, revisions and cancellation; test replacement and missing optional engines using real composition, not only fake adapters.
-7. Do not automatically create one project per table row; domain ownership is a design constraint, not a mandate to build 19 independent engines. P04 decides granularity and dependency direction.
+7. Do not automatically create one project per table row; domain ownership is a design constraint, not a mandate to build 20 independent engines. P04 decides granularity and dependency direction.
 
 ## Limitations and next action
 
