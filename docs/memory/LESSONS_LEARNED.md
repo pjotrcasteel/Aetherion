@@ -55,3 +55,16 @@ See [product history](../retrospective/P01-03-PRODUCT-HISTORY.md).
 | L22 | Historical lighting acceptance was appearance-only with device gates deferred. | Explicit evidence tiers and residual limits; no implied full acceptance. |
 
 No new Aetherion product or technology decisions approved.
+
+## P01.4 evidence and synthesis additions
+
+See [retrospective synthesis](../retrospective/P01-04-EVIDENCE-AND-SYNTHESIS.md).
+
+| ID | Observation | Prevention |
+| --- | --- | --- |
+| L23 | Pinned V1 main validation and browser workflows failed; deployment cancelled. Earlier Fire PR had passing validation but failing browser smoke. | Exact SHA/trigger and required checks; no merging red required gates or claiming earlier success as current. |
+| L24 | Pinned V2 Pages validate/package/deploy succeeded; selected earlier lighting PR had failed desktop water longrun witness. | Distinguish scope and actual job outcomes; CI success is not hardware readiness. |
+| L25 | Historical terrain-only iPhone soak ended near 17 ms rolling p95 but omitted long frame intervals and had a telemetry gap; Android Firefox sustained ~24 FPS. | Full-session timing continuity, named hardware/browser and representative workload; do not infer thermal cause or transfer old targets. |
+| L26 | V1 synthetic painter visits reduced 37.5%, not a measured phone FPS gain; real visual acceptance rejected near-black scene. | Separate operation counts, real device frame/thermal evidence and owner visual/gameplay acceptance. |
+
+P01 retrospective deliverable ready for owner acceptance. No new product/architecture decisions; no executed tests or raw device verification during P01.
