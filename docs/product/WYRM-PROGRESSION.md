@@ -62,6 +62,10 @@ Use distinct meaningful reward opportunities rather than simply multiplying ordi
 
 Each archetype progresses independently. A legitimate victory in the preceding tier unlocks the next tier of the same archetype, without advancing another. Completed tiers remain replayable for materials. Tier V victory unlocks the future Endless Mode for that archetype. Only Fire Tier I is in first-playable scope; higher tiers and Endless remain deferred. Exact victory settlement timing and replay/first-clear reward rules remain open. No old balance or persistent-mode coupling inherited.
 
-## 7. Decisions still needed
+## 7. Essence Absorption (approved presentation direction)
+
+Every Wyrm victory has a mage Essence Absorption ritual with archetype/tier-specific randomized animation variants and increasing spectacle at higher tiers. Owner chose partial visual reward communication during absorption and complete confirmation in the result screen (option C). See [V08.10 product vision](PRODUCT-VISION.md). Cosmetic variation does not determine reward value, rarity or unlock eligibility. Exact animation repertoire and durable reward settlement remain open.
+
+## 8. Decisions still needed
 
 Exact growth factors and mapping of power to stats; per-tier mechanics and environment profiles; material catalog, reward economy and drop guarantees; exact victory/settlement boundary and replay reward rules; successful/voluntary exit and final reward settlement; deferred Endless and longer-expedition rules. Follow [product vision](PRODUCT-VISION.md) and approved phase boundaries. Do not inherit historical numerical balance or introduce a new implementation architecture here.
