@@ -18,3 +18,5 @@ The owner authorized P00 documentation setup in the newly created repository. No
 - 2026-12-06: Owner requested continuation of P01 after P01.2. Complete remaining retrospective slices; P02 requires separate acceptance. Historical product decisions are not automatically new requirements.
 
 - 2026-12-06: Owner explicitly requested starting P02 after receiving the completed P01 retrospective. This authorizes progression past the retrospective checkpoint into product-vision discussion, not automatic acceptance of historical product concepts or new proposed features. Record each subsequent approved product choice with its rationale.
+
+- 2026-12-06: V01 approved — owner chose B, Platform + Reference Game, in response to A (game first), B (independent reusable platform demonstrated by one concrete game), C (platform first). Preserve this balance; the reference game proves real engine cooperation. No first-game genre, art, target device, feature list or detailed architecture was approved by this choice.
