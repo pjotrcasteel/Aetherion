@@ -41,6 +41,10 @@ V08.33 approved: creatures have meaningful relationships independent of the play
 
 V08.34 approved: creature perception is species-specific; enemies do not automatically know the player's exact location. First playable includes Sight and Hearing, with Scent and Arcane Awareness deferred. Sight considers distance, occlusion and visibility; audible activity including spells, combat and terrain destruction may alert creatures according to their nature. Exact ranges, stimuli, response, propagation, memory and simulation limits remain open. No new roster, architecture or phase expansion. See [product vision](PRODUCT-VISION.md) for the approved direction and candidate acceptance. Exact creature-specific senses remain open.
 
+## Creature awareness and memory (V08.35 approved)
+
+V08.35 approved: creature-specific awareness and memory support investigation, pursuit, search based on last perceived information, possible warnings to other creatures, and natural disengagement or return to ordinary behavior. No omniscient tracking or artificial aggro boundary with immediate full HP restoration. Species-specific memory, pursuit limits, responses to route changes and territory matter. Awareness states are conceptual; exact transitions, durations, warning behavior, legitimate healing and encounter recovery remain open. No architecture or phase expansion. See [product vision](PRODUCT-VISION.md) for the approved direction and candidate acceptance. No specific AI architecture or fixed state machine is selected.
+
 ## Other recovered concepts (not first-slice expansion)
 
 | Region | Ordinary creatures | Special encounters |
