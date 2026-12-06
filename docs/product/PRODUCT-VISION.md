@@ -263,4 +263,6 @@ The owner proposes including a map generator in the first playable slice so each
 - The generator should preserve a recognizable forest-path entry and readable landscape progression on different maps. Avoid interpreting distance to the Wyrm as a mandated Euclidean-distance formula; meaningful route progression may better support branching. Confirm how backtracking, alternate paths and physical changes affect the experience later.
 - Candidate acceptance: across representative Fire Hunts, every starting area reads as a forest path, players perceive increasingly volcanic surroundings and reach the Wyrm via a coherent ascent. Test meaningful map variation and progression without prescribing identical layouts. Exact generation approach, metrics, elevation, route shape and asset selection remain open.
 
+The owner suggested WorldPainter and World Machine as research references for natural landscapes. See [terrain generation references](TERRAIN-GENERATION-REFERENCES.md) for documented concepts and candidate investigations. No generation algorithm, runtime terrain representation or dependency is selected.
+
 Next discussion: rare encounter role/placement, miniboss/Wyrm distinctions, spellcraft/reward depth, procedural scope and V08 acceptance. Consolidate P02 only after owner agreement. No P03, architecture, technology or production implementation authorized.
