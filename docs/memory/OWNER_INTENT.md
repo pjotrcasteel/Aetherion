@@ -38,3 +38,5 @@ The owner authorized P00 documentation setup in the newly created repository. No
 - 2026-12-06: V06 approved direction — option A, mobile-first; preferably a shareable playable GitHub Pages test version for the owner and other testers. The page must always simulate the mobile experience, including on desktop with keyboard and mouse. C# engine foundation remains binding; exact browser/native host technology, mobile orientation/device profiles, touch controls, deployment cadence and physical-device performance validation remain open.
 
 - 2026-12-06: V04/V06 orientation approved — owner chose A (portrait). Primary mobile game and its GitHub Pages mobile preview present portrait, with desktop keyboard/mouse support retained. Exact aspect ratios, safe areas, camera, HUD and landscape support remain open.
+
+- 2026-12-06: V05 approved direction — owner chose C (hybrid combat): automatic casting baseline, manual aiming/activation and environmental targeting. Spell cooldown must be clearly visible and understandable. Exact HUD, slots, targeting priorities, input mappings, auto/manual timing and cooldown values remain open.
