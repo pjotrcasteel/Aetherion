@@ -78,6 +78,10 @@ V08.28 approved (option C): hybrid boss encounters combine character progression
 
 V08.29–30 approved: hybrid boss phase transitions can depend on health, combat events and environmental conditions; Tier I stays relatively predictable, later tiers more dynamic. Ashfang has an aerial sequence: takeoff, fire breath across terrain, then a powerful landing attack aimed at the player with readable counterplay. Enemy attacks can cause real terrain damage, including normal, Elite, Rare (explicitly The Reliquary), miniboss (Bell Warden) and Wyrm encounters; especially powerful bosses reshape the battlefield. Effects depend on attack and terrain; preserve safe gates, reachable mandatory progression, fair readable counterplay and mobile performance. The Reliquary remains optional. Exact attack patterns, thresholds, terrain effects and balance remain open. No phase advancement. See [product vision](PRODUCT-VISION.md) for the approved direction and candidate acceptance.
 
-## 11. Decisions still needed
+## 11. Environmental combat synergy (V08.31 approved)
+
+V08.31 approved: environmental combat synergy uses one coherent physical world for players and enemies. Enemies can be affected by physical consequences of their own and other enemies' attacks, subject to resistances and physical properties; players can exploit these interactions. Preserve readable counterplay, safe gates, mandatory progression reachability and Wyrm-exclusive material provenance. Specific hazards, destruction effects, direct friendly-fire rules, kill/XP/loot attribution and performance limits remain open. No scope or phase expansion. See [product vision](PRODUCT-VISION.md).
+
+## 12. Decisions still needed
 
 Exact growth factors and mapping of power to stats; per-tier mechanics and environment profiles; material catalog, reward economy and drop guarantees; technical victory settlement/recovery and replay reward eligibility; technical lifecycle persistence/recovery (approved pause/resume, abandonment and gate banking in V08.12); deferred Endless and longer-expedition rules. Follow [product vision](PRODUCT-VISION.md) and approved phase boundaries. Do not inherit historical numerical balance or introduce a new implementation architecture here.
