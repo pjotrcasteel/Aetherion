@@ -68,4 +68,4 @@ Every Wyrm victory has a mage Essence Absorption ritual with archetype/tier-spec
 
 ## 8. Decisions still needed
 
-Exact growth factors and mapping of power to stats; per-tier mechanics and environment profiles; material catalog, reward economy and drop guarantees; technical victory settlement/recovery and replay reward eligibility; voluntary exit and pre-victory interruption; deferred Endless and longer-expedition rules. Follow [product vision](PRODUCT-VISION.md) and approved phase boundaries. Do not inherit historical numerical balance or introduce a new implementation architecture here.
+Exact growth factors and mapping of power to stats; per-tier mechanics and environment profiles; material catalog, reward economy and drop guarantees; technical victory settlement/recovery and replay reward eligibility; technical lifecycle persistence/recovery (approved pause/resume, abandonment and gate banking in V08.12); deferred Endless and longer-expedition rules. Follow [product vision](PRODUCT-VISION.md) and approved phase boundaries. Do not inherit historical numerical balance or introduce a new implementation architecture here.
