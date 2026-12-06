@@ -1,0 +1,47 @@
+# Main Spell, Research and Arcane Web progression
+
+Status: owner-approved concept continuity, 2026-12-06. Owner confirms upgrading the Main Spell through tier/level 5, gaining mutator capacity, researching mutators and integration with the existing skill-tree concept. The exact socket ladder requires clarification because current wording ("every tier can add a mutator") and the latest historical override differ. No runtime, old numerical balance or full endgame implementation adopted.
+
+## Historical sources
+
+- [V1 canonical magic and combat](https://github.com/pjotrcasteel/Wyrmforge/blob/2b401722164b2d34a0ee4388869d64555e1306c8/docs/canon/magic-and-combat.md), especially the 5 November override to signature capacity, sections 3.2 and 3.5, and six-school Arcane Web.
+- [V1 grand Arcane Web tiers](https://github.com/pjotrcasteel/Wyrmforge/blob/2b401722164b2d34a0ee4388869d64555e1306c8/docs/playtesting/2026-10-22-grand-arcane-web-tiers.md) and [mutation amplifier sockets](https://github.com/pjotrcasteel/Wyrmforge/blob/2b401722164b2d34a0ee4388869d64555e1306c8/docs/playtesting/2026-10-22-mutation-amplifier-sockets.md), historical design and implementation evidence, not proof of Aetherion behavior.
+- [V1 Arcane Nexus](https://github.com/pjotrcasteel/Wyrmforge/blob/2b401722164b2d34a0ee4388869d64555e1306c8/docs/design/arcane-nexus-v1.md) and [Spellcraft](https://github.com/pjotrcasteel/Wyrmforge/blob/2b401722164b2d34a0ee4388869d64555e1306c8/docs/design/spellcraft-v1.md), supporting historical research journey and UI notes.
+
+## Preserved product concept
+
+| Responsibility | Purpose | Does not grant |
+| --- | --- | --- |
+| Main Spell | One persistent signature/core per prepared archetype, upgrade through level 5 using secured materials; equip researched compatible mutators within unlocked capacity | Free mutation knowledge or extra independently castable spells |
+| Research | Discover and unlock specific mutators and their properties using found materials, knowledge and appropriate prerequisites | Automatic core levels, extra sockets or skill-tree points |
+| Arcane Web | Specialize through learned skill-tree nodes, including mutation-specific amplification of equipped mutators | Free research or extra Main Spell sockets |
+
+Mutators compose into one evolving spell, affecting attributes, behavior and appearance. Player intentionally equips compatible researched choices. Learning, capacity and equipment are distinct; empty sockets are legal. Preserve the prior accepted material rarity rules, Wyrm-only origin of exclusive materials, and pre-Hunt permanent configuration. Hunt Cards support the prepared magic and remain temporary; they cannot increase permanent core level, research mutators or unlock permanent slots. The separately craftable automatic defensive spell remains approved; do not assume it has the same five-slot ladder.
+
+## Socket ladder: historical evidence and explicit open choice
+
+The earlier 20 October 2026 rule was one socket per level. The 5 November owner override in canonical V1 replaced it with the following:
+
+| Signature level | Latest V1 capacity | Earlier V1 capacity |
+| --- | ---: | ---: |
+| 1 | 0 | 1 |
+| 2 | 1 | 2 |
+| 3 | 2 | 3 |
+| 4 | 3 | 4 |
+| 5 | 5 | 5 |
+
+Latest V1 starts with a usable unmodified Fireball, opens the first socket after the first paid upgrade, and opens two final sockets at level 5. The historical double-unlock capstone still required fresh-save balancing and owner signoff. The older 1–5 rule is explicitly superseded in V1; the current Aetherion owner wording could indicate returning to it. Do not silently adopt either as the new binding capacity ladder. Confirm choice. Five permanent levels, research-gated mutator capacity and a maximum five simultaneously equipped mutators are the intended concept; exact intermediate capacity is unresolved. Distinguish signature level, research tier, Wyrm/Hunt tier, mastery and temporary Hunt power. No automatic equivalence between a level-5 spell and a Tier-V Wyrm or mandatory exponential per-level stat formula.
+
+## Historical research and Web details to retain as design references
+
+- Arcane Nexus is one coherent destination for Main Spell, Research and Arcane Web; the historical centerpiece is the same evolving Fireball surrounded by five physical sockets. The old portrait UI and actual effect preview are useful references, not an accepted UI implementation.
+- Historical research uses secured specimens/materials, observations, experiments and knowledge; failures provide useful information or bounded progress. Viewing a sample should not silently consume it. Spending rare specimens requires explicit consent; known research is permanent. Re-equipping an unlocked compatible mutator does not require researching it again. Keep one coherent inventory, no duplicate wallets.
+- Historical Web is a six-sector interconnected specialization network, with general bonuses and conditional mutation enhancements. Learned conditional bonuses are dormant when their required spell/mutator is not equipped. An amplifier socket references an already equipped compatible mutation and strengthens that effect specifically; it neither grants the mutation nor adds a Main Spell slot. Example historical names: Crown of Ash for Detonation area; Heart of the Furnace for Scorched Earth duration. Their old multipliers, point caps, node costs, refund/school-switch rules and topology are not adopted here.
+- Historical V1 example composition: Meteor Heart, Detonation and Scorched Earth, if researched, equipped and compatible, produce a single evolved Fireball with a molten core, burst and persistent burning ground. Historical recipe trial first level upgrade spent one secured Ashfang Essence; later recipes used more Essences plus salvage. Exact old prices, names, effects and rarity ceilings require review, not automatic inheritance. Aetherion's five material rarities and gate-banking rules supersede incompatible historical rules.
+- Typed compatible combinations and explicit bounded effects are useful candidate safeguards. Do not silently ignore equipped mutations, allow unearned effects, recursively amplify triggers or misrepresent actual hit areas in cosmetic appearance. Technical contracts and implementation belong to later phases.
+
+## Candidate first-playable proof
+
+Fire signature, secured material reward, one meaningful core upgrade and slot unlock, research and equip a compatible mutator, demonstrate its actual attributes/behavior/appearance in a subsequent Hunt, and show a small meaningful Web specialization or conditional mutation amplifier. Include the already approved defensive spell. This is a proposed minimum demonstration, not an approval to implement all five levels, ten historical mutation targets, a full six-school Web, or higher Wyrm tiers in the first playable. Test that capacity alone does not grant knowledge, locked/unresearched/incompatible choices cannot be equipped, removing a mutation also removes conditional enhancement, research persists across ordinary Hunt endings and temporary cards cannot bypass permanent progression. Exact progression costs, capacity, point earning, research steps, first-playable breadth, active-school policy, upgrade curve, and acceptance remain open.
+
+Return to [product vision](PRODUCT-VISION.md) and [Wyrm progression](WYRM-PROGRESSION.md).
