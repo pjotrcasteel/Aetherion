@@ -1,0 +1,38 @@
+# Preserved WyrmForge creature concepts
+
+Status: owner-approved concept continuity, 2026-12-06. The owner explicitly wants existing mob concepts (e.g. The Hollowed and Ashling) retained, not newly invented substitutes. Historical names and broad roles below are recovered from pinned V1 documentation and catalog, not new enemy implementations or approval of every old mechanic. The historical runtime name is Hollow; the owner calls it The Hollowed. Keep that naming distinction until the final display name is agreed.
+
+Sources: [creatures and encounter ecology](https://github.com/pjotrcasteel/Wyrmforge/blob/2b401722164b2d34a0ee4388869d64555e1306c8/docs/canon/creatures-and-encounters.md), [enemy identities](https://github.com/pjotrcasteel/Wyrmforge/blob/2b401722164b2d34a0ee4388869d64555e1306c8/src/Wyrmforge.Domain/Combat/Enemies/EnemyKind.cs), [enemy catalog](https://github.com/pjotrcasteel/Wyrmforge/blob/2b401722164b2d34a0ee4388869d64555e1306c8/src/Wyrmforge.Domain/Combat/Enemies/EnemyCatalog.cs), [Ashling design brief](https://github.com/pjotrcasteel/Wyrmforge/blob/2b401722164b2d34a0ee4388869d64555e1306c8/art/source/enemies/ashling/design-brief.md), [Hollow design brief](https://github.com/pjotrcasteel/Wyrmforge/blob/2b401722164b2d34a0ee4388869d64555e1306c8/art/source/enemies/hollow/rigged-poc/design-brief.md). Historical code and assets remain unchanged.
+
+## Fire roster (first region)
+
+| Concept | Historical role |
+| --- | --- |
+| The Hollowed (historical Hollow) | Direct shambling pressure |
+| Ashling | Fast, fragile swarm creature |
+| Mire Hound | Flanking and pouncing ambusher |
+| Penitent | Heavy shield-bearing guardian |
+| Ash Slinger | Ranged ember artillery |
+| Ash Priest | Support, healing and Ashling revival |
+| Drowned Wraith | Submerged ambusher in suitable habitats |
+| The Reliquary | Hidden unique Rare encounter |
+| Bell Warden | Named pre-lair miniboss |
+| Ashfang | Fire Wyrm |
+
+The Reliquary, Bell Warden and Ashfang are the existing named Fire encounter concepts, not newly proposed monsters. Their broad identities are retained; precise first-playable inclusion, mechanics and balance must be reconciled with V08 rather than automatically carrying over historical arena rules. The Rare is not guaranteed in every Hunt. The approved single safe gate precedes the miniboss and Wyrm.
+
+## Other recovered concepts (not first-slice expansion)
+
+| Region | Ordinary creatures | Special encounters |
+| --- | --- | --- |
+| Frost | Frostling Packling, Shardcaster, Whitefang Stalker, Cairn Sentinel, Hoarfrost Cantor, Mirror Wisp | Reliquary of Glass (Rare), Bell of Winter (pre-lair set piece), Rimeclaw (Wyrm) |
+
+The historical ecology also names Stormcoil and Voidweaver as Wyrms. This is a bounded recovery from the pinned canon and typed catalog, not an exhaustive audit of every past concept, draft or asset. Preserve other established concepts when recovered; do not invent missing roster entries. Ritual wards and false images (Reliquary Ward, Mirror Double, Crystal Ward, Glass False Form) are not ordinary creatures.
+
+## Elite and asset rules
+
+- Every normal mob is eligible to have an Elite variant. Use the same base model initially; subtle increased size or glow are allowed examples of visual distinction. No separate Elite art set required at first. The exact visual treatment, stats, modifiers, spawn probabilities and rewards remain open.
+- Preserve creature concepts and recognizable identities. The owner judges historical animations inadequate and wants all of them redone over time. Existing assets may be considered temporary references/placeholders, not final approved art. Asset reuse, compatibility, provenance and licenses still require review. No old runtime code, numeric IDs, sprite pipeline or balance values adopted.
+- Candidate future art acceptance: readable silhouettes on a portrait screen, grounded movement, attack anticipation and impact aligned with simulation timing, coherent hit reactions and death; Elite status recognizable without relying solely on color. Final animation production and asset selection follow later approved phases.
+
+Return to [product vision](PRODUCT-VISION.md). No architecture, implementation, full first-playable roster count or boss mechanics approved by this note.
