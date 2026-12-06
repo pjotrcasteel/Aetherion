@@ -1,6 +1,6 @@
 # P02.1 — Product vision proposal
 
-Status: PARTIALLY APPROVED — owner approved V01 and V02 direction on 2026-12-06, plus material-driven archetype spellcraft outside Hunts, rarity properties, advanced hybrid magic and cumulative multi-pick Hunt cards under V07. V03 partially approved (hybrid world, archetype-region selection before Hunts, branching Hunts with an open-world appearance, safe gates, exploration and consequential resource gathering); gate UX prioritizes cards before the material overview, and gates permanently secure gathered materials; death loses only unbanked loot and temporary Hunt Cards; V06 mobile-first and GitHub Pages playtest direction approved; portrait primary orientation approved under V04/V06; V05 hybrid combat with clearly visible spell cooldowns approved; remaining V03/V04, detailed V05–V07 and V08 remain open. No engine decomposition, runtime or renderer technology is approved. The owner authorized entry into P02; all existing [non-negotiables](../memory/NON_NEGOTIABLES.md) remain binding. Historical inspiration and limitations are in the [P01 synthesis](../retrospective/P01-04-EVIDENCE-AND-SYNTHESIS.md) and [product history](../retrospective/P01-03-PRODUCT-HISTORY.md).
+Status: PARTIALLY APPROVED — owner approved V01 and V02 direction on 2026-12-06, plus material-driven archetype spellcraft outside Hunts, rarity properties, advanced hybrid magic and cumulative multi-pick Hunt cards under V07. V03 partially approved (hybrid world, archetype-region selection before Hunts, branching Hunts with an open-world appearance, safe gates, exploration and consequential resource gathering); gate UX prioritizes cards before the material overview, and gates permanently secure gathered materials; death loses only unbanked loot and temporary Hunt Cards; V06 mobile-first and GitHub Pages playtest direction approved; portrait primary orientation approved under V04/V06; V05 hybrid combat with clearly visible spell cooldowns approved; V04 isometric 2.5D pixel-art direction approved; V08 complete first Hunt through a rare, miniboss and final Wyrm with one gate before miniboss and Wyrm approved as scope direction; detailed V03–V08 decisions and final P02 acceptance remain open. No engine decomposition, runtime or renderer technology is approved. The owner authorized entry into P02; all existing [non-negotiables](../memory/NON_NEGOTIABLES.md) remain binding. Historical inspiration and limitations are in the [P01 synthesis](../retrospective/P01-04-EVIDENCE-AND-SYNTHESIS.md) and [product history](../retrospective/P01-03-PRODUCT-HISTORY.md).
 
 ## Proposed north star
 
@@ -33,9 +33,9 @@ Example player loop:
 
 Illustrative moment: an obstacle blocks a route to a ruined crossing. The player can take an alternate path or break destructible material. That change affects physical traversal, possible water flow and enemy path choice if those systems are in scope. Light, sound and effects reflect actual outcomes. The interaction must be useful to the player, not a feature checklist. Mandatory objectives remain completable under documented rules. The world need not simulate every possible reaction, every object or every unloaded region.
 
-## First playable proof (proposed, not implementation milestone approval)
+## First playable proof (owner scope direction; detailed design proposed, not implementation authorization)
 
-A small complete expedition in one coherent environment: start, movement and exploration, one objective with at least two viable approaches, one understandable ability, one enemy behavior, one meaningful world interaction with actual physical consequences, completion/failure, and restart or return. Use temporary art until the gameplay works; a representative visual/readability slice is still required before claiming product quality. An isolated world demo is not this proof.
+The first playable proof must cover a complete small Hunt through the final Wyrm, including a rare and a miniboss, with one safe gate before the miniboss and Wyrm (owner direction). Interpret 'the rare' as a rare enemy/encounter for discussion; confirm its exact role. A compact end-to-end progression loop, not an isolated engine demo or a Hunt ending at the gate, is required. Proposed content: one coherent archetype-associated region, branching exploration, normal combat, meaningful harvesting/destruction, material-driven spell customization, hybrid combat and readable cooldown, gate card picks and loot security, miniboss, Wyrm, outcome and return/retry. Exact content counts and acceptance remain for owner discussion in V08. Temporary art may support early work; representative isometric pixel-art presentation and mobile readability are required before claiming product quality.
 
 Proposed acceptance questions:
 - Can a new player understand what to do and how to move without developer assistance?
@@ -54,11 +54,11 @@ No fixed map dimensions, enemy count, session duration, frame rate or exact cont
 | V01 | Platform vs product | **APPROVED — B: Platform + Reference Game (2026-12-06)** | Independent reusable engines proven in one concrete game; avoid both game-specific engine lock-in and years of speculative platform-only development. |
 | V02 | First game | **APPROVED DIRECTION — WyrmForge; central magic creation and experimentation; satisfying power growth and earned victories** | Exact lore, combat mechanics, genre label and old canon remain open. |
 | V03 | World | **PARTIALLY APPROVED — C: hybrid world; B branching Hunt structure with C open-expedition appearance; select archetype-associated region before Hunt, find matching materials; safe gates and consequential gathering** | Detailed region layout/counts, route rules, transitions, reset/generation semantics, persistent-mode scope, gathering and gate safety rules remain open. |
-| V04 | Visual identity | **PARTIALLY APPROVED — portrait primary orientation**; explore readable 2.5D stylized presentation with physically 3D world where useful | Camera, art direction, aspect ratios and optional landscape support remain open; no renderer selection. |
+| V04 | Visual identity | **APPROVED DIRECTION — C: isometric 2.5D pixel art, physically 3D world, portrait primary orientation** | Exact projection/camera settings, assets and licenses, palette, aspect ratios and optional landscape support remain open; no renderer selection. |
 | V05 | Controls | **APPROVED DIRECTION — C: automatic casting with manual aiming/casting and deliberate environmental targeting; clearly visible spell cooldowns** | Exact spell slots, targeting priority, cooldown timing, input mappings, auto/manual interaction and HUD treatment remain open. |
 | V06 | Platforms | **APPROVED DIRECTION — A: mobile-first; shareable GitHub Pages playable preview always presents portrait mobile game layout, including desktop keyboard/mouse input** | Exact mobile OS support, viewport profiles, optional landscape support, touch controls, browser host/build feasibility, performance targets and delivery cadence remain open. |
 | V07 | Progression | **PARTIALLY APPROVED — material-driven archetype spellcraft outside Hunts; choose/acquire 2–3 smaller stackable cards per gate, sequentially one of three offers per round; cards support, not replace, crafted magic; only Epic/Legendary materials have special properties; advanced cross-archetype combinations** | Criteria for two vs three rounds, duplicate/offer rules, stacking balance, recipes, rarity rates, exact banking timing, successful/voluntary exit rules, hybrid unlock criteria and alchemy remain open. Death consequences and gate loot security are approved below. |
-| V08 | First proof / non-goals | Small coherent single-player slice before expansive content | Different scope only by explicit owner decision. |
+| V08 | First proof / non-goals | **PARTIALLY APPROVED — complete first Hunt through rare, miniboss and final Wyrm; one safe gate before miniboss and Wyrm** | Confirm rare encounter role, first archetype/region, spellcraft depth, content counts, boss mechanics, completion rewards and acceptance; no implementation authorization. |
 
 ## Proposed non-goals for first proof
 
@@ -203,4 +203,37 @@ Owner selected A (portrait) in the explicit portrait-versus-landscape discussion
 - Derive cooldown display from authoritative simulation state; do not run a separate UI timer as a competing source of truth. This is a candidate verification principle consistent with the accepted simulation/presentation boundary, not a new engine contract or implementation choice.
 - Verify that cooldown feedback matches actual availability, is readable during heavy effects, and that environmental targeting works without an enemy. Exact cooldown values, balance, device performance and acceptance thresholds remain later work.
 
-Next discussion: remaining V04 visual identity, then V08 first playable scope and P02 consolidation. Detailed route/world rules, successful/voluntary exit and persistent-mode adaptations remain open. No P03, architecture, technology or production implementation authorized.
+## V04 — isometric 2.5D pixel art (owner decision)
+
+The owner chose option C with the isometric variant, citing available free content and easier visual communication of depth. Maintain the earlier portrait mobile-first direction, a genuinely spatial/physical world and a readable pixel-art presentation. Isometric presentation is a visual direction, not a selected renderer, projection math, engine framework or mandatory asset pack. Free assets are a candidate for efficient prototyping; verify each license and suitability before use. Exact art identity, lighting style, asset sources and camera details remain open.
+
+## V08 — complete first playable Hunt (owner scope direction)
+
+The owner wants the first slice to reach the Wyrm and contain all principal encounter elements, explicitly the rare and miniboss, with one gate before proceeding to the miniboss and Wyrm. Do not truncate the first playable at the gate or replace the Wyrm with a miniboss. The owner wants to define the details together. The term "rare" is interpreted for discussion as a rare enemy or encounter; precise role and mandatory/optional status are not confirmed.
+
+### Candidate first Hunt — discussion draft
+
+| Stage | Candidate playable experience |
+| --- | --- |
+| Preparation | Select one representative archetype-region and prepare/customize a spell using a small material inventory. |
+| Exploration and normal combat | Traverse a coherent isometric landscape, discover at least two meaningful routes, fight ordinary enemies and collect mundane and region-associated magical materials. |
+| Rare encounter | Include one recognizable rare encounter; proposal: a distinct optional challenge with a worthwhile material opportunity, not merely a larger health bar. |
+| Safe gate | Exactly one progression gate before miniboss and Wyrm; two or three sequential one-of-three card picks, cards visually primary, collected loot shown and permanently secured. |
+| Miniboss | A distinct encounter that tests movement, cooldown awareness and the strengthened build. |
+| Wyrm | A real final encounter, with readable attacks and an achievable win condition. Do not assume flight, complex phases or a particular species. |
+| Result and next Hunt | Win or die, apply loot security and temporary-card rules, return to preparation and use materials for a meaningful spellcraft improvement, then start another Hunt. Final-success reward settlement and voluntary exit are still open. |
+
+Proposed minimal breadth: one region/archetype, one configurable spell family with a meaningful material-earned change, common gathering and region-specific resources, one example of a special Epic/Legendary property if feasible and accepted, ordinary enemies, one rare encounter, one miniboss and one Wyrm, one consequential physical interaction, branching route choice, one gate, readable cooldowns and hybrid control, portrait isometric presentation and shareable GitHub Pages playtest subject to P05 feasibility. These counts and the example special-property depth are proposals, not approved implementation scope. No requirement for six complete schools, all hybrid combinations, alchemy, a full persistent-world mode, a vast world or comprehensive ecosystem simulation in this first proof. Deferred does not mean rejected.
+
+### Candidate acceptance evidence — discussion draft
+
+- A new tester can enter the chosen region, explore, understand the controls and complete the full Hunt without debug commands.
+- At least one resource can be collected through exploration and one through meaningful world alteration; physical state and rewards agree.
+- The rare, miniboss and Wyrm are recognizable, distinct encounters; the Wyrm is the final challenge.
+- The one safe gate provides exactly the intended number of sequential card selections, meaningful cumulative buffs, and secure material retention; repeat interaction does not duplicate rewards.
+- Death after the gate preserves secured resources and crafted magic, loses unbanked loot and Hunt Cards; demonstrate failure and successful retry. Agree successful settlement before implementation.
+- A material-earned spell change is observable in a subsequent Hunt; temporary card power does not overwrite that authored spell identity.
+- Controls, actual cooldown feedback and the isometric portrait view remain readable during representative combat. Browser preview supports keyboard/mouse; physical mobile validation remains required. Performance budgets follow P05/P08.
+- Owner/tester feedback on combat satisfaction, exploration, pacing and replay motivation is recorded alongside reproducible correctness evidence. Numerical balance, target session duration and thresholds are not selected here.
+
+Next discussion: confirm the first archetype and region, then rare encounter placement/role, miniboss/Wyrm distinction, minimal spellcraft and reward depth, and V08 acceptance. Keep approved decisions distinct from these candidate details. Consolidate P02 only after owner agreement; no P03, architecture, technology or production implementation authorized.
