@@ -1,0 +1,63 @@
+# Exponential Wyrm progression
+
+Status: owner-approved exponential progression direction, 2026-12-06. This document elaborates V07/V08.7. Exact mathematical calibration, encounter mechanics and economy numbers remain proposals pending balancing and approval. Product design only; no runtime architecture, implementation or phase advancement authorized.
+
+## 1. Binding product rules
+
+- Every archetype has five Wyrm tiers. Tier I is already formidable; Tier V is the pinnacle of that archetype's power.
+- Progression is exponential, not linear. Successive tiers must represent increasingly large power differences, rather than equal additive increments. Do not equate this with exponential growth of every individual stat.
+- Higher tiers must be qualitatively different encounters as well as stronger ones: increasingly demanding mechanics, stronger archetype expression, meaningful world interaction and mastery requirements. Do not substitute inflated health pools for engaging combat.
+- Wyrm-exclusive materials originate only from Wyrms. Reward progression must make higher-tier victories disproportionately valuable through a combination of material value and new spellcraft opportunities. This does not mandate exponential item counts, drop probabilities or special-property strength.
+- Preserve permanent crafted magic, supporting temporary Hunt Cards, preconfigured automatic defensive spell activation, readable cooldowns and coherent physical gameplay. Do not make mandatory content depend on an extremely unlikely reward or force one particular build without a separately approved design.
+- Keep the 15–25 minute first-Hunt target and single safe gate before Bell Warden and Ashfang. Higher-tier extended expeditions with safe points and eventual Endless Mode remain deferred. No first-slice expansion.
+
+## 2. Quantitative reference curve (provisional)
+
+Let t be the integer Wyrm tier, 1 through 5. Let P(t) = g^(t-1), with g > 1, normalized to Tier I = 1. Use g = 2 as the initial illustrative design reference, not a shipping balance constant.
+
+| Tier | Relative power index | Increment over preceding tier | Intended experience |
+| --- | ---: | ---: | --- |
+| I | 1 | — | Strong introductory Wyrm; learn readable mechanics and counterplay |
+| II | 2 | 1 | Substantial increase in pressure; additional demands |
+| III | 4 | 2 | Significant leap; combined mechanics and build mastery |
+| IV | 8 | 4 | Endgame challenge; powerful environmental and combat pressure |
+| V | 16 | 8 | Pinnacle of the archetype; exceptional mastery and spectacle |
+
+The index is a reference for overall encounter power and challenge design, not a measured unit of difficulty. Neither doubling every stat nor multiplying independent scaling factors is required. Calibrate per-archetype strength, HP, impact, timing, recovery, pressure and available counterplay jointly. Increasing index does not establish a mathematically measured difficulty ratio. Exact growth factor and any mapping from index to gameplay parameters remain open. No hardcoded linear interpolation, automatic conversion to tier rarity, or exponential world size, simulation load or fight duration implied.
+
+## 3. Encounter evolution (candidate design rubric)
+
+| Tier | Mechanics and pressure | Archetype influence | Mastery objective |
+| --- | --- | --- | --- |
+| I | Clear telegraphs, limited combinations, punish windows | Strong local signature environment | Movement, offensive casting, defensive preparation |
+| II | Additional attack patterns and spatial pressure | More pronounced regional hazards | Adapt positioning and cooldown use |
+| III | Combined patterns and meaningful interactions | More extensive archetype-driven world changes | Build synergy and anticipation |
+| IV | Demanding combinations and tighter but fair recovery windows | Extreme regional transformation | Sustained control and advanced crafted magic |
+| V | Distinct pinnacle encounter with layered, readable challenges | Maximum thematic expression within bounded simulation | Mastery of the archetype, movement, build and adaptation |
+
+These are capability targets, not a commitment to a specific attack, add wave, phase count, flight mechanic, terrain hazard or numerical threshold. Existing creature concepts remain authoritative product identities. Every mandatory attack must have intelligible counterplay; higher tiers must not rely on arbitrary unavoidable damage, hidden stat inflation, misleading telegraphs or screen clutter. Mobile readability, physical correctness and measured performance remain non-negotiable. Safe gates remain safe, and destructive effects must not accidentally make mandatory progression impossible.
+
+## 4. Reward evolution (candidate design rubric)
+
+| Tier | Wyrm-exclusive reward purpose |
+| --- | --- |
+| I | First legitimate Wyrm materials; meaningful early permanent crafting possibilities |
+| II | Distinct advanced ingredients and more valuable customization options |
+| III | Significant spellcraft capabilities and stronger combinations |
+| IV | Rare build-defining opportunities |
+| V | Pinnacle materials and high-end mastery rewards |
+
+Use distinct meaningful reward opportunities rather than simply multiplying ordinary material quantities. If a numerical reward-value budget is later introduced, use an exponential reference R(t) = R(1) * r^(t-1), r > 1, calibrated independently of the power index. No factor r or economic unit is selected. Reward value must be evaluated against expected acquisition effort, recipe costs, duplicates, tier-specific exclusivity, replay motivation and player power. No direct conversion of reward value into drop count or rarity. Common/Uncommon/Rare remain grind materials; only Epic/Legendary may have special inherent properties. Wyrm-exclusive source is separate from rarity and does not guarantee a special property. Exact material identities, guaranteed versus chance-based drops, first-clear rewards, source rules and settlement remain open. Do not leak exclusive materials into ordinary gathering or non-Wyrm drop tables.
+
+## 5. Balancing and verification candidates
+
+- Validate that configured power reference values increase with a constant ratio greater than one and increasingly large absolute differences. Use the provisional 1/2/4/8/16 series only in design examples until tuning is approved.
+- Assess each tier with representative intended-progression builds and multiple player skill levels, not an overpowered test build. Record defeat/clear rates, active fight time, damage and avoidance, recovery opportunities, mechanic comprehension, defensive trigger effectiveness and spellcraft diversity. Establish acceptance thresholds in later phases.
+- Compare adjacent tiers in reproducible scenarios. Verify that higher tiers introduce meaningful challenge differences, not just larger health bars or unavoidable damage. Distinguish observed playtest results from nominal indices.
+- Check material provenance, eligibility, no duplicate payout, and legitimate settlement; evaluate expected crafting effort and reward value. Prevent reward inflation and mandatory rare-drop progression bottlenecks.
+- Measure representative mobile performance, visual readability and world-interaction correctness. Bound runtime work independently of the exponential power curve. Tier V must not require sixteen times the active entities, particles, memory, or world size.
+- First playable proposal remains Fire Tier I with the already agreed complete Hunt and spellcraft scope. Only validate actual available content; do not claim Tiers II–V implemented or tested based on this design.
+
+## 6. Decisions still needed
+
+Exact growth factors and mapping of power to stats; per-tier mechanics and environment profiles; material catalog, reward economy and drop guarantees; independent per-archetype tier unlocks and Fire Tier I first-playable confirmation; successful/voluntary exit and final reward settlement; deferred Endless and longer-expedition rules. Follow [product vision](PRODUCT-VISION.md) and approved phase boundaries. Do not inherit historical numerical balance or introduce a new implementation architecture here.
