@@ -56,8 +56,12 @@ Use distinct meaningful reward opportunities rather than simply multiplying ordi
 - Compare adjacent tiers in reproducible scenarios. Verify that higher tiers introduce meaningful challenge differences, not just larger health bars or unavoidable damage. Distinguish observed playtest results from nominal indices.
 - Check material provenance, eligibility, no duplicate payout, and legitimate settlement; evaluate expected crafting effort and reward value. Prevent reward inflation and mandatory rare-drop progression bottlenecks.
 - Measure representative mobile performance, visual readability and world-interaction correctness. Bound runtime work independently of the exponential power curve. Tier V must not require sixteen times the active entities, particles, memory, or world size.
-- First playable proposal remains Fire Tier I with the already agreed complete Hunt and spellcraft scope. Only validate actual available content; do not claim Tiers II–V implemented or tested based on this design.
+- Approved first playable remains Fire Tier I with the already agreed complete Hunt and spellcraft scope. Only validate actual available content; do not claim Tiers II–V implemented or tested based on this design.
 
-## 6. Decisions still needed
+## 6. Approved tier unlocks and replay (2026-12-06)
 
-Exact growth factors and mapping of power to stats; per-tier mechanics and environment profiles; material catalog, reward economy and drop guarantees; independent per-archetype tier unlocks and Fire Tier I first-playable confirmation; successful/voluntary exit and final reward settlement; deferred Endless and longer-expedition rules. Follow [product vision](PRODUCT-VISION.md) and approved phase boundaries. Do not inherit historical numerical balance or introduce a new implementation architecture here.
+Each archetype progresses independently. A legitimate victory in the preceding tier unlocks the next tier of the same archetype, without advancing another. Completed tiers remain replayable for materials. Tier V victory unlocks the future Endless Mode for that archetype. Only Fire Tier I is in first-playable scope; higher tiers and Endless remain deferred. Exact victory settlement timing and replay/first-clear reward rules remain open. No old balance or persistent-mode coupling inherited.
+
+## 7. Decisions still needed
+
+Exact growth factors and mapping of power to stats; per-tier mechanics and environment profiles; material catalog, reward economy and drop guarantees; exact victory/settlement boundary and replay reward rules; successful/voluntary exit and final reward settlement; deferred Endless and longer-expedition rules. Follow [product vision](PRODUCT-VISION.md) and approved phase boundaries. Do not inherit historical numerical balance or introduce a new implementation architecture here.
