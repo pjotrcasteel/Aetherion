@@ -1,6 +1,6 @@
 # Terrain generation references — research note
 
-Status: owner-suggested research direction, 2026-12-06. Public documentation inspected; no source-code audit, hands-on tool experiment, dependency selection or implementation approval.
+Status: owner-suggested research direction, 2026-12-06; reaffirmed as high-priority research for approved V08.37 hybrid procedural world generation. Public documentation inspected; no source-code audit, hands-on tool experiment, dependency selection or implementation approval.
 
 ## WorldPainter
 
@@ -14,9 +14,13 @@ Candidate lesson: separate designer intent (landforms, paths, landmark locations
 
 Candidate lesson: build a coherent large-scale landform, add varied relief, then use selective weathering and terrain-derived distributions to make slopes, ridges and valleys read naturally. Place vegetation and resources according to environmental conditions, not independent uniform randomness. Evaluate erosion cost; simplified or offline-derived patterns may be preferable for mobile runtime generation.
 
+## Approved product direction (V08.37)
+
+V08.37 approved with explicit owner priority: hybrid procedural world generation is a core product quality. Natural landforms, vegetation, geologically coherent resources, creature habitats and branching Hunt routes vary procedurally; authored building blocks give ruins, landmarks and boss arenas recognizable identity with variable placement or terrain. First playable Fire Hunt preserves forest entry, increasing volcanic influence, safe gate, mandatory Bell Warden before Ashfang, optional The Reliquary and guaranteed required reachability. WorldPainter and World Machine are explicit high-priority research references for P04/P05. Exact feature depth, algorithms, representation, parameters and performance thresholds remain open; no external dependency, architecture or phase advancement. This raises the research priority without selecting a method or advancing P02. See [product vision](PRODUCT-VISION.md).
+
 ## Proposed investigation for Aetherion
 
-- Begin with approved Fire Hunt intent: recognizable forest-path entry, meaningful branching routes, increasing volcanic influence, volcano ascent and final Wyrm. Preserve rare encounter and one gate before miniboss and Wyrm. A layout recipe may express required landmarks and traversable corridors.
+- Begin with approved hybrid procedural Fire Hunt intent: recognizable forest-path entry, meaningful branching routes, increasing volcanic influence, volcano ascent and final Wyrm. Preserve rare encounter and one gate before miniboss and Wyrm. A layout recipe may express required landmarks and traversable corridors.
 - Candidate generation fields: elevation, slope, archetype influence, surface material, moisture/drainage and vegetation/resource density. Derive a smooth regional transition using route progression and geography; no prescribed distance formula. Treat generated fields as recipe inputs/outputs, not shared mutable state or a final engine contract.
 - Candidate landform pipeline: coarse terrain shapes and ridges; multiscale detail; selective weathering/erosion; spatial masks for materials and vegetation; landmarks, resources and encounters; validate terrain and actual traversal together. Actual ordering and iterative constraints need experimentation. Do not flatten all interesting slopes into generic paths or let erosion destroy required progression.
 - Heightfields may efficiently describe initial surface relief but cannot alone represent arbitrary overhangs, tunnels or volumetric destruction. Investigate a conversion or other representation compatible with the approved physical-world experience; do not make a heightfield the mandated runtime terrain store.
