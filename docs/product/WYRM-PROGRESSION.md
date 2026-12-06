@@ -82,6 +82,10 @@ V08.29–30 approved: hybrid boss phase transitions can depend on health, combat
 
 V08.31 approved: environmental combat synergy uses one coherent physical world for players and enemies. Enemies can be affected by physical consequences of their own and other enemies' attacks, subject to resistances and physical properties; players can exploit these interactions. Preserve readable counterplay, safe gates, mandatory progression reachability and Wyrm-exclusive material provenance. Specific hazards, destruction effects, direct friendly-fire rules, kill/XP/loot attribution and performance limits remain open. No scope or phase expansion. See [product vision](PRODUCT-VISION.md).
 
-## 12. Decisions still needed
+## 12. Simple emergent rewards (V08.36 approved direction)
+
+V08.36 approved with owner simplicity constraint: ordinary creature materials may remain lootable regardless of death cause; XP rewards meaningful direct or indirect player participation, not unrelated creature deaths. Prefer a simple yes/no eligibility rule for first playable, not proportional damage or contribution scoring. Exact participation qualification, drops and balance remain open. Preserve Wyrm-exclusive material provenance and legitimate victory settlement, existing banking and progression. No new complex reward system, architecture or phase expansion. Ordinary loot eligibility must not be confused with Wyrm victory eligibility. See [product vision](PRODUCT-VISION.md).
+
+## 13. Decisions still needed
 
 Exact growth factors and mapping of power to stats; per-tier mechanics and environment profiles; material catalog, reward economy and drop guarantees; technical victory settlement/recovery and replay reward eligibility; technical lifecycle persistence/recovery (approved pause/resume, abandonment and gate banking in V08.12); deferred Endless and longer-expedition rules. Follow [product vision](PRODUCT-VISION.md) and approved phase boundaries. Do not inherit historical numerical balance or introduce a new implementation architecture here.

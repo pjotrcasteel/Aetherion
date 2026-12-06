@@ -45,6 +45,10 @@ V08.34 approved: creature perception is species-specific; enemies do not automat
 
 V08.35 approved: creature-specific awareness and memory support investigation, pursuit, search based on last perceived information, possible warnings to other creatures, and natural disengagement or return to ordinary behavior. No omniscient tracking or artificial aggro boundary with immediate full HP restoration. Species-specific memory, pursuit limits, responses to route changes and territory matter. Awareness states are conceptual; exact transitions, durations, warning behavior, legitimate healing and encounter recovery remain open. No architecture or phase expansion. See [product vision](PRODUCT-VISION.md) for the approved direction and candidate acceptance. No specific AI architecture or fixed state machine is selected.
 
+## Simple emergent rewards (V08.36 approved direction)
+
+V08.36 approved with owner simplicity constraint: ordinary creature materials may remain lootable regardless of death cause; XP rewards meaningful direct or indirect player participation, not unrelated creature deaths. Prefer a simple yes/no eligibility rule for first playable, not proportional damage or contribution scoring. Exact participation qualification, drops and balance remain open. Preserve Wyrm-exclusive material provenance and legitimate victory settlement, existing banking and progression. No new complex reward system, architecture or phase expansion. See [product vision](PRODUCT-VISION.md). No creature-specific drop table is selected.
+
 ## Other recovered concepts (not first-slice expansion)
 
 | Region | Ordinary creatures | Special encounters |
