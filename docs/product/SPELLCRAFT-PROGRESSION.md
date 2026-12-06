@@ -42,7 +42,7 @@ Latest V1 starts with a usable unmodified Fireball, opens the first socket after
 
 ## Broader permanent progression (V08.14)
 
-The owner approved meaningful non-damage permanent upgrades, explicitly percentage XP gain and earned gate health recovery. Gates do not heal without an applicable recovery card or permanent upgrade. See [product vision](PRODUCT-VISION.md). Character progression can offer valuable alternatives to damage optimization; exact XP ownership/source/retention, Arcane Web allocation or other permanent upgrade location, numerical effects and first-playable breadth remain open. Do not conflate general character progression with signature spell levels, research or temporary Hunt Cards.
+The owner approved meaningful non-damage permanent upgrades, explicitly percentage XP gain and earned gate health recovery. Gates do not heal without an applicable recovery card or permanent upgrade. See [product vision](PRODUCT-VISION.md). Character progression can offer valuable alternatives to damage optimization; exact XP earning/retention, numerical effects and first-playable breadth remain open; V08.15–16 refine the Arcane Web direction below. Do not conflate general character progression with signature spell levels, research or temporary Hunt Cards.
 
 ## Character and school mastery (V08.15–16)
 
