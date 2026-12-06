@@ -50,7 +50,11 @@ V08.15–16: owner approved school-associated permanent character upgrades with 
 
 ## Experience and investment gates (V08.17)
 
-V08.17 approved: global Character XP/levels award shared Arcane Points; independent School Mastery tracks progress per school and gates deeper Web access. Both forms of earned XP/mastery survive death independently of material banking. Certain deeper nodes also require actual prior Arcane Point investment in the relevant school, not merely playing it. Enemy defeats (normal, Elite, Rare, miniboss, Wyrm) are XP sources; precise awards, other sources, curves, mastery/investment thresholds, respec behavior and first-playable breadth remain open. Main Spell levels and research remain separate. Fire Tier I scope unchanged. See [product vision](PRODUCT-VISION.md) for authoritative detail.
+V08.17 approved: global Character XP/levels award shared Arcane Points; independent School Mastery tracks progress per school and gates deeper Web access. Both forms of earned XP/mastery survive death independently of material banking. Certain deeper nodes also require actual prior Arcane Point investment in the relevant school, not merely playing it. Enemy defeats (normal, Elite, Rare, miniboss, Wyrm) are XP sources; precise awards, other sources, curves, mastery/investment thresholds, detailed respec mechanics (V08.18) and first-playable breadth remain open. Main Spell levels and research remain separate. Fire Tier I scope unchanged. See [product vision](PRODUCT-VISION.md) for authoritative detail.
+
+## Earned Arcane Web respec (V08.18)
+
+V08.18 approved (option C): earned Arcane Web respec outside Hunts costs gathered materials; Character Level and School Mastery persist, and deeper upgrades relock when school investment prerequisites are no longer met. Redistribute earned Arcane Points without duplicating them. Costs should be meaningful without discouraging experimentation. Exact materials, pricing, refund granularity and dependency handling, and inclusion in first playable remain open. No scope or phase expansion. See [product vision](PRODUCT-VISION.md) for authoritative detail.
 
 ## Approved first-playable scope and candidate proof
 
