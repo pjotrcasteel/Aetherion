@@ -29,6 +29,10 @@ V08.29–30 approved: hybrid boss phase transitions can depend on health, combat
 
 V08.31 approved: environmental combat synergy uses one coherent physical world for players and enemies. Enemies can be affected by physical consequences of their own and other enemies' attacks, subject to resistances and physical properties; players can exploit these interactions. Preserve readable counterplay, safe gates, mandatory progression reachability and Wyrm-exclusive material provenance. Specific hazards, destruction effects, direct friendly-fire rules, kill/XP/loot attribution and performance limits remain open. No scope or phase expansion. No creature-specific immunity or attack is selected here. See [product vision](PRODUCT-VISION.md).
 
+## Creature intelligence and natural behavior (V08.32 approved)
+
+V08.32 approved (option C): creatures respond to the player, changing terrain, other creatures and environmental hazards according to their species, intelligence and instincts. The owner explicitly requires animals to behave like animals and zombie-like creatures to wander. Natural behavior should be observable outside combat; not all creatures act tactically or intelligently. Species-specific behaviors, awareness limits, ecological interactions and simulation breadth remain open. No full ecosystem or offscreen simulation requirement, scope or phase expansion. See [product vision](PRODUCT-VISION.md) for the approved direction and candidate acceptance. Historical creature roles remain references; exact new behavior is not selected by this note.
+
 ## Other recovered concepts (not first-slice expansion)
 
 | Region | Ordinary creatures | Special encounters |
