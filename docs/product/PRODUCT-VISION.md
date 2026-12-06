@@ -530,4 +530,14 @@ Illustrative behavior directions (not selected per-species mechanics): animals h
 
 Candidate first-playable acceptance: demonstrate recognizable noncombat wandering for an undead creature and contrasting animal-like behavior for an existing animal-like creature; demonstrate behavior responding appropriately to a changed route or hazard where the creature's nature permits it. Preserve readable combat, optional Rare encounters, safe gates and mandatory progression reachability. Exact behavior sets, perception ranges, tactical decisions, habitat and ecological rules, navigation/recovery and simulation budgets remain open. No architecture, implementation or phase advancement authorized.
 
+## V08.33 — Creature relationships and living ecology (approved)
+
+The owner approved creatures having relationships and interactions independent of the player. Creatures that are hostile toward the player are not automatically allied with one another. Relationships should complement species identity, intelligence, instincts and environmental awareness (V08.32), and the shared physical world (V08.31).
+
+Candidate relationship and behavior categories: friendly (acceptance or support), neutral (mostly ignore), hostile (potential combat), predator/prey (hunting or escape), territorial (habitat defense) and fear (avoidance of more threatening creatures). These are conceptual categories, not a final taxonomy, relationship matrix or requirement that all six be supported in first playable. Illustrative emergent situations include Mire Hounds hunting other creatures, The Hollowed wandering nearby, and animals fleeing a Wyrm while undead remain unaffected by fear. Exact creature pairings and reactions remain proposals.
+
+Design principle: **The player is part of the world, not its center.**
+
+First playable includes a limited meaningful subset of relationships among existing Fire creatures. Candidate acceptance: observe at least one recognizable creature-to-creature interaction not initiated by the player and a contrasting relationship, with behavior coherent with creature identity and environmental state. Preserve optional Rare encounters, safe gates, mandatory Bell Warden progression before Ashfang, and legitimate Wyrm victory settlement. Exact species pairings, perception and behavior rules, kill/XP/loot attribution, population safeguards, simulation scope and performance budgets remain open. A full ecosystem, population dynamics, continuous offscreen simulation or new creature roster is not required in the first playable. No architecture, implementation or phase advancement authorized.
+
 Next discussion: refine Bell Warden, The Reliquary and Ashfang encounter mechanics, then procedural scope and preparation/reward balance; resolve remaining detailed defensive semantics and acceptance before P02 consolidation. Consolidate P02 only after owner agreement. No P03, architecture, technology or production implementation authorized.
