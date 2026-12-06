@@ -1,6 +1,6 @@
 # P02.1 — Product vision proposal
 
-Status: PARTIALLY APPROVED — owner approved V01 and V02 direction on 2026-12-06, plus material-driven archetype spellcraft outside Hunts, rarity properties, advanced hybrid magic and cumulative multi-pick Hunt cards under V07. V03 partially approved (hybrid world direction, safe gates, exploration and consequential resource gathering); gate UX prioritizes cards before the material overview; remaining V03–V06, detailed V07 and V08 remain open. No engine decomposition, target platform or technology is approved. The owner authorized entry into P02; all existing [non-negotiables](../memory/NON_NEGOTIABLES.md) remain binding. Historical inspiration and limitations are in the [P01 synthesis](../retrospective/P01-04-EVIDENCE-AND-SYNTHESIS.md) and [product history](../retrospective/P01-03-PRODUCT-HISTORY.md).
+Status: PARTIALLY APPROVED — owner approved V01 and V02 direction on 2026-12-06, plus material-driven archetype spellcraft outside Hunts, rarity properties, advanced hybrid magic and cumulative multi-pick Hunt cards under V07. V03 partially approved (hybrid world direction, safe gates, exploration and consequential resource gathering); gate UX prioritizes cards before the material overview, and gates permanently secure gathered materials; death loses only unbanked loot and temporary Hunt Cards; remaining V03–V06, detailed V07 and V08 remain open. No engine decomposition, target platform or technology is approved. The owner authorized entry into P02; all existing [non-negotiables](../memory/NON_NEGOTIABLES.md) remain binding. Historical inspiration and limitations are in the [P01 synthesis](../retrospective/P01-04-EVIDENCE-AND-SYNTHESIS.md) and [product history](../retrospective/P01-03-PRODUCT-HISTORY.md).
 
 ## Proposed north star
 
@@ -27,7 +27,7 @@ Example player loop:
 1. Create and customize magic outside the Hunt using found materials; prepare the build and choose an expedition objective.
 2. Enter a coherent environment, observe its inhabitants and find a meaningful route.
 3. Fight and explore the area without interrupting combat for card selection; use magic against enemies and the environment where appropriate.
-4. Reach the safe gate, interact to complete n sequential card selections (n=2–3; three offers and one acquired card per round), then review gathered materials, then enter the next area with cumulative increases in power.
+4. Reach the safe gate, interact to complete n sequential card selections (n=2–3; three offers and one acquired card per round), review gathered materials and secure them permanently at the gate, then enter the next area with cumulative increases in power.
 5. Find a discovery or reward, complete or leave the expedition, and retain only the consequences/progression appropriate to that game mode.
 6. Make a meaningful improvement and choose the next expedition.
 
@@ -57,7 +57,7 @@ No fixed map dimensions, enemy count, session duration, frame rate or exact cont
 | V04 | Visual identity | Explore readable 2.5D stylized presentation with physically 3D world where useful | Full 3D or other style; don't confuse geometry representation with artwork/camera or select renderer here. |
 | V05 | Controls | Low-friction movement with deliberate ability choices; optional aiming assist to investigate | Manual action, automatic combat or hybrid; test on real target inputs. |
 | V06 | Platforms | Discuss mobile-first vs desktop-first; historical mobile goal is not automatically inherited | Mobile primary with desktop dev/play, desktop primary with mobile later, or both equally; changes technical and UX budget. |
-| V07 | Progression | **PARTIALLY APPROVED — material-driven archetype spellcraft outside Hunts; choose/acquire 2–3 smaller stackable cards per gate, sequentially one of three offers per round; cards support, not replace, crafted magic; only Epic/Legendary materials have special properties; advanced cross-archetype combinations** | Criteria for two vs three rounds, duplicate/offer rules, card lifetime, stacking balance, recipes, rarity rates, material retention, hybrid unlock criteria, alchemy and failure/reward rules remain open. |
+| V07 | Progression | **PARTIALLY APPROVED — material-driven archetype spellcraft outside Hunts; choose/acquire 2–3 smaller stackable cards per gate, sequentially one of three offers per round; cards support, not replace, crafted magic; only Epic/Legendary materials have special properties; advanced cross-archetype combinations** | Criteria for two vs three rounds, duplicate/offer rules, stacking balance, recipes, rarity rates, exact banking timing, successful/voluntary exit rules, hybrid unlock criteria and alchemy remain open. Death consequences and gate loot security are approved below. |
 | V08 | First proof / non-goals | Small coherent single-player slice before expansive content | Different scope only by explicit owner decision. |
 
 ## Proposed non-goals for first proof
@@ -86,15 +86,15 @@ The owner clarified that the player can fully customize magic outside Hunts, wit
 - Gate rhythm: fight/explore → reach gate → safe card reward/choice → enter next area and experience cumulative power growth. Gate is a safe point and each round offers three cards (approved below); exact safety boundaries, rules determining two versus three rounds and whether all gates reward cards are open.
 - Prefer small readable buffs with meaningful cumulative impact; no card should make the player's material-earned spell feel obsolete. Candidate modifiers include magic damage, area radius, health, regeneration, armor, cast speed, movement and critical effects. These are examples, not an approved catalog. Avoid runaway multiplication and mandatory picks; ensure defenses cannot trivially become invulnerability.
 - Example only: eight additive +8% damage cards on a 100-damage spell give 164 damage. This illustrates stacking rather than selecting a balance value. Per-stat stacking rules and caps require evidence and owner approval.
-- Candidate material loop: find ingredients in expeditions, return, experiment with a spell, test it in the next Hunt. Avoid making material acquisition solely repetitive or dependent on an unbeatable encounter. Material sources, drop rates, recipes, losses on defeat, and whether secured materials persist are open.
+- Candidate material loop: find ingredients in expeditions, return, experiment with a spell, test it in the next Hunt. Avoid making material acquisition solely repetitive or dependent on an unbeatable encounter. Material sources, drop rates and recipes remain open; gate security and death consequences are approved below.
 - Proposed verification: compare before/after cards against the same enemies; test cumulative and cross-stat combinations; confirm crafted spell behavior and identity remain recognizable; evaluate whether upgrades feel rewarding, cards don't dominate crafting, and defeat leads to learning. Use deterministic simulations and real playtests; numerical limits are later balancing work.
-- Card expiry at Hunt end is a recommendation, not yet approved. The owner distinguished outside-Hunt crafting from inside-Hunt rewards but did not explicitly approve expiry/retention rules.
+- Cards are temporary Hunt upgrades and are lost on death (approved below). Exact successful/voluntary exit and interruption behavior remains open.
 
 ## V07 further refinement — archetypes, rarity and hybrid magic (2026-12-06)
 
 ### Owner decisions
 
-- Option B explicitly approved: the player chooses and acquires two or three cards per gate from a larger set of offers. Preserve smaller cumulative buffs and the crafted spell's identity. Later refinement: three offers per round, one acquired, n=2–3 rounds. Duplicate rules, criteria for two versus three rounds and card expiry are open.
+- Option B explicitly approved: the player chooses and acquires two or three cards per gate from a larger set of offers. Preserve smaller cumulative buffs and the crafted spell's identity. Later refinement: three offers per round, one acquired, n=2–3 rounds. Duplicate rules, criteria for two versus three rounds and successful/voluntary exit behavior are open.
 - Magic is organized into six selectable archetypes. Fire and Frost are explicit examples; the owner also names Necromancy in the hybrid example. The other historical archetypes from V1 are Storm, Arcane and Summoner; these are the working historical names, not a separately confirmed final naming roster. Players collect items/materials associated with their magic type.
 - Common, Uncommon and Rare materials are grind materials, not sources of special inherent properties. Only Epic and Legendary materials may have special properties used in spell creation. Lower-rarity resources remain valuable as crafting inputs. Specific material recipes, modifiers, rarity odds and whether every Epic/Legendary has a property are open.
 - Cross-archetype spellcraft is an advanced progression direction, earned outside Hunts, rather than a Hunt card transforming a spell. The owner gives Fire+Frost and Fire+Necromancy examples. A Fireball that kills an enemy could have a 10% chance to resurrect that enemy (illustrative, not final balance). The exact effect, resurrected enemy behavior, duration, trigger eligibility and limits need design.
@@ -119,8 +119,8 @@ The owner clarified that the player can fully customize magic outside Hunts, wit
 ### Proposed gate experience (not approved beyond the decisions above)
 
 1. Reach the safe gate; interact explicitly, outside combat. Prioritize card selection (owner-approved UI hierarchy): present three cards, acquire one, then present the next three; repeat until n picks are complete. Show current build/stacked bonuses as a proposed supporting detail. Exact randomness, repeat eligibility, whether later offers respond to earlier picks, rerolls and n determination remain open.
-2. Display the collected-material overview below/after the card section, including mundane resources. Rarity, quantity and type are proposed presentation details. Distinguish the haul from secured inventory only after retention rules are decided.
-3. Review the chosen cards and haul, then continue to the next area. Safety, healing, pausing, banking/withdrawal, saving, retry/duplicate prevention and revisiting gates require explicit rules; a safe point does not itself establish that loot is secured permanently.
+2. Display the collected-material overview below/after the card section, including mundane resources. Rarity, quantity and type are proposed presentation details. Distinguish the currently gathered haul from permanently secured materials; gate banking is approved below.
+3. Review the chosen cards and haul, then continue to the next area. Gate banking is approved below. Exact commit timing, safety boundaries, healing, pausing, withdrawal, saving, retry/duplicate prevention and revisiting gates require detailed rules.
 
 ### Proposed consequential resource gathering (not approved detailed mechanics)
 
@@ -147,4 +147,10 @@ Make exploration rewarding without requiring clearing every object. Resource sou
 - Keep world reset policy separate from character inventory, spellcraft and progression policy. Persistent mode should not inadvertently regenerate destroyed objects on reload; ordinary Hunt reset should not accidentally carry damage into a new run. These are future verification concerns, not a selected persistence technology.
 - Keep card choices visually dominant, with a compact material summary secondary; no extra reward screens required by this decision. Detailed UX review follows P02.3.
 
-Next discussion: does a safe gate also secure collected materials? Resolve loot retention on death/success, card expiry, world layout and remaining P02 choices. No new architecture, targets, art, controls or implementation scope approved.
+## V07 refinement — gate loot security (2026-12-06)
+
+Owner confirmed "Ja" to the proposal that every gate definitively secures collected materials, and that death loses temporary Hunt Cards and only the materials gathered since the last gate. Previously secured resources remain available for permanent spellcraft; dying does not erase the player's crafted spells or secured inventory. Before the first gate, collected Hunt materials are unbanked. This is the ordinary Hunt product rule; its exact adaptation to the distinct persistent-world mode remains open.
+
+Proposed acceptance examples (not fixed quantities): a player gathers 100 wood, secures it at gate I, gathers 40 more in the next area and dies. Keep 100 wood, lose the subsequent 40 and all active Hunt Cards. Apply the same retention principle to all material rarities, including Epic/Legendary. A gate must not grant the same loot or card rewards twice through repeated interaction. Show which loot is secured versus at risk, with cards remaining visually primary. The specific timing of securing within the gate interaction, interrupted interactions, voluntary withdrawal, successful completion/final-area rewards, and save/recovery details remain unresolved. No persistence technology or implementation strategy is approved.
+
+Next discussion: V03 world layout and route design; then remaining P02 decisions. Detailed successful/voluntary exit rules and persistent-mode adaptations remain open. No new architecture, targets, art, controls or implementation scope approved.
