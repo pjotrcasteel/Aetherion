@@ -460,4 +460,12 @@ Design principle: **Knowledge is permanent. Power is a choice.**
 
 Candidate acceptance: reveal a node, retain its knowledge across respec and other relevant lifecycle changes, remove its effect when activation prerequisites no longer hold, and prevent discovery from granting unearned power. Exact progress UI, disclosure rules and first-playable breadth remain open. No scope or phase expansion.
 
-Next discussion: define first-playable progression and Arcane Web investment details, then defensive effects/triggers, boss mechanics, procedural scope and preparation/reward balance. Consolidate P02 only after owner agreement. No P03, architecture, technology or production implementation authorized.
+## V08.24 — First playable Arcane Web and long-term vision (approved)
+
+The owner approved a small but functional Fire sector for the first playable, targeting approximately 15–25 functional nodes. Include Character XP and Level, Fire School Mastery, shared Arcane Points, Minor and Major nodes, at least one Keystone and one Mutator node, progressive and permanent discovery, and earned material-cost respec. Legendary activation, cross-school investment/gameplay and Ascension remain deferred. The full Web need not be implemented to demonstrate the approved concepts; do not present nonfunctional placeholders as working gameplay.
+
+The owner identifies Path of Exile 1 and 2 as long-term inspiration for a large interconnected skill network, meaningful routes, specializations and build diversity. This is a product-experience reference, not approval to copy the games' specific rules, content, visual assets or technology. Aetherion retains its six-school magic identity, mastery/investment prerequisites, permanent discovery, researched mutator integration, card synergy and School/Hybrid Legendary ambitions. No final node count is approved.
+
+Candidate acceptance: earn a first Arcane Point before Ashfang victory, retain earned progress after death, make distinct meaningful Fire build choices, reveal and permanently discover nodes, apply a researched/equipped mutator amplifier, and perform an earned respec without retaining invalid effects or losing discovered knowledge. Observe differences in later Hunts. Exact Fire node list, topology, thresholds, effects, costs and balance remain open. First playable remains Fire Tier I; no phase advancement.
+
+Next discussion: define defensive spell effects and triggers, then boss mechanics, procedural scope and preparation/reward balance. Consolidate P02 only after owner agreement. No P03, architecture, technology or production implementation authorized.
