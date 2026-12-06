@@ -386,7 +386,7 @@ Candidate acceptance: reach a gate with missing HP and no applicable recovery ef
 
 The owner wants permanent character upgrades associated with particular schools of magic, with some of the same benefits obtainable as temporary Hunt Cards. A permanent upgrade and its corresponding card can reinforce each other. Example identities: Frost offers HP/armor, Arcane offers experience gain, and Fire may offer offensive benefits. These are illustrative identities, not an exhaustive allocation or fixed values. Cards support crafted magic and expire at definitive Hunt endings. The exact stacking formula, diminishing returns, caps, XP acceleration and balance remain open; the illustrative 100 × 1.20 × 1.25 armor calculation is not an approved formula.
 
-Proposed progression loop: earn character XP during Hunts, gain permanent character levels, earn Arcane Points and invest in the original connected Arcane Web. XP earned before death is proposed to survive death independently of material banking. Confirm the precise XP earning and retention rules before finalizing detailed acceptance. Character progression remains separate from Main Spell levels, mutator research and temporary cards.
+The progression loop is approved in V08.17 below: earn character XP during Hunts, gain permanent character levels, earn Arcane Points and invest in the original connected Arcane Web. Earned XP survives death independently of material banking. Character progression remains separate from Main Spell levels, mutator research and temporary cards.
 
 ## V08.16 — Cross-school investment (approved)
 
@@ -394,4 +394,12 @@ The owner explicitly approved requiring actual play and development of the relev
 
 Candidate acceptance: distinguish permanent general bonuses from conditional school/mutator effects and temporary cards; demonstrate complementary permanent/card effects and no free gate recovery. Later, verify cross-school investment eligibility, shared point accounting and persistence of general learned bonuses on switching. First playable remains Fire Tier I with initial Web progression only; no requirement to implement other playable schools or a full Web now.
 
-Next discussion: confirm XP earning/retention and first-playable progression details, then defensive effects/triggers, boss mechanics, procedural scope and preparation/reward balance. Consolidate P02 only after owner agreement. No P03, architecture, technology or production implementation authorized.
+## V08.17 — Experience, School Mastery and investment gates (approved)
+
+The owner approved two independent experience tracks: global Character XP and permanent Character Level, which awards Arcane Points to the shared pool, and School Mastery, which develops individually through playing the relevant school and governs access to deeper parts of that school's Arcane Web. Both earned Character XP and School Mastery persist when a Hunt ends in death, independently of unbanked material loss and temporary card expiry. Defeating normal enemies, Elites, Rares, minibosses and Wyrms contributes to XP; precise awards, additional sources, level curves and mastery attribution rules are open.
+
+The owner additionally requires actual prior investment in the relevant school to unlock certain deeper portions of the Web. Playing a school or accumulating unspent Arcane Points alone is insufficient for those nodes. School Mastery, point availability and school-specific prior investment are distinct requirements; exact thresholds, prerequisites, respec and node-lock behavior remain open. Preserve global learned general bonuses and conditional spell/mutator effects. Do not equate Character Level or School Mastery with Main Spell Level or automatically grant research.
+
+Candidate acceptance: show a failed Hunt retains legitimately earned XP/mastery while losing only unbanked materials and temporary cards as already agreed; show earned levels provide Arcane Points and actual school investment opens eligible deeper nodes only when prerequisites are met. Cross-school gameplay remains deferred beyond Fire Tier I first playable. No exact cap, rate, cost or additional first-playable school is approved.
+
+Next discussion: define first-playable progression and Arcane Web investment details, then defensive effects/triggers, boss mechanics, procedural scope and preparation/reward balance. Consolidate P02 only after owner agreement. No P03, architecture, technology or production implementation authorized.
