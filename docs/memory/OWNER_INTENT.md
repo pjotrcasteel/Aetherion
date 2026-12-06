@@ -40,3 +40,6 @@ The owner authorized P00 documentation setup in the newly created repository. No
 - 2026-12-06: V04/V06 orientation approved — owner chose A (portrait). Primary mobile game and its GitHub Pages mobile preview present portrait, with desktop keyboard/mouse support retained. Exact aspect ratios, safe areas, camera, HUD and landscape support remain open.
 
 - 2026-12-06: V05 approved direction — owner chose C (hybrid combat): automatic casting baseline, manual aiming/activation and environmental targeting. Spell cooldown must be clearly visible and understandable. Exact HUD, slots, targeting priorities, input mappings, auto/manual timing and cooldown values remain open.
+
+- 2026-12-06: V04 approved direction — owner chose C, isometric 2.5D pixel art, citing existing free content and clearer depth. Portrait remains primary; exact assets/licenses, projection and renderer are open.
+- 2026-12-06: V08 first-playable scope direction — owner wants the first slice through the Wyrm, including the rare and miniboss, with one gate before miniboss and Wyrm. Define the detailed scope together. Rare enemy/encounter is an interpretation to confirm; archetype, counts, encounter specifics, spellcraft depth, rewards and acceptance remain open.
