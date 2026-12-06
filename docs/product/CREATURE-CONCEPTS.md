@@ -19,7 +19,7 @@ Sources: [creatures and encounter ecology](https://github.com/pjotrcasteel/Wyrmf
 | Bell Warden | Named pre-lair miniboss |
 | Ashfang | Fire Wyrm |
 
-The Reliquary, Bell Warden and Ashfang are the existing named Fire encounter concepts, not newly proposed monsters. The owner approved all seven ordinary Fire creatures, their simple Elite variants, and these three named special encounters for the first playable on 2026-12-06. The full roster is supported, not necessarily spawned in every Hunt. Mechanics and balance must be reconciled with V08 rather than automatically carrying over historical arena rules. The Rare is not guaranteed in every Hunt. The approved single safe gate precedes the miniboss and Wyrm.
+The Reliquary, Bell Warden and Ashfang are the existing named Fire encounter concepts, not newly proposed monsters. The owner approved all seven ordinary Fire creatures, their simple Elite variants, and these three named special encounters for the first playable on 2026-12-06. The full roster is supported, not necessarily spawned in every Hunt. Mechanics and balance must be reconciled with V08 rather than automatically carrying over historical arena rules. The Rare is not guaranteed in every Hunt. The approved single safe gate precedes the miniboss and Wyrm. On 2026-12-06 the owner explicitly approved Bell Warden as mandatory: defeat it in the current Hunt before accessing Ashfang; alternate routes and destruction must not bypass this milestone. The Reliquary remains optional. Boss mechanics and exact access presentation remain open.
 
 ## Other recovered concepts (not first-slice expansion)
 

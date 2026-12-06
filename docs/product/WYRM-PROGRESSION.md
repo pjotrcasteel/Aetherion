@@ -66,6 +66,10 @@ Each archetype progresses independently. A legitimate victory in the preceding t
 
 Every Wyrm victory has a mage Essence Absorption ritual with archetype/tier-specific randomized animation variants and increasing spectacle at higher tiers. Owner chose partial visual reward communication during absorption and complete confirmation in the result screen (option C). See [V08.10 product vision](PRODUCT-VISION.md). Cosmetic variation does not determine reward value, rarity or unlock eligibility. Exact animation repertoire remains open. Earned rewards are secured at successful defeat, independently of presentation; interrupted absorption allows later result viewing, without duplicate grants.
 
-## 8. Decisions still needed
+## 8. Readiness and earned victory (approved direction)
+
+The owner expects that first attempts at Wyrms may fail, and progressively higher tiers typically require longer preparation to become strong enough, apart from player skill. Access unlock is not a readiness guarantee. Preserve meaningful repeat-Hunt material acquisition, permanent spellcraft and Arcane Web specialization. Do not prescribe mandatory losses, fixed attempt counts, compulsory time gates or minimum spell levels for tier access. No guarantee that the next tier can be cleared immediately with the previous build. Candidate balance checks should measure preparation effort across Hunts separately from individual Hunt duration, assess varied player skill and build diversity, and verify that players can make meaningful progress after defeat without circular boss-material prerequisites. Exact progression costs, reward eligibility and numerical targets remain open. Bell Warden is mandatory before Ashfang in Fire Tier I; see V08.13 in [product vision](PRODUCT-VISION.md).
+
+## 9. Decisions still needed
 
 Exact growth factors and mapping of power to stats; per-tier mechanics and environment profiles; material catalog, reward economy and drop guarantees; technical victory settlement/recovery and replay reward eligibility; technical lifecycle persistence/recovery (approved pause/resume, abandonment and gate banking in V08.12); deferred Endless and longer-expedition rules. Follow [product vision](PRODUCT-VISION.md) and approved phase boundaries. Do not inherit historical numerical balance or introduce a new implementation architecture here.
