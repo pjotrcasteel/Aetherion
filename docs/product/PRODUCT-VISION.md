@@ -45,7 +45,7 @@ Proposed acceptance questions:
 - Is the interaction responsive and readable on the eventual target device, under representative workload?
 - Would the owner want to play again? Record qualitative feedback and blockers separately from automated correctness.
 
-No fixed map dimensions, enemy count, session duration, frame rate or exact control scheme approved here. P02 subsequent slices define measurable experience criteria; P04/P05/P08/P09 refine architecture, target budgets, technical validation and milestones.
+No fixed map dimensions, enemy count, frame rate or exact control scheme approved here. The first-Hunt pacing target is approved in V08.4 below. P02 subsequent slices define measurable experience criteria; P04/P05/P08/P09 refine architecture, target budgets, technical validation and milestones.
 
 ## Decision register
 
@@ -234,7 +234,7 @@ Proposed minimal breadth: one region/archetype, one configurable spell family wi
 - Death after the gate preserves secured resources and crafted magic, loses unbanked loot and Hunt Cards; demonstrate failure and successful retry. Agree successful settlement before implementation.
 - A material-earned spell change is observable in a subsequent Hunt; temporary card power does not overwrite that authored spell identity.
 - Controls, actual cooldown feedback and the isometric portrait view remain readable during representative combat. Browser preview supports keyboard/mouse; physical mobile validation remains required. Performance budgets follow P05/P08.
-- Owner/tester feedback on combat satisfaction, exploration, pacing and replay motivation is recorded alongside reproducible correctness evidence. Numerical balance, target session duration and thresholds are not selected here.
+- Owner/tester feedback on combat satisfaction, exploration, pacing and replay motivation is recorded alongside reproducible correctness evidence. Numerical balance and detailed acceptance thresholds are not selected here; see V08.4 for the approved session-duration target.
 
 ## V08 refinement — procedural Hunts with a handcrafted feel
 
@@ -286,5 +286,13 @@ Owner confirmed that existing WyrmForge mobs, including The Hollowed and Ashling
 The owner accepted the full existing Fire roster for the first playable: The Hollowed (historical Hollow), Ashling, Mire Hound, Penitent, Ash Slinger, Ash Priest and Drowned Wraith, each eligible for a simple Elite variant using the same base model initially. Include The Reliquary as the hidden chance-based optional Rare encounter, Bell Warden as miniboss, and Ashfang as final Wyrm. See [creature concepts](CREATURE-CONCEPTS.md) for historical identities and broad roles.
 
 All these concepts must be supported by the first playable; this does not guarantee every normal creature or Elite appears in every generated Hunt. Preserve suitable habitats and distinct creature identities; the historical combat implementation, numerical stats, animation pipeline and arena rules are not adopted. Frost and other archetype rosters are not added to the first slice by this decision. Detailed mechanics, habitat requirements, reward tables and art remain open. Candidate acceptance: exercise all seven ordinary creatures and their Elite eligibility in controlled scenarios, show readable species-specific roles, verify Hunts with and without The Reliquary, and demonstrate Bell Warden and Ashfang encounters. Final encounter progression and acceptance criteria remain for joint agreement.
+
+## V08.4 — Hunt pacing (approved first-playable direction)
+
+Owner chose option B: target a typical completed first Hunt of 15–25 minutes. This is an experience and pacing target, not a mandatory timer or fixed per-stage duration. The previous illustrative 20-minute split is not a commitment. Exploration, optional Rare encounters, player skill and choices can change elapsed time. The first playable retains one safe gate before Bell Warden and Ashfang, with the approved card selection and material security rules.
+
+The owner also expressed future ambitions for late-game expeditions potentially four times as long (illustratively 60–100 minutes relative to the 15–25 minute target), with safe points, and eventually an Endless Mode. These are deferred product directions, not first-playable requirements or fixed duration commitments. Safe-point frequency, pause/resume, persistence and recovery, scaling, completion/extraction rules and Endless Mode design remain open. No implication of an infinite map, unbounded memory or reuse of the persistent-world mode.
+
+Candidate validation: measure representative successful first Hunts with real testers, separating active play, gate interaction, optional exploration and repeated attempts; assess pacing, legibility, meaningful decisions and whether the target is comfortable on mobile. Do not select map size or encounter counts from duration alone. No numerical performance targets or technology selected.
 
 Next discussion: miniboss/Wyrm distinctions and mandatory progression using Bell Warden and Ashfang, spellcraft/reward depth, procedural scope and V08 acceptance. Consolidate P02 only after owner agreement. No P03, architecture, technology or production implementation authorized.

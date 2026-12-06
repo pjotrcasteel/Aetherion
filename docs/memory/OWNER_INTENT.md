@@ -55,3 +55,5 @@ The owner authorized P00 documentation setup in the newly created repository. No
 - 2026-12-06: V08.2 owner requires preservation of existing mob concepts (The Hollowed, Ashling etc.). Every normal mob can have an Elite variant using the same base model initially, optionally larger or glowing. Old animations are inadequate and must be remade over time. See [creature concepts](../product/CREATURE-CONCEPTS.md); exact assets, balance and first-playable breadth remain open.
 
 - 2026-12-06: V08.3 owner approved the complete existing Fire roster for the first playable: all seven ordinary mobs with simple Elite variants, optional chance-based The Reliquary, Bell Warden and Ashfang. This is content scope, not a guarantee of all enemies appearing in every Hunt or approval of historical mechanics, stats or assets.
+
+- 2026-12-06: V08.4 owner chose B, 15–25 minutes for now (first Hunt). Late-game Hunts may be about four times longer with safe points, and eventually Endless Mode. Later modes are deferred; target is not a hard timer or fixed stage split.
