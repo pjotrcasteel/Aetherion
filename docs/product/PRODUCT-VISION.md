@@ -540,4 +540,14 @@ Design principle: **The player is part of the world, not its center.**
 
 First playable includes a limited meaningful subset of relationships among existing Fire creatures. Candidate acceptance: observe at least one recognizable creature-to-creature interaction not initiated by the player and a contrasting relationship, with behavior coherent with creature identity and environmental state. Preserve optional Rare encounters, safe gates, mandatory Bell Warden progression before Ashfang, and legitimate Wyrm victory settlement. Exact species pairings, perception and behavior rules, kill/XP/loot attribution, population safeguards, simulation scope and performance budgets remain open. A full ecosystem, population dynamics, continuous offscreen simulation or new creature roster is not required in the first playable. No architecture, implementation or phase advancement authorized.
 
+## V08.34 — Creature perception system (approved)
+
+The owner approved creature-specific senses rather than automatic knowledge of the player's exact location. Perception supports natural behavior, relationships and environmental awareness under V08.32–33. First playable includes Sight and Hearing. Sight considers distance, obstacles and visibility; hearing can respond to footsteps, explosions, spells, combat and terrain destruction as appropriate to the creature. A powerful spell may unintentionally attract nearby creatures. Not every creature needs identical senses or responses.
+
+Scent (particularly for animals) and Arcane Awareness (particularly for magical creatures) are approved long-term directions, deferred from first playable. Examples of a Mire Hound tracking scent, a Hollowed responding to sound and a Wyrm sensing magic illustrate future distinctions; exact species assignments and detection capabilities are not selected here.
+
+Design principle: **Perception, not omniscience.**
+
+Candidate first-playable acceptance: demonstrate sight-based detection with relevant occlusion and distance, a creature reacting to an audible event without direct sight of its source, and lack of automatic exact player-position knowledge when the player is not perceived. Demonstrate different creature responses as appropriate to identity, and preserve readable combat, safe gates and mandatory progression reachability. Exact perception ranges, stimulus strength, sound propagation and occlusion, alert/search behavior, memory, special encounter awareness and simulation budgets remain open. No architecture, implementation or phase advancement authorized.
+
 Next discussion: refine Bell Warden, The Reliquary and Ashfang encounter mechanics, then procedural scope and preparation/reward balance; resolve remaining detailed defensive semantics and acceptance before P02 consolidation. Consolidate P02 only after owner agreement. No P03, architecture, technology or production implementation authorized.

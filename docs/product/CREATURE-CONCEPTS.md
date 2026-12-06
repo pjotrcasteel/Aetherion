@@ -37,6 +37,10 @@ V08.32 approved (option C): creatures respond to the player, changing terrain, o
 
 V08.33 approved: creatures have meaningful relationships independent of the player; sharing hostility toward the player does not make all enemies allies. Friendly, neutral, hostile, predator/prey, territorial and fear are candidate relationship or behavior categories. First playable uses a limited meaningful subset among existing Fire creatures; richer ecology is a long-term direction. Exact pairings, behavioral rules, attribution, population effects and simulation breadth remain open. No full ecosystem or continuous offscreen simulation requirement, new creature roster, architecture or phase expansion. See [product vision](PRODUCT-VISION.md) for the approved direction and candidate acceptance. No specific creature pairing is selected here.
 
+## Creature perception (V08.34 approved)
+
+V08.34 approved: creature perception is species-specific; enemies do not automatically know the player's exact location. First playable includes Sight and Hearing, with Scent and Arcane Awareness deferred. Sight considers distance, occlusion and visibility; audible activity including spells, combat and terrain destruction may alert creatures according to their nature. Exact ranges, stimuli, response, propagation, memory and simulation limits remain open. No new roster, architecture or phase expansion. See [product vision](PRODUCT-VISION.md) for the approved direction and candidate acceptance. Exact creature-specific senses remain open.
+
 ## Other recovered concepts (not first-slice expansion)
 
 | Region | Ordinary creatures | Special encounters |
