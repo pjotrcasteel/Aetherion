@@ -49,3 +49,5 @@ The owner authorized P00 documentation setup in the newly created repository. No
 - 2026-12-06: V03/V08 — Fire first archetype approved. Every Hunt starts from a forest path; increasingly visible archetype influence toward Wyrm. Fire volcano ascent, Ice/Frost snowy mountain, Companion primeval forest are owner examples. Companion naming is not a confirmed rename of Summoner. Exact generation and transition rules remain open.
 
 - 2026-12-06: Owner suggested studying Minecraft WorldPainter and World Machine to achieve realistic-looking generated landscapes. Research direction only; no dependency or algorithm approved. See [terrain generation references](../product/TERRAIN-GENERATION-REFERENCES.md).
+
+- 2026-12-06: V08.2 approved — Rare encounters are hidden and random (not guaranteed in every Hunt); optional discovery through exploration. Ordinary mobs can occasionally spawn as Elite variants, inspired by Diablo. First playable supports both; exact spawn rates, modifiers, rewards and placement remain open.
