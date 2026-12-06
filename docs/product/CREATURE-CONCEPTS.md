@@ -4,7 +4,7 @@ Status: owner-approved concept continuity, 2026-12-06. The owner explicitly want
 
 Sources: [creatures and encounter ecology](https://github.com/pjotrcasteel/Wyrmforge/blob/2b401722164b2d34a0ee4388869d64555e1306c8/docs/canon/creatures-and-encounters.md), [enemy identities](https://github.com/pjotrcasteel/Wyrmforge/blob/2b401722164b2d34a0ee4388869d64555e1306c8/src/Wyrmforge.Domain/Combat/Enemies/EnemyKind.cs), [enemy catalog](https://github.com/pjotrcasteel/Wyrmforge/blob/2b401722164b2d34a0ee4388869d64555e1306c8/src/Wyrmforge.Domain/Combat/Enemies/EnemyCatalog.cs), [Ashling design brief](https://github.com/pjotrcasteel/Wyrmforge/blob/2b401722164b2d34a0ee4388869d64555e1306c8/art/source/enemies/ashling/design-brief.md), [Hollow design brief](https://github.com/pjotrcasteel/Wyrmforge/blob/2b401722164b2d34a0ee4388869d64555e1306c8/art/source/enemies/hollow/rigged-poc/design-brief.md). Historical code and assets remain unchanged.
 
-## Fire roster (first region)
+## Fire roster (approved first-playable scope)
 
 | Concept | Historical role |
 | --- | --- |
@@ -19,7 +19,7 @@ Sources: [creatures and encounter ecology](https://github.com/pjotrcasteel/Wyrmf
 | Bell Warden | Named pre-lair miniboss |
 | Ashfang | Fire Wyrm |
 
-The Reliquary, Bell Warden and Ashfang are the existing named Fire encounter concepts, not newly proposed monsters. Their broad identities are retained; precise first-playable inclusion, mechanics and balance must be reconciled with V08 rather than automatically carrying over historical arena rules. The Rare is not guaranteed in every Hunt. The approved single safe gate precedes the miniboss and Wyrm.
+The Reliquary, Bell Warden and Ashfang are the existing named Fire encounter concepts, not newly proposed monsters. The owner approved all seven ordinary Fire creatures, their simple Elite variants, and these three named special encounters for the first playable on 2026-12-06. The full roster is supported, not necessarily spawned in every Hunt. Mechanics and balance must be reconciled with V08 rather than automatically carrying over historical arena rules. The Rare is not guaranteed in every Hunt. The approved single safe gate precedes the miniboss and Wyrm.
 
 ## Other recovered concepts (not first-slice expansion)
 
@@ -35,4 +35,4 @@ The historical ecology also names Stormcoil and Voidweaver as Wyrms. This is a b
 - Preserve creature concepts and recognizable identities. The owner judges historical animations inadequate and wants all of them redone over time. Existing assets may be considered temporary references/placeholders, not final approved art. Asset reuse, compatibility, provenance and licenses still require review. No old runtime code, numeric IDs, sprite pipeline or balance values adopted.
 - Candidate future art acceptance: readable silhouettes on a portrait screen, grounded movement, attack anticipation and impact aligned with simulation timing, coherent hit reactions and death; Elite status recognizable without relying solely on color. Final animation production and asset selection follow later approved phases.
 
-Return to [product vision](PRODUCT-VISION.md). No architecture, implementation, full first-playable roster count or boss mechanics approved by this note.
+Return to [product vision](PRODUCT-VISION.md). The complete Fire roster is approved product scope; no architecture, implementation or detailed boss mechanics approved by this note.
