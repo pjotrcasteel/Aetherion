@@ -1,6 +1,6 @@
 # P02.1 — Product vision proposal
 
-Status: PARTIALLY APPROVED — owner approved V01 and V02 direction on 2026-12-06, plus material-driven archetype spellcraft outside Hunts, rarity properties, advanced hybrid magic and cumulative multi-pick Hunt cards under V07. V03 partially approved (safe gates, exploration and consequential resource gathering); remaining V03–V06, detailed V07 and V08 remain open. No engine decomposition, target platform or technology is approved. The owner authorized entry into P02; all existing [non-negotiables](../memory/NON_NEGOTIABLES.md) remain binding. Historical inspiration and limitations are in the [P01 synthesis](../retrospective/P01-04-EVIDENCE-AND-SYNTHESIS.md) and [product history](../retrospective/P01-03-PRODUCT-HISTORY.md).
+Status: PARTIALLY APPROVED — owner approved V01 and V02 direction on 2026-12-06, plus material-driven archetype spellcraft outside Hunts, rarity properties, advanced hybrid magic and cumulative multi-pick Hunt cards under V07. V03 partially approved (hybrid world direction, safe gates, exploration and consequential resource gathering); gate UX prioritizes cards before the material overview; remaining V03–V06, detailed V07 and V08 remain open. No engine decomposition, target platform or technology is approved. The owner authorized entry into P02; all existing [non-negotiables](../memory/NON_NEGOTIABLES.md) remain binding. Historical inspiration and limitations are in the [P01 synthesis](../retrospective/P01-04-EVIDENCE-AND-SYNTHESIS.md) and [product history](../retrospective/P01-03-PRODUCT-HISTORY.md).
 
 ## Proposed north star
 
@@ -27,7 +27,7 @@ Example player loop:
 1. Create and customize magic outside the Hunt using found materials; prepare the build and choose an expedition objective.
 2. Enter a coherent environment, observe its inhabitants and find a meaningful route.
 3. Fight and explore the area without interrupting combat for card selection; use magic against enemies and the environment where appropriate.
-4. Reach the safe gate, interact to review gathered materials and complete n sequential card selections (n=2–3; three offers and one acquired card per round), then enter the next area with cumulative increases in power.
+4. Reach the safe gate, interact to complete n sequential card selections (n=2–3; three offers and one acquired card per round), then review gathered materials, then enter the next area with cumulative increases in power.
 5. Find a discovery or reward, complete or leave the expedition, and retain only the consequences/progression appropriate to that game mode.
 6. Make a meaningful improvement and choose the next expedition.
 
@@ -53,7 +53,7 @@ No fixed map dimensions, enemy count, session duration, frame rate or exact cont
 | --- | --- | --- | --- |
 | V01 | Platform vs product | **APPROVED — B: Platform + Reference Game (2026-12-06)** | Independent reusable engines proven in one concrete game; avoid both game-specific engine lock-in and years of speculative platform-only development. |
 | V02 | First game | **APPROVED DIRECTION — WyrmForge; central magic creation and experimentation; satisfying power growth and earned victories** | Exact lore, combat mechanics, genre label and old canon remain open. |
-| V03 | World | **PARTIALLY APPROVED — gates are safe points; physical resources can be found through exploration; destructive gathering must have consequences** | World layout, persistence across areas/Hunts, extent of destruction, specific gathering mechanics and gate safety rules remain open. |
+| V03 | World | **PARTIALLY APPROVED — C: hybrid world; ordinary Hunts reset between runs, a persistent world mode preserves changes; safe gates, physical gathering and consequential destruction** | World layout, reset/generation semantics, persistent-mode lifecycle and release scope, extent of destruction, gathering mechanics and gate safety rules remain open. |
 | V04 | Visual identity | Explore readable 2.5D stylized presentation with physically 3D world where useful | Full 3D or other style; don't confuse geometry representation with artwork/camera or select renderer here. |
 | V05 | Controls | Low-friction movement with deliberate ability choices; optional aiming assist to investigate | Manual action, automatic combat or hybrid; test on real target inputs. |
 | V06 | Platforms | Discuss mobile-first vs desktop-first; historical mobile goal is not automatically inherited | Mobile primary with desktop dev/play, desktop primary with mobile later, or both equally; changes technical and UX budget. |
@@ -118,8 +118,8 @@ The owner clarified that the player can fully customize magic outside Hunts, wit
 
 ### Proposed gate experience (not approved beyond the decisions above)
 
-1. Reach the safe gate; interact explicitly, outside combat. Present the material haul with rarity, quantity, and type, including mundane resources. Distinguish the haul from secured inventory only after retention rules are decided.
-2. Present three cards, acquire one, then present the next three; repeat until n picks are complete. Show current build/stacked bonuses so subsequent choices are informed. Exact randomness, repeat eligibility, whether later offers respond to earlier picks, rerolls and n determination remain open.
+1. Reach the safe gate; interact explicitly, outside combat. Prioritize card selection (owner-approved UI hierarchy): present three cards, acquire one, then present the next three; repeat until n picks are complete. Show current build/stacked bonuses as a proposed supporting detail. Exact randomness, repeat eligibility, whether later offers respond to earlier picks, rerolls and n determination remain open.
+2. Display the collected-material overview below/after the card section, including mundane resources. Rarity, quantity and type are proposed presentation details. Distinguish the haul from secured inventory only after retention rules are decided.
 3. Review the chosen cards and haul, then continue to the next area. Safety, healing, pausing, banking/withdrawal, saving, retry/duplicate prevention and revisiting gates require explicit rules; a safe point does not itself establish that loot is secured permanently.
 
 ### Proposed consequential resource gathering (not approved detailed mechanics)
@@ -134,4 +134,17 @@ The owner clarified that the player can fully customize magic outside Hunts, wit
 
 Make exploration rewarding without requiring clearing every object. Resource source, actual depletion, collected quantity, drops and consequences should agree; no duplicate harvest from the same depleted source by revisiting/reloading, unless explicit regeneration rules permit it. Destructive effects should be understandable and proportionate; avoid automatic punishment for using powerful magic. Test gathering, combat-driven destruction, changed physical state, and reward correctness together when these mechanics are approved. Preserve the separation between WyrmForge reward rules and generic Aetherion physical simulation. No engine decomposition or implementation requirements are approved by this design discussion.
 
-Next discussion: card expiry and material retention on success/failure; does gate interaction secure the haul, or only display it? Then V03 world layout, destruction persistence across Hunts and remaining P02 decisions. No new technology, art, controls or implementation scope approved.
+## V03/V07 refinement — hybrid world and cards-first gates (2026-12-06)
+
+### Owner decisions
+
+- The owner approved option C (Hybrid World) over A (reset-only) and B (persistent-only), explicitly for more room and freedom. Regular Hunts reset their world state between runs; a distinct persistent-world mode retains world changes. Consequential gathering and destruction apply within both contexts. Do not equate reset with loss of earned character progress or assume a fresh procedural seed on every run. World layout, backtracking/streaming, procedural generation, regeneration, persistent-world storage/lifecycle and the interaction between modes are still open.
+- In the gate UI, cards are the most important element. Swap the previous material-first visual ordering: present the sequential card choices as the primary section, with the collected-material overview below/after them. Retain the safe-point and n=2–3 sequential one-of-three rules. No exact art direction, layout dimensions, key mapping, modal/tab interaction or balance values approved.
+
+### Design implications (proposals)
+
+- Develop ordinary Hunt gameplay first as a candidate first playable scope; the persistent mode is a later product direction, not a commitment to ship both modes together. Reuse generic world capabilities without requiring a distinct engine implementation for each mode; P04/P05 determine technical design.
+- Keep world reset policy separate from character inventory, spellcraft and progression policy. Persistent mode should not inadvertently regenerate destroyed objects on reload; ordinary Hunt reset should not accidentally carry damage into a new run. These are future verification concerns, not a selected persistence technology.
+- Keep card choices visually dominant, with a compact material summary secondary; no extra reward screens required by this decision. Detailed UX review follows P02.3.
+
+Next discussion: does a safe gate also secure collected materials? Resolve loot retention on death/success, card expiry, world layout and remaining P02 choices. No new architecture, targets, art, controls or implementation scope approved.
