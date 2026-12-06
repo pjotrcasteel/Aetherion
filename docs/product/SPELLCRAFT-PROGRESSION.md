@@ -70,7 +70,11 @@ V08.21 approved: Arcane Web has Minor (small stackable upgrades), Major (substan
 
 ## Hybrid Arcane Web discovery (V08.22)
 
-V08.22 approved (option C): hybrid Arcane Web discovery. The overall Web structure and six schools are visible; deeper nodes and effects are progressively revealed through School Mastery and actual investment. Some Legendary nodes remain hidden until discovery conditions are met, including cross-school discoveries. Visible nodes provide enough information for informed choices. Discovery is distinct from activation eligibility; exact reveal thresholds, knowledge persistence after respec, visual treatment and first-playable breadth remain open. No scope or phase expansion. See [product vision](PRODUCT-VISION.md) for authoritative detail.
+V08.22 approved (option C): hybrid Arcane Web discovery. The overall Web structure and six schools are visible; deeper nodes and effects are progressively revealed through School Mastery and actual investment. Some Legendary nodes remain hidden until discovery conditions are met, including cross-school discoveries. Visible nodes provide enough information for informed choices. Discovery is distinct from activation eligibility; exact reveal thresholds, visual treatment and first-playable breadth remain open. No scope or phase expansion. See [product vision](PRODUCT-VISION.md) for authoritative detail.
+
+## Permanent Arcane Web discovery (V08.23)
+
+V08.23 approved: permanent Arcane Web discovery survives death, archetype changes and full respec. Distinguish undiscovered, discovered and activated nodes; knowledge does not confer power or bypass prerequisites. Complete discovery is a long-term attainable objective, while the finite Arcane Point budget prevents simultaneous activation of the entire Web. Discovery progress counts and detailed presentation remain illustrative/open. No first-playable scope expansion. See [product vision](PRODUCT-VISION.md) for authoritative detail.
 
 ## Approved first-playable scope and candidate proof
 

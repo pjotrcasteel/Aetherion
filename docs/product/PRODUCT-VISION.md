@@ -442,8 +442,22 @@ Candidate acceptance: distinguish node types and prerequisites, prevent prematur
 
 The owner selected C: show the overall Web structure and Schools of Magic while progressively revealing deeper nodes and their effects through School Mastery and actual investment. Some Legendary nodes remain hidden until specific discovery conditions are met, including Hybrid Legendary nodes revealed by development across multiple schools. Discovery of magic itself is a long-term gameplay reward. Visible nodes must communicate sufficient effects and prerequisites for informed investment choices; avoid requiring blind investment.
 
-Distinguish revealing a node from meeting its activation prerequisites, paying its cost and applying its effects. V08.18 respec and V08.21 Legendary prerequisite rules remain binding; discovering a node does not bypass investment or mastery requirements. Exact reveal thresholds, hinting and visual treatment, whether knowledge persists after respec, and first-playable breadth remain open.
+Distinguish revealing a node from meeting its activation prerequisites, paying its cost and applying its effects. V08.18 respec and V08.21 Legendary prerequisite rules remain binding; discovering a node does not bypass investment or mastery requirements. Exact reveal thresholds, hinting and visual treatment, and first-playable breadth remain open; V08.23 confirms permanent discovery.
 
 Candidate acceptance: demonstrate a visible overview, progressively revealed deeper information and informed choices; later verify hidden school and hybrid Legendary discoveries without premature activation. First playable remains the agreed initial Fire Tier I Web slice; no requirement to implement every school, hidden Legendary or the full Web.
+
+## V08.23 — Permanent Arcane Web discovery (approved)
+
+The owner approved permanent knowledge of discovered nodes, including after a full respec. Distinguish three player-facing states:
+
+- Undiscovered: effect and exact prerequisites are not yet known.
+- Discovered: knowledge is retained, whether or not activation prerequisites are currently satisfied.
+- Activated: purchased, currently eligible node; effects apply subject to any conditional spell/mutator requirements.
+
+Discovery survives death, archetype changes and respec; activation is still governed by the finite Arcane Point budget and current prerequisites. The player can ultimately discover 100% of the Web without activating 100% simultaneously. Discovery progress and breakdowns by node category are proposed presentation directions; the example counts and percentages are illustrative only.
+
+Design principle: **Knowledge is permanent. Power is a choice.**
+
+Candidate acceptance: reveal a node, retain its knowledge across respec and other relevant lifecycle changes, remove its effect when activation prerequisites no longer hold, and prevent discovery from granting unearned power. Exact progress UI, disclosure rules and first-playable breadth remain open. No scope or phase expansion.
 
 Next discussion: define first-playable progression and Arcane Web investment details, then defensive effects/triggers, boss mechanics, procedural scope and preparation/reward balance. Consolidate P02 only after owner agreement. No P03, architecture, technology or production implementation authorized.
