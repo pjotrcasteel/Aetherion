@@ -424,4 +424,18 @@ The first Arcane Point must be attainable during the first Hunt without requirin
 
 Candidate acceptance: demonstrate a fresh character earning a first Arcane Point before defeating Ashfang in a representative first Hunt, retaining the earned progression after failure and subsequently investing outside the Hunt. Validate early pace against actual playtesting; do not mandate a particular XP amount, duration, level count or endgame implementation.
 
+## V08.21 — Arcane Web node design and Legendary hybrids (approved)
+
+The owner approved five distinct node categories:
+
+- Minor: small, stackable improvements.
+- Major: more substantial improvements requiring prior investment.
+- Keystone: distinctive effects that influence playstyle and require meaningful school development.
+- Mutator: conditional amplifiers of already researched and equipped mutators; no automatic research or additional Main Spell capacity.
+- Legendary: exceptional effects with multiple active surrounding prerequisite nodes. Five surrounding nodes is the owner's illustrative example, not a fixed universal count.
+
+Both School Legendary nodes, rewarding deep specialization in a single school, and Hybrid Legendary nodes, rewarding investment in multiple schools through unique cross-school synergies, are approved. Preserve finite regular Arcane Point budget and meaningful build choices. On respec, a Legendary effect must cease when its prerequisites are no longer met. Mastery and investment thresholds and possible Wyrm-tier requirements are design candidates; exact rules, node placement, activation cost, number, visual treatment and effects remain open. Thermal Shock (Burn plus Chill) is an illustrative hybrid effect, not an approved combat mechanic.
+
+Candidate acceptance: distinguish node types and prerequisites, prevent premature Legendary activation and retain the shared point budget; demonstrate school and hybrid paths later and invalidate effects after a prerequisite-breaking respec. First playable remains the agreed initial Fire Tier I Arcane Web slice; no requirement to implement every node category or hybrid path in it.
+
 Next discussion: define first-playable progression and Arcane Web investment details, then defensive effects/triggers, boss mechanics, procedural scope and preparation/reward balance. Consolidate P02 only after owner agreement. No P03, architecture, technology or production implementation authorized.
