@@ -57,3 +57,5 @@ The owner authorized P00 documentation setup in the newly created repository. No
 - 2026-12-06: V08.3 owner approved the complete existing Fire roster for the first playable: all seven ordinary mobs with simple Elite variants, optional chance-based The Reliquary, Bell Warden and Ashfang. This is content scope, not a guarantee of all enemies appearing in every Hunt or approval of historical mechanics, stats or assets.
 
 - 2026-12-06: V08.4 owner chose B, 15–25 minutes for now (first Hunt). Late-game Hunts may be about four times longer with safe points, and eventually Endless Mode. Later modes are deferred; target is not a hard timer or fixed stage split.
+
+- 2026-12-06: V08.5 owner approved all three spellcraft dimensions (attributes, behavior, appearance) for the first playable, with spectacular late-game magic as a long-term ambition, and requires one craftable defensive spell. Exact spells, activation, modifiers, recipes, appearance controls and balance remain open.
