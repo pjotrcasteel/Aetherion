@@ -1,6 +1,6 @@
 # P02.1 — Product vision proposal
 
-Status: PARTIALLY APPROVED — owner approved V01 and V02 direction on 2026-12-06, plus gate-based Hunt card timing and balance intent under V07. V03–V06, detailed V07 and V08 remain open. No engine decomposition, target platform or technology is approved. The owner authorized entry into P02; all existing [non-negotiables](../memory/NON_NEGOTIABLES.md) remain binding. Historical inspiration and limitations are in the [P01 synthesis](../retrospective/P01-04-EVIDENCE-AND-SYNTHESIS.md) and [product history](../retrospective/P01-03-PRODUCT-HISTORY.md).
+Status: PARTIALLY APPROVED — owner approved V01 and V02 direction on 2026-12-06, plus material-driven spellcraft outside Hunts and cumulative gate-based Hunt cards under V07. V03–V06, detailed V07 and V08 remain open. No engine decomposition, target platform or technology is approved. The owner authorized entry into P02; all existing [non-negotiables](../memory/NON_NEGOTIABLES.md) remain binding. Historical inspiration and limitations are in the [P01 synthesis](../retrospective/P01-04-EVIDENCE-AND-SYNTHESIS.md) and [product history](../retrospective/P01-03-PRODUCT-HISTORY.md).
 
 ## Proposed north star
 
@@ -21,13 +21,13 @@ Aetherion enables games in living, physically coherent worlds where player actio
 
 ## First game — WyrmForge (approved direction)
 
-The owner chose to build WyrmForge, emphasizing magic creation and experimentation, satisfying visible growth in power, and overcoming defeat through later success. Hunt cards provide substantial but not overpowered upgrades when the player reaches the gate to the next area, rather than interrupting combat. The precise genre label, setting details and historical canon are not automatically approved. Candidate audience: players who enjoy exploration, experimenting with abilities, tactical environmental interaction and approachable action combat. Start single-player; multiplayer or competitive systems are not presumed.
+The owner chose to build WyrmForge, emphasizing magic creation and experimentation, satisfying visible growth in power, and overcoming defeat through later success. Hunt cards provide smaller, stackable upgrades when the player reaches the gate to the next area, rather than interrupting combat. The cumulative gains are substantial but must not overshadow the player's own crafted magic. The precise genre label, setting details and historical canon are not automatically approved. Candidate audience: players who enjoy exploration, experimenting with abilities, tactical environmental interaction and approachable action combat. Start single-player; multiplayer or competitive systems are not presumed.
 
 Example player loop:
-1. Prepare a small set of abilities and choose an expedition objective.
+1. Create and customize magic outside the Hunt using found materials; prepare the build and choose an expedition objective.
 2. Enter a coherent environment, observe its inhabitants and find a meaningful route.
 3. Fight and explore the area without interrupting combat for card selection; use magic against enemies and the environment where appropriate.
-4. Reach the gate to the next area, choose a meaningful Hunt card upgrade, then experience the increased power in subsequent combat.
+4. Reach the gate to the next area for 2–3 cards (offer versus granted count to clarify), then experience cumulative increases in power in subsequent combat.
 5. Find a discovery or reward, complete or leave the expedition, and retain only the consequences/progression appropriate to that game mode.
 6. Make a meaningful improvement and choose the next expedition.
 
@@ -57,7 +57,7 @@ No fixed map dimensions, enemy count, session duration, frame rate or exact cont
 | V04 | Visual identity | Explore readable 2.5D stylized presentation with physically 3D world where useful | Full 3D or other style; don't confuse geometry representation with artwork/camera or select renderer here. |
 | V05 | Controls | Low-friction movement with deliberate ability choices; optional aiming assist to investigate | Manual action, automatic combat or hybrid; test on real target inputs. |
 | V06 | Platforms | Discuss mobile-first vs desktop-first; historical mobile goal is not automatically inherited | Mobile primary with desktop dev/play, desktop primary with mobile later, or both equally; changes technical and UX budget. |
-| V07 | Progression | **PARTIALLY APPROVED — substantial but balanced Hunt cards at gates to next areas, not during combat** | Card duration, offer count, stacking, rarity, permanent progression, failure/reward rules and numerical balance remain open. |
+| V07 | Progression | **PARTIALLY APPROVED — material-driven spell customization outside Hunts; 2–3 smaller stackable cards per gate; cards support, not replace, crafted magic** | Whether 2–3 means offers or acquired cards, card lifetime, exact stacking, rarity, material retention, failure/reward rules and numerical balance remain open. |
 | V08 | First proof / non-goals | Small coherent single-player slice before expansive content | Different scope only by explicit owner decision. |
 
 ## Proposed non-goals for first proof
@@ -76,12 +76,18 @@ Owner response: “Eens, B” to the explicit three-option discussion (A game fi
 
 The owner wants WyrmForge rather than a different reference game. Magic creation and experimentation must be a major central pillar, not a peripheral crafting feature. The owner emphasizes the satisfaction of larger explosions, higher damage numbers, becoming stronger, being defeated and later overcoming the challenge. World simulation serves enjoyable play rather than replacing that goal. During a Hunt, cards make the player stronger; move card decisions from combat to the moment the gate to the next area has been reached. Cards must be substantial upgrades but not overpowered. These are approved directions, not fixed balance values.
 
+### V07 refinement — owner direction, 2026-12-06
+
+The owner clarified that the player can fully customize magic outside Hunts, with customization earned through finding materials (grind). Material acquisition and spell creation are a major long-term motivation. Hunt cards must not be so cool or powerful that the player's own spell is overshadowed; they should not fundamentally change the magic. Cards may provide varied supporting benefits, such as auras, health regeneration, armor and increased area damage. The owner wants 2–3 cards per gate and smaller changes that add up through stacking. This supersedes the earlier emphasis on large individual card upgrades and the proposed spell-transforming additional projectile/burning-ground cards. Substantial power growth should arise cumulatively, while preserving the player's crafted spell identity. Do not silently interpret the requested 2–3 cards as either the number offered or the number acquired.
+
 ### Proposed design for discussion — not approved
 
-- Two complementary layers: player-designed spells outside the Hunt, with Hunt card upgrades modifying the build during the journey. Whether card effects expire on exit/death or unlock lasting research remains open.
-- Gate rhythm: fight/explore → reach gate → safe card choice → enter next area and experience the upgrade. The exact gate safety/pause/activation rules and whether all gates reward cards are open.
-- Cards should create visibly noticeable changes (impact size, damage, extra projectiles, secondary effects, etc.), not tiny invisible increments. Offer viable alternatives appropriate to the existing spell build; avoid mandatory picks, runaway multiplicative stacking and unlimited chained procs. Preserve readable telegraphs, meaningful challenge and attainable recovery. No exact percentages, offer count or rarity design approved.
-- Example candidate cards: larger blast with higher damage; additional smaller projectile; burning ground after impact. These illustrate different upgrade identities, not final mechanics or stats. Avoid turning every upgrade into a mandatory penalty or scaling opponents so tightly that the player never feels stronger.
-- Proposed verification: compare before/after cards against the same enemies; test build combinations and repeated offers; evaluate whether upgrades feel impactful and defeat leads to learning rather than arbitrary difficulty. Use deterministic simulations and real playtests; numerical limits are later balancing work.
+- Spellcraft owns a spell's identity, mechanics and authored design. Cards supply run modifiers or bounded supporting effects; auras may be independent supporting effects, not replacements for the primary magic. Specific material recipes, visual customization rules, and the degree of customization are later design work; "fully customize" is a product intent, not unlimited arbitrary implementation.
+- Gate rhythm: fight/explore → reach gate → safe card reward/choice → enter next area and experience cumulative power growth. Gate safety, number of offers versus actual awards and whether all gates reward cards are open.
+- Prefer small readable buffs with meaningful cumulative impact; no card should make the player's material-earned spell feel obsolete. Candidate modifiers include magic damage, area radius, health, regeneration, armor, cast speed, movement and critical effects. These are examples, not an approved catalog. Avoid runaway multiplication and mandatory picks; ensure defenses cannot trivially become invulnerability.
+- Example only: eight additive +8% damage cards on a 100-damage spell give 164 damage. This illustrates stacking rather than selecting a balance value. Per-stat stacking rules and caps require evidence and owner approval.
+- Candidate material loop: find ingredients in expeditions, return, experiment with a spell, test it in the next Hunt. Avoid making material acquisition solely repetitive or dependent on an unbeatable encounter. Material sources, drop rates, recipes, losses on defeat, and whether secured materials persist are open.
+- Proposed verification: compare before/after cards against the same enemies; test cumulative and cross-stat combinations; confirm crafted spell behavior and identity remain recognizable; evaluate whether upgrades feel rewarding, cards don't dominate crafting, and defeat leads to learning. Use deterministic simulations and real playtests; numerical limits are later balancing work.
+- Card expiry at Hunt end is a recommendation, not yet approved. The owner distinguished outside-Hunt crafting from inside-Hunt rewards but did not explicitly approve expiry/retention rules.
 
-Next discussion: V07 card lifetime and the relationship between permanent spellcraft and in-Hunt power; V03 world/gate structure remains open. Do not select the art, controls, targets, architecture or first playable scope by implication.
+Next discussion: clarify whether 2–3 cards per gate means cards to choose from or cards actually acquired. Then resolve card lifetime, material retention on success/failure, and V03 world/gate structure. Do not select art, controls, targets, architecture or first playable scope by implication.
