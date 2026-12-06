@@ -1,6 +1,6 @@
 # P01.4 — Evidence and retrospective synthesis
 
-Status: retrospective deliverable ready for owner acceptance, not approved P02. Historical sources remain read-only. This is a bounded evidence-based retrospective, not a release certification, exhaustive source/commit audit or new performance test.
+Status: retrospective delivered; owner explicitly authorized starting P02 on 2026-12-06. This does not resolve the historical evidence limitations. Historical sources remain read-only. This is a bounded evidence-based retrospective, not a release certification, exhaustive source/commit audit or new performance test.
 
 ## Scope and reproducibility
 
@@ -94,6 +94,6 @@ Other historical witnesses:
 - [x] Historical product intent, rejected/deferred ideas and technology rationale reconstructed from records.
 - [x] Selected actual historical workflow results, job failures, device report limitations and acceptance gaps reconciled.
 - [x] Lessons, explicit exclusions and open design questions recorded; no historical repo changes or production code.
-- [ ] Owner accepts retrospective and explicitly authorizes P02.
+- [x] Owner authorized starting P02 on 2026-12-06 after retrospective delivery; treated as acceptance to progress, not certification of historical engines.
 
-Unresolved evidence: full original chat history and commit-by-commit chronology; exhaustive import/call graph; full historical logs/artifacts and raw device reports; executed tests or current real device measurements. None is claimed complete. This bounded retrospective is ready for owner review; if deeper verification is needed, agree a focused follow-up before approval. Do not mark the entire historic engine or game accepted, and do not enter P02 without owner authorization.
+Unresolved evidence: full original chat history and commit-by-commit chronology; exhaustive import/call graph; full historical logs/artifacts and raw device reports; executed tests or current real device measurements. None is claimed complete. The owner authorized progression to P02. If deeper historical verification is needed later, agree a focused follow-up. Do not mark the entire historic engine or game accepted.
