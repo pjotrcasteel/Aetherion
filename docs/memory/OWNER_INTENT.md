@@ -45,3 +45,5 @@ The owner authorized P00 documentation setup in the newly created repository. No
 - 2026-12-06: V08 first-playable scope direction — owner wants the first slice through the Wyrm, including the rare and miniboss, with one gate before miniboss and Wyrm. Define the detailed scope together. Rare enemy/encounter is an interpretation to confirm; archetype, counts, encounter specifics, spellcraft depth, rewards and acceptance remain open.
 
 - 2026-12-06: V08 refinement proposed by owner — include the map generator in the first playable Hunt so each Hunt feels different yet handcrafted, while automatically generated. Treat as desired scope for joint V08 acceptance; specific generation approach, quality thresholds and map details are open.
+
+- 2026-12-06: V03/V08 — Fire first archetype approved. Every Hunt starts from a forest path; increasingly visible archetype influence toward Wyrm. Fire volcano ascent, Ice/Frost snowy mountain, Companion primeval forest are owner examples. Companion naming is not a confirmed rename of Summoner. Exact generation and transition rules remain open.
