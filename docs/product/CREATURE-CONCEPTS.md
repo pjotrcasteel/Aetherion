@@ -21,6 +21,10 @@ Sources: [creatures and encounter ecology](https://github.com/pjotrcasteel/Wyrmf
 
 The Reliquary, Bell Warden and Ashfang are the existing named Fire encounter concepts, not newly proposed monsters. The owner approved all seven ordinary Fire creatures, their simple Elite variants, and these three named special encounters for the first playable on 2026-12-06. The full roster is supported, not necessarily spawned in every Hunt. Mechanics and balance must be reconciled with V08 rather than automatically carrying over historical arena rules. The Rare is not guaranteed in every Hunt. The approved single safe gate precedes the miniboss and Wyrm. On 2026-12-06 the owner explicitly approved Bell Warden as mandatory: defeat it in the current Hunt before accessing Ashfang; alternate routes and destruction must not bypass this milestone. The Reliquary remains optional. Boss mechanics and exact access presentation remain open.
 
+## Enemy terrain interaction (V08.30 approved)
+
+V08.29–30 approved: hybrid boss phase transitions can depend on health, combat events and environmental conditions; Tier I stays relatively predictable, later tiers more dynamic. Ashfang has an aerial sequence: takeoff, fire breath across terrain, then a powerful landing attack aimed at the player with readable counterplay. Enemy attacks can cause real terrain damage, including normal, Elite, Rare (explicitly The Reliquary), miniboss (Bell Warden) and Wyrm encounters; especially powerful bosses reshape the battlefield. Effects depend on attack and terrain; preserve safe gates, reachable mandatory progression, fair readable counterplay and mobile performance. The Reliquary remains optional. Exact attack patterns, thresholds, terrain effects and balance remain open. No phase advancement. The creature-specific attacks remain open; this does not adopt historical runtime behavior. See [product vision](PRODUCT-VISION.md).
+
 ## Other recovered concepts (not first-slice expansion)
 
 | Region | Ordinary creatures | Special encounters |
