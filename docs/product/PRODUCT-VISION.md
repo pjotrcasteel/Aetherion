@@ -512,4 +512,14 @@ Preserve meaningful positional counterplay and mobile readability. Terrain chang
 
 Candidate first-playable acceptance: demonstrate enemy-caused terrain damage beyond cosmetic effects, distinct terrain interactions for The Reliquary, Bell Warden and Ashfang, Ashfang's readable aerial sequence with terrain-directed fire breath and player-targeted landing attack, and continued valid traversal and mandatory progression. Verify varied arena states and preserve optional Rare encounters. No higher-tier gameplay or implementation authorized.
 
+## V08.31 — Environmental combat synergy (approved)
+
+The owner approved one coherent physical world in which both players and enemies can experience consequences of combat-driven environmental changes. Enemies may be affected by physical consequences of their own attacks and attacks by other enemies, depending on resistances and properties. Players may deliberately use those interactions to their advantage. Shared physical rules do not imply identical resistances, vulnerabilities, or direct friendly-fire targeting policies for every entity.
+
+Design principle: **One world. Shared physics. Emergent combat.**
+
+Illustrative interactions include Ashfang exposing hidden resources through rock destruction, Bell Warden collapsing a pillar whose debris damages enemies, The Reliquary exposing a hidden passage, Ash Slinger igniting vegetation that spreads fire, and a Wyrm opening a fissure that allows lava to flow. These are candidate examples, not mandatory first-playable mechanics, approved loot sources or commitments to specific simulation features. Wyrm-exclusive materials still originate only from legitimate Wyrm victories. Preserve V08.13 and V08.30: optional Rare encounters, safe gates, mandatory Bell Warden progression, readable counterplay and viable traversal.
+
+Candidate first-playable acceptance: demonstrate at least one meaningful enemy-caused environmental consequence that can affect another enemy or the originating enemy where its properties permit, and demonstrate deliberate player use of the interaction. Exact hazards, material provenance for exposed ordinary resources, resistance and direct friendly-fire rules, kill/XP/loot attribution, simulation limits and performance acceptance remain open. No implementation architecture or scope expansion authorized.
+
 Next discussion: refine Bell Warden, The Reliquary and Ashfang encounter mechanics, then procedural scope and preparation/reward balance; resolve remaining detailed defensive semantics and acceptance before P02 consolidation. Consolidate P02 only after owner agreement. No P03, architecture, technology or production implementation authorized.
