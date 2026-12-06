@@ -1,6 +1,6 @@
 # Lessons learned
 
-Initial register plus P01.1 source-backed findings; full retrospective remains open.
+Historical register consolidated through P01.4; P02 authorized with evidence limitations retained.
 
 | ID | Observation / evidence | Prevention |
 | --- | --- | --- |
@@ -67,4 +67,4 @@ See [retrospective synthesis](../retrospective/P01-04-EVIDENCE-AND-SYNTHESIS.md)
 | L25 | Historical terrain-only iPhone soak ended near 17 ms rolling p95 but omitted long frame intervals and had a telemetry gap; Android Firefox sustained ~24 FPS. | Full-session timing continuity, named hardware/browser and representative workload; do not infer thermal cause or transfer old targets. |
 | L26 | V1 synthetic painter visits reduced 37.5%, not a measured phone FPS gain; real visual acceptance rejected near-black scene. | Separate operation counts, real device frame/thermal evidence and owner visual/gameplay acceptance. |
 
-P01 retrospective deliverable ready for owner acceptance. No new product/architecture decisions; no executed tests or raw device verification during P01.
+P01 retrospective delivered and owner authorized P02. No new product/architecture decisions were made during P01; no executed tests or raw device verification during P01.

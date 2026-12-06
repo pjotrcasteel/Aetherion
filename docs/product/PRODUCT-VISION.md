@@ -1,12 +1,12 @@
 # P02.1 — Product vision proposal
 
-Status: PROPOSED — owner discussion, 2026-12-06. This document does not approve any new product feature, engine decomposition, platform or technology. The owner authorized entry into P02; all existing [non-negotiables](../memory/NON_NEGOTIABLES.md) remain binding. Historical inspiration and limitations are in the [P01 synthesis](../retrospective/P01-04-EVIDENCE-AND-SYNTHESIS.md) and [product history](../retrospective/P01-03-PRODUCT-HISTORY.md).
+Status: PARTIALLY APPROVED — owner approved V01 (Platform + Reference Game) on 2026-12-06; V02–V08 remain proposed/open. No new game feature, engine decomposition, target platform or technology is approved. The owner authorized entry into P02; all existing [non-negotiables](../memory/NON_NEGOTIABLES.md) remain binding. Historical inspiration and limitations are in the [P01 synthesis](../retrospective/P01-04-EVIDENCE-AND-SYNTHESIS.md) and [product history](../retrospective/P01-03-PRODUCT-HISTORY.md).
 
 ## Proposed north star
 
 Aetherion enables games in living, physically coherent worlds where player actions have understandable, lasting consequences and different systems interact naturally. The first game proves that promise through an enjoyable experience rather than a collection of engine demonstrations.
 
-Two distinct products: Aetherion is the reusable world-simulation and game platform; the first game is its concrete proving ground, with its own rules, content, identity and progression. WyrmForge is a historical reference, not the mandated title or exact specification of the first game. Build reusable capabilities against real game needs; do not attempt a universal commercial engine or a generic editor before proving the first game.
+**Approved direction V01:** Two distinct products: Aetherion is the reusable world-simulation and game platform; the first game is its concrete proving ground, with its own rules, content, identity and progression. WyrmForge is a historical reference, not the mandated title or exact specification of the first game. Build reusable capabilities against real game needs; do not attempt a universal commercial engine or a generic editor before proving the first game.
 
 ## Experience pillars (proposed)
 
@@ -47,11 +47,11 @@ Proposed acceptance questions:
 
 No fixed map dimensions, enemy count, session duration, frame rate or exact control scheme approved here. P02 subsequent slices define measurable experience criteria; P04/P05/P08/P09 refine architecture, target budgets, technical validation and milestones.
 
-## Decision register — unresolved
+## Decision register
 
 | ID | Topic | Recommendation for discussion | Alternatives / consequence |
 | --- | --- | --- | --- |
-| V01 | Platform vs product | Reusable platform proven by one real game | Game-first reusable components; platform-only toolkit risks no meaningful gameplay proof. |
+| V01 | Platform vs product | **APPROVED — B: Platform + Reference Game (2026-12-06)** | Independent reusable engines proven in one concrete game; avoid both game-specific engine lock-in and years of speculative platform-only development. |
 | V02 | First game | Dark-fantasy action-adventure/roguelite with spellcraft and expeditions | Different genre/setting, open-world sandbox, or different core loop; affects world needs. |
 | V03 | World | Coherent physically interactive regions; meaningful persistent changes where relevant | Fully continuous open world, run-local expeditions, or hybrid; determine persistence semantics and scale. |
 | V04 | Visual identity | Explore readable 2.5D stylized presentation with physically 3D world where useful | Full 3D or other style; don't confuse geometry representation with artwork/camera or select renderer here. |
@@ -68,4 +68,8 @@ Not a general-purpose engine marketplace/editor, MMO, multiplayer service, compe
 
 P02.1: record this proposal and owner authorization to enter P02. P02.2: resolve owner choices on first game, world/agency and progression. P02.3: agree audience, platforms, controls, visual identity and first-playable scope/acceptance. P02.4: consolidate approved vision and explicit exclusions, record rationale and obtain owner approval before P03. Slices may be adjusted with owner agreement. No product proposal becomes canon merely because this document is merged.
 
-Next discussion: decide V01 first — does the owner want a reusable platform built around one first game, or a more general simulation platform with no fixed first-game genre? The recommendation is one concrete game as proof, not a general-purpose toolkit.
+## V01 — approved rationale and consequences
+
+Owner response: “Eens, B” to the explicit three-option discussion (A game first; B platform + reference game; C platform first). B balances independent reusable engines with real gameplay evidence. This rationale describes the agreed option, not additional owner statements. Keep game rules, content and identity separate from reusable engine capabilities; evolve capabilities against actual needs of the reference game. A second game, generic editor or all engine domains are not prerequisites for the first playable proof. Engine granularity, contracts, implementation order and stack remain later decisions. The selection does not approve the proposed genre, art, gameplay, controls, devices or persistence.
+
+Next discussion: V02 — first game direction. Compare retaining the WyrmForge gameplay concept with a new setting using similar gameplay principles, or a substantially new gameplay concept. Recommend retaining the strongest dark-fantasy spellcraft/exploration ideas if the owner still wants them, with no automatic inheritance of old canon. Record the owner's choice before moving to world and progression.
