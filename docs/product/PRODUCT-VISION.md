@@ -416,4 +416,12 @@ The numerical cap, total points, earning curve, Ascension eligibility, progressi
 
 Candidate later acceptance: verify that regular progression stops awarding points at the agreed cap, the full Web cannot be activated simultaneously, and post-cap progression remains meaningful without bypassing investment prerequisites. No specific Ascension implementation or balance approved.
 
+## V08.20 — Early game progression (approved)
+
+The owner approved an initially fast, gradually slowing advancement pace for Character Level and School Mastery, with increasing XP requirements for subsequent levels or mastery milestones. Early game should provide frequent meaningful progress, mid game should broaden specialization and cross-school options, and late game should require greater effort toward advanced upgrades. The exact curve shape, numerical rates, rewards and thresholds are balancing decisions, not approved formulas.
+
+The first Arcane Point must be attainable during the first Hunt without requiring an Ashfang victory. This is a reachable progression target, not a guaranteed point for every possible short or abandoned attempt. Failed Hunts retain legitimately earned Character XP and School Mastery under V08.17. Preserve the finite regular point budget and separate deferred Ascension system. Higher Wyrm tiers and Endless Mode remain deferred beyond first playable.
+
+Candidate acceptance: demonstrate a fresh character earning a first Arcane Point before defeating Ashfang in a representative first Hunt, retaining the earned progression after failure and subsequently investing outside the Hunt. Validate early pace against actual playtesting; do not mandate a particular XP amount, duration, level count or endgame implementation.
+
 Next discussion: define first-playable progression and Arcane Web investment details, then defensive effects/triggers, boss mechanics, procedural scope and preparation/reward balance. Consolidate P02 only after owner agreement. No P03, architecture, technology or production implementation authorized.
