@@ -1,6 +1,6 @@
 # Main Spell, Research and Arcane Web progression
 
-Status: owner-approved concept continuity, 2026-12-06. Owner confirms upgrading the Main Spell through tier/level 5, gaining mutator capacity, researching mutators and integration with the existing skill-tree concept. The exact socket ladder requires clarification because current wording ("every tier can add a mutator") and the latest historical override differ. No runtime, old numerical balance or full endgame implementation adopted.
+Status: owner-approved concept continuity, 2026-12-06. Owner confirms upgrading the Main Spell through tier/level 5, gaining mutator capacity, researching mutators and integration with the existing skill-tree concept. The owner explicitly confirmed the latest V1 socket ladder: 0/1/2/3/5 available mutator sockets at signature levels 1–5. No runtime, old numerical balance or full endgame implementation adopted.
 
 ## Historical sources
 
@@ -18,11 +18,11 @@ Status: owner-approved concept continuity, 2026-12-06. Owner confirms upgrading 
 
 Mutators compose into one evolving spell, affecting attributes, behavior and appearance. Player intentionally equips compatible researched choices. Learning, capacity and equipment are distinct; empty sockets are legal. Preserve the prior accepted material rarity rules, Wyrm-only origin of exclusive materials, and pre-Hunt permanent configuration. Hunt Cards support the prepared magic and remain temporary; they cannot increase permanent core level, research mutators or unlock permanent slots. The separately craftable automatic defensive spell remains approved; do not assume it has the same five-slot ladder.
 
-## Socket ladder: historical evidence and explicit open choice
+## Socket ladder (approved)
 
 The earlier 20 October 2026 rule was one socket per level. The 5 November owner override in canonical V1 replaced it with the following:
 
-| Signature level | Latest V1 capacity | Earlier V1 capacity |
+| Signature level | Approved Aetherion capacity (latest V1) | Superseded V1 capacity |
 | --- | ---: | ---: |
 | 1 | 0 | 1 |
 | 2 | 1 | 2 |
@@ -30,7 +30,7 @@ The earlier 20 October 2026 rule was one socket per level. The 5 November owner 
 | 4 | 3 | 4 |
 | 5 | 5 | 5 |
 
-Latest V1 starts with a usable unmodified Fireball, opens the first socket after the first paid upgrade, and opens two final sockets at level 5. The historical double-unlock capstone still required fresh-save balancing and owner signoff. The older 1–5 rule is explicitly superseded in V1; the current Aetherion owner wording could indicate returning to it. Do not silently adopt either as the new binding capacity ladder. Confirm choice. Five permanent levels, research-gated mutator capacity and a maximum five simultaneously equipped mutators are the intended concept; exact intermediate capacity is unresolved. Distinguish signature level, research tier, Wyrm/Hunt tier, mastery and temporary Hunt power. No automatic equivalence between a level-5 spell and a Tier-V Wyrm or mandatory exponential per-level stat formula.
+Latest V1 starts with a usable unmodified Fireball, opens the first socket after the first paid upgrade, and opens two final sockets at level 5. The owner confirmed this latest V1 ladder for Aetherion on 2026-12-06. The earlier 1/2/3/4/5 rule is superseded. Level 1 has no available slots; level 2 opens the first, levels 3 and 4 open one each, and level 5 opens the final two. Five permanent levels and a maximum of five simultaneously equipped researched compatible mutators are binding product rules. Capacity does not grant knowledge or automatically equip a mutator. The capstone's power balance still requires playtesting. Distinguish signature level, research tier, Wyrm/Hunt tier, mastery and temporary Hunt power. No automatic equivalence between a level-5 spell and a Tier-V Wyrm or mandatory exponential per-level stat formula.
 
 ## Historical research and Web details to retain as design references
 
@@ -42,6 +42,6 @@ Latest V1 starts with a usable unmodified Fireball, opens the first socket after
 
 ## Candidate first-playable proof
 
-Fire signature, secured material reward, one meaningful core upgrade and slot unlock, research and equip a compatible mutator, demonstrate its actual attributes/behavior/appearance in a subsequent Hunt, and show a small meaningful Web specialization or conditional mutation amplifier. Include the already approved defensive spell. This is a proposed minimum demonstration, not an approval to implement all five levels, ten historical mutation targets, a full six-school Web, or higher Wyrm tiers in the first playable. Test that capacity alone does not grant knowledge, locked/unresearched/incompatible choices cannot be equipped, removing a mutation also removes conditional enhancement, research persists across ordinary Hunt endings and temporary cards cannot bypass permanent progression. Exact progression costs, capacity, point earning, research steps, first-playable breadth, active-school policy, upgrade curve, and acceptance remain open.
+Fire signature, secured material reward, one meaningful core upgrade and slot unlock, research and equip a compatible mutator, demonstrate its actual attributes/behavior/appearance in a subsequent Hunt, and show a small meaningful Web specialization or conditional mutation amplifier. Include the already approved defensive spell. This is a proposed minimum demonstration, not an approval to implement all five levels, ten historical mutation targets, a full six-school Web, or higher Wyrm tiers in the first playable. Test that capacity alone does not grant knowledge, locked/unresearched/incompatible choices cannot be equipped, removing a mutation also removes conditional enhancement, research persists across ordinary Hunt endings and temporary cards cannot bypass permanent progression. Exact progression costs, point earning, research steps, first-playable breadth, active-school policy, upgrade curve, and acceptance remain open.
 
 Return to [product vision](PRODUCT-VISION.md) and [Wyrm progression](WYRM-PROGRESSION.md).
