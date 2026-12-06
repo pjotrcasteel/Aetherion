@@ -61,3 +61,5 @@ The owner authorized P00 documentation setup in the newly created repository. No
 - 2026-12-06: V08.5 owner approved all three spellcraft dimensions (attributes, behavior, appearance) for the first playable, with spectacular late-game magic as a long-term ambition, and requires one craftable defensive spell. Exact spells, activation, modifiers, recipes, appearance controls and balance remain open.
 
 - 2026-12-06: V08.6 owner chose fully preconfigured automatic defensive spell activation, explicitly no manual override. Configure before Hunt; preserve hybrid offensive casting and visible cooldown. Exact trigger conditions and defensive effects remain open.
+
+- 2026-12-06: V07/V08.7 owner confirmed five Wyrm tiers, Tier I strong and Tier V the pinnacle of its archetype; special Wyrm-exclusive materials drop only from Wyrms. Historical independent lineage ladder is a reference; exact unlocks, tier-exclusive material rules, rarity, payout, settlement and first playable Tier I confirmation remain open.
