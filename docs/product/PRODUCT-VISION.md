@@ -408,4 +408,12 @@ The owner selected C: allow Arcane Point redistribution outside Hunts at a mater
 
 Candidate acceptance: demonstrate an eligible paid respec outside a Hunt, reject an unaffordable or in-Hunt attempt, preserve levels/mastery and total earned Arcane Points, and prevent retention of invalidated deeper effects. The detailed interaction and numerical costs require later design. No additional first-playable scope approved here.
 
+## V08.19 — Character Level cap and Ascension (approved)
+
+The owner agreed to option C: a finite regular Character Level cap and limited Arcane Point budget so the entire Arcane Web cannot be active simultaneously. Respec remains available under V08.18. After reaching the regular cap, a separate endgame Ascension progression system supports continued meaningful permanent development. The owner emphasizes long-term player engagement. Preserve distinct builds and meaningful choices; Ascension must not circumvent the finite Web allocation budget. The desired retention direction is continued challenges and experimentation rather than merely higher numbers or grind.
+
+The numerical cap, total points, earning curve, Ascension eligibility, progression, rewards and limits require subsequent design. Ascension is explicitly deferred beyond the first playable; no extra school, Wyrm tier or mode is added to its scope.
+
+Candidate later acceptance: verify that regular progression stops awarding points at the agreed cap, the full Web cannot be activated simultaneously, and post-cap progression remains meaningful without bypassing investment prerequisites. No specific Ascension implementation or balance approved.
+
 Next discussion: define first-playable progression and Arcane Web investment details, then defensive effects/triggers, boss mechanics, procedural scope and preparation/reward balance. Consolidate P02 only after owner agreement. No P03, architecture, technology or production implementation authorized.
