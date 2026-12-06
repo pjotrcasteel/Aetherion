@@ -560,4 +560,14 @@ Reject artificial aggro boundaries that cause an enemy to abruptly turn around a
 
 Candidate first-playable acceptance: demonstrate awareness retained after losing sight, a search using last known information rather than live hidden player coordinates, meaningful differences in pursuit/disengagement between existing creatures, and absence of an artificial boundary-triggered instant full health reset. Exact memory durations, perception confidence, state transitions, warning propagation, pursuit limits, healing/recovery and simulation budgets remain open. No architecture, implementation or phase advancement authorized.
 
+## V08.36 — Simple emergent rewards (approved direction)
+
+The owner agreed to emergent rewards provided they do not become too complicated. Ordinary creature materials may remain available regardless of whether death results from the player, other creatures or the environment. The player earns XP for meaningful direct or indirect contribution to defeat, not unrelated autonomous creature deaths. Deliberately causing environmental damage or luring a creature into a hazard can qualify; do not make XP depend solely on the final hit.
+
+Prefer a simple binary eligibility rule for first playable; no contribution percentages, proportional damage-based XP accounting or elaborate scoring system. The precise minimum participation rule and how intentional indirect contributions are recognized remain open. The earlier scenario table is illustrative, not a requirement for separate award algorithms or guaranteed loot on every death.
+
+Preserve legitimate Wyrm victory and exclusive material provenance, existing reward banking, and the distinction between permanent XP and material security. Ordinary environmental deaths must not silently award Wyrm progression or bypass mandatory encounter milestones. Exact loot eligibility, XP amounts, school mastery attribution, repeat/revival safeguards and settlement remain open.
+
+Candidate acceptance: ordinary loot can be obtained after an environmental death, meaningful direct or indirect player participation can grant XP, and unrelated deaths do not grant player XP. Verify no duplicate reward and no progression bypass. Keep the rules understandable and implementation proportionate. No architecture, implementation or phase advancement authorized.
+
 Next discussion: refine Bell Warden, The Reliquary and Ashfang encounter mechanics, then procedural scope and preparation/reward balance; resolve remaining detailed defensive semantics and acceptance before P02 consolidation. Consolidate P02 only after owner agreement. No P03, architecture, technology or production implementation authorized.
