@@ -732,4 +732,12 @@ Extend the existing V08.15–24 progression direction to meaningful physical-wor
 
 Illustrative additional node ideas (not separately approved): Lightning recovery after a fall, Frost knockback resistance, Fire heat resistance and Necromancy corruption resistance. Existing Arcane XP/cooldown examples remain illustrative. No new school, final school name, damage formula, node tree, card or mandatory first-playable effect selected. No architecture, implementation or phase advancement.
 
+## V08.49 — Environmental progression (approved)
+
+V08.49 approved: selected environmental Arcane Web upgrades may overlap with temporary Hunt Cards and reinforce each other, making environmental survivability a meaningful alternative to pure damage investment. Preserve the existing cross-school investment and activation rules, temporary card lifecycle, accessible baseline traversal, uncontrolled-fall rules and finite permanent point budget. Avoid a separate resistance stat for every conceivable hazard. Lightning fall damage reduction is an illustrative future example; exact effects, values, stacking formulas, caps, costs and first-playable selections remain open. Fire Tier I unchanged; no implementation or phase advancement.
+
+The player can invest in lasting resilience through activated Arcane Web nodes and reinforce selected effects during a Hunt through temporary cards. Both should produce meaningful, understandable benefits in the physical world. Overlap is selective, not a requirement for every node or hazard to have a corresponding card. This extends V08.15–24 and V08.48 without creating an additional progression system.
+
+Illustrative Lightning example: a permanent 20% fall damage reduction and a temporary 15% reduction would combine to 35% under an additive model. This is an example, not an approved value, stacking formula, cap, specific node, card or first-playable effect. Preserve meaningful danger, ordinary movement and controlled descent without investment, existing reward banking and card expiration at definitive Hunt endings. Balance additive or other stacking, limits and effect categories during later design and testing. Lightning and cross-school gameplay remain deferred.
+
 Next discussion: refine first-playable Hunt layout and preparation/reward balance; resolve remaining detailed defensive semantics and acceptance before P02 consolidation. Consolidate P02 only after owner agreement. No P03, architecture, technology or production implementation authorized.
