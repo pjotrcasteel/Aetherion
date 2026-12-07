@@ -211,7 +211,7 @@ The owner chose option C with the isometric variant, citing available free conte
 
 The owner wants the first slice to reach the Wyrm and contain all principal encounter elements, explicitly the rare and miniboss, with one gate before proceeding to the miniboss and Wyrm. Do not truncate the first playable at the gate or replace the Wyrm with a miniboss. The owner wants to define the details together. The owner subsequently confirmed hidden chance-based Rare encounters and occasional Elite variants of ordinary enemies. Rare is optional and not guaranteed in a given Hunt.
 
-### Candidate first Hunt — discussion draft
+### Historical candidate first Hunt — discussion draft (see V08.50 and later approvals)
 
 | Stage | Candidate playable experience |
 | --- | --- |
@@ -740,4 +740,24 @@ The player can invest in lasting resilience through activated Arcane Web nodes a
 
 Illustrative Lightning example: a permanent 20% fall damage reduction and a temporary 15% reduction would combine to 35% under an additive model. This is an example, not an approved value, stacking formula, cap, specific node, card or first-playable effect. Preserve meaningful danger, ordinary movement and controlled descent without investment, existing reward banking and card expiration at definitive Hunt endings. Balance additive or other stacking, limits and effect categories during later design and testing. Lightning and cross-school gameplay remain deferred.
 
-Next discussion: refine first-playable Hunt layout and preparation/reward balance; resolve remaining detailed defensive semantics and acceptance before P02 consolidation. Consolidate P02 only after owner agreement. No P03, architecture, technology or production implementation authorized.
+## V08.50 — The first playable Hunt (approved consolidated scope)
+
+V08.50 approved: consolidated first-playable scope is a complete replayable Fire Tier I Hunt, from preparation through procedural woodland-to-volcanic exploration and combat, optional chance-based Reliquary, one safe gate, mandatory Bell Warden, Ashfang, Essence Absorption/results and permanent progression into another Hunt. Preserve all earlier approved roster, spellcraft, Arcane Web, lifecycle, destructible pixel-scale voxels, traversal, pacing and mobile-first requirements. Illustrative locations do not prescribe fixed map stages or arenas. No new major gameplay systems or scope expansion; detailed balance, defensive semantics and acceptance remain open. No implementation or phase advancement.
+
+| Stage | Approved experience |
+| --- | --- |
+| Preparation | Prepare offensive and defensive magic and allocate available Arcane Points; begin a Fire Tier I Hunt. |
+| Woodland | Begin on a forest path, explore meaningful alternate routes, gather materials and encounter ordinary creatures and possible Elite variants. |
+| Increasing Fire influence | Gradually transition into scorched and volcanic surroundings, with optional detours and possible discovery of The Reliquary. |
+| Safe gate | Exactly one before the miniboss and Wyrm; bank collected materials immediately, then two or three sequential one-of-three Hunt Card selections. No default HP restoration. |
+| The Bell Warden | Mandatory pre-lair guardian; defeat it before accessing Ashfang. Its ominous tolling and physical combat retain the approved V08.44 identity. |
+| Ashfang | Fire Wyrm climax on the volcano; ground and aerial combat, volcanic fury, real consequential terrain destruction and readable counterplay. |
+| Victory and next Hunt | Legitimate defeat immediately secures remaining materials and earned Wyrm loot; Essence Absorption, full result screen and return to preparation. Use earned progression to improve the build and experience it in a subsequent Hunt. |
+
+The labels describe an illustrative experience, not seven fixed physical areas, required intermediate stops, a fixed map or a fixed encounter script. Preserve the typical 15–25 minute completed Hunt target, with no timer. All seven approved ordinary Fire creatures and Elite eligibility are supported, not guaranteed to spawn in every Hunt. The Reliquary is optional and not guaranteed. Preserve safe gate protection, meaningful risk/reward, mandatory reachability and no destructive bypass of Bell Warden. Retain the approved 1:1 source-pixel voxel scale, simple automatic traversal, controlled descent and impact-dependent uncontrolled falls.
+
+Permanent progression includes the first Main Spell upgrade (level 1 to 2), research and equip a compatible mutator, a functional initial Fire Arcane Web (approximately 15–25 nodes, per V08.24), character XP/level, Fire mastery, earned respec, and the approved preconfigured automatic Flame Barrier/Blood Rune. A tester must experience an earned improvement in a later Hunt. Preserve immediate victory banking, no duplicate payouts, pause/resume without rewind, abandonment/death losing unbanked loot, permanent XP/mastery retention and temporary cards expiring on definitive Hunt endings. Failure may lead to further preparation; no forced loss, required Rare, arbitrary minimum spell-level lock or mandatory grind.
+
+The goal is a small complete game experience that motivates another Hunt, not a collection of engine demonstrations. The early V08 discussion draft is historical; this consolidated scope and later specific approved decisions govern where they differ. Specific numerical values, recipes, content distributions, exact defensive timing and measurable test thresholds remain open. Higher playable Wyrm tiers, other schools, cross-school play, Legendary activation, Ascension, longer expeditions, Endless and persistent-world mode remain deferred. No P03 or production implementation authorized.
+
+Next discussion: refine preparation/reward balance and remaining defensive semantics; consolidate acceptance and P02 for owner approval. Consolidate P02 only after owner agreement. No P03, architecture, technology or production implementation authorized.
