@@ -53,6 +53,10 @@ V08.36 approved with owner simplicity constraint: ordinary creature materials ma
 
 V08.43 approved: The Reliquary is a rare, non-guaranteed, optional ritual-based encounter associated with abandoned ruins and discoverable through environmental magical clues. Protective Ritual Wards, Corruption hazards, Deepening ritual escalation, actual terrain damage and valuable distinctive material rewards define its identity. Preserve readable counterplay, optionality, safe gates, mandatory Bell Warden before Ashfang, existing banking and Wyrm-exclusive material provenance. Exact spawn probability, habitat placement, attacks, ward protection, phase thresholds, withdrawal and rewards remain open. No old runtime code, numerical balance, arena rules or phase advancement adopted. See [product vision](PRODUCT-VISION.md) for the approved mechanics and candidate acceptance. The V1 canon remains a historical reference only.
 
+## Future Rare encounter variety (V08.43 clarification)
+
+V08.43 clarification: the owner explicitly intends multiple distinct Rare encounters in the eventual game; The Reliquary is only one of them and the first selected Rare for Fire Tier I first playable, not a limit on the future roster. Additional Rare identities, habitats, mechanics, school distribution, spawn rules and rewards remain open. No new first-playable encounters or phase expansion approved. The pending V08.44 Bell Warden proposal remains unapproved. Rare concepts should not be constrained to The Reliquary's ritual mechanics. Multiple Rares within a school are a possible future direction, not a fixed count. See [product vision](PRODUCT-VISION.md).
+
 ## Other recovered concepts (not first-slice expansion)
 
 | Region | Ordinary creatures | Special encounters |
