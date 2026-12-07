@@ -10,7 +10,7 @@ Aetherion is an independent personal game and simulation project. Do not import 
 5. If required information or access is missing, do not invent it. Recover evidence or stop at the relevant approval gate.
 
 ## Hard rules
-- C# engine implementation; no JavaScript engine runtime. No production implementation until preparation is approved.
+- C# engine implementation; no JavaScript engine runtime. No production implementation or delegation to ChatGPT Work until all preparation phases are complete and P10 is explicitly approved. Any P05 experiments are jointly handled during preparation.
 - Engines never reference or call one another directly. All coordination goes through the World Kernel using public contracts. State has one authoritative owner.
 - Kernel coordinates; it does not implement engine-specific rules. No shared mutable world state. Presentation cannot mutate simulation state.
 - Scope one issue and one small PR at a time; resolve defects promptly, verify the result, merge only when authorized and gates are satisfied, close completed issues and clean up branches.
