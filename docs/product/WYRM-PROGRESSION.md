@@ -86,6 +86,10 @@ V08.31 approved: environmental combat synergy uses one coherent physical world f
 
 V08.36 approved with owner simplicity constraint: ordinary creature materials may remain lootable regardless of death cause; XP rewards meaningful direct or indirect player participation, not unrelated creature deaths. Prefer a simple yes/no eligibility rule for first playable, not proportional damage or contribution scoring. Exact participation qualification, drops and balance remain open. Preserve Wyrm-exclusive material provenance and legitimate victory settlement, existing banking and progression. No new complex reward system, architecture or phase expansion. Ordinary loot eligibility must not be confused with Wyrm victory eligibility. See [product vision](PRODUCT-VISION.md).
 
-## 13. Decisions still needed
+## 13. Environmental influence per Wyrm tier (V08.39 approved)
+
+V08.39 approved: stronger Wyrm tiers exert stronger archetype-specific environmental influence, with meaningful differences in generated landscapes, visual identity, environmental hazards and material gathering opportunities, not merely stronger enemies. Preserve exponential overall Wyrm power (V08.7), hybrid procedural generation and gradual transitions (V08.37–38), safe gates, mandatory progression reachability and Wyrm-exclusive material provenance. Reusing the procedural generator with tier-specific influence profiles is the intended direction, not a selected architecture. Illustrative tier progression is not numeric balance. Fire Tier I first playable only; higher-tier profiles, hazards, distributions and implementation remain open. No scope or phase expansion. See [product vision](PRODUCT-VISION.md).
+
+## 14. Decisions still needed
 
 Exact growth factors and mapping of power to stats; per-tier mechanics and environment profiles; material catalog, reward economy and drop guarantees; technical victory settlement/recovery and replay reward eligibility; technical lifecycle persistence/recovery (approved pause/resume, abandonment and gate banking in V08.12); deferred Endless and longer-expedition rules. Follow [product vision](PRODUCT-VISION.md) and approved phase boundaries. Do not inherit historical numerical balance or introduce a new implementation architecture here.
