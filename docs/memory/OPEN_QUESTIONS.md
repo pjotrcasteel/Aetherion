@@ -1,10 +1,10 @@
 # Open questions — current active register
 
-The P02.4 consolidation is pending owner acceptance. The [product vision](../product/PRODUCT-VISION.md) and supporting product documents preserve the specific V01–V08.52 decisions and open details. Do not mistake already approved mechanics for unresolved product choices.
+P02.4 was explicitly accepted by the owner on 2026-12-07; P03 is authorized. The [product vision](../product/PRODUCT-VISION.md) and supporting product documents preserve the specific V01–V08.52 decisions and open details. Do not mistake already approved mechanics for unresolved product choices.
 
 | Stage | Remaining decisions / evidence |
 | --- | --- |
-| P02.4 | Explicit owner sign-off on consolidated vision, audience, single-player first-playable exclusions and proposed A01–A10 acceptance outcomes; explicit permission to start P03. |
+| P02.4 | Resolved: explicit owner sign-off on consolidated vision, audience, single-player first-playable exclusions, A01–A10 and permission to start P03 ([issue #151](https://github.com/pjotrcasteel/Aetherion/issues/151)). |
 | P03 | Identity and branding details beyond selected Aetherion/WyrmForge names; final school naming and presentation terminology where relevant. |
 | P04 | Engine decomposition and authoritative ownership, Kernel contracts, scheduling, event/query ordering, consistency/recovery, state lifetimes, terrain/physics/navigation boundaries, deterministic generation/replay semantics, durable Hunt and reward settlement. No direct engine dependencies or shared mutable authority. |
 | P04/P05 | High-priority WorldPainter/World Machine research; landforms, masks, erosion, coherent material/habitat distribution, reproducible seeds, voxel conversion at required scale, traversal/deep crater/collision/support experiments, target mobile cost. No algorithm/dependency selected. |
