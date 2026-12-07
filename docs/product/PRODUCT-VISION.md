@@ -760,4 +760,19 @@ Permanent progression includes the first Main Spell upgrade (level 1 to 2), rese
 
 The goal is a small complete game experience that motivates another Hunt, not a collection of engine demonstrations. The early V08 discussion draft is historical; this consolidated scope and later specific approved decisions govern where they differ. Specific numerical values, recipes, content distributions, exact defensive timing and measurable test thresholds remain open. Higher playable Wyrm tiers, other schools, cross-school play, Legendary activation, Ascension, longer expeditions, Endless and persistent-world mode remain deferred. No P03 or production implementation authorized.
 
-Next discussion: refine preparation/reward balance and remaining defensive semantics; consolidate acceptance and P02 for owner approval. Consolidate P02 only after owner agreement. No P03, architecture, technology or production implementation authorized.
+## V08.51 — Reward and preparation balance (approved)
+
+V08.51 approved: meaningful earned permanent progression should result from most seriously played Hunts, including failures; early upgrades are relatively attainable, a fresh-build Ashfang victory is possible but challenging, higher tiers typically require increasing preparation, and player skill can accelerate progress. No forced losses, compulsory grind or artificial time gates. Preserve earned XP/mastery, gate and victory material banking, loss of unbanked loot on failure, exclusive Wyrm reward provenance, temporary card lifecycle and the Fire Tier I scope. Exact XP curves, drop rates, recipes, upgrade prices and difficulty balance require playable builds and playtests; no guaranteed reward for every attempt or new progression system. No implementation or phase advancement.
+
+| Outcome | Retained progress |
+| --- | --- |
+| Death before the gate | Earned character XP and School Mastery; unbanked materials are lost. |
+| Death after the gate | Earned XP and mastery plus already secured materials; subsequent unbanked materials are lost. |
+| Defeat The Reliquary | Earned XP/mastery and eligible distinctive materials subject to the existing banking rules; no Wyrm-exclusive material payout. |
+| Defeat Ashfang | Earned XP/mastery, immediate permanent security of remaining collected materials and earned Wyrm rewards, and legitimate tier unlock under V08.9–11. Previously banked materials are not paid twice. |
+
+Preserve V08.12–20, V08.36 and V08.41: failure does not erase earned permanent progress, temporary Hunt Cards expire on definitive endings, and optional exploration may improve preparation without guaranteeing it. A skilled fresh-build player should have a fair opportunity to defeat Ashfang; neither prior defeat nor a prescribed upgrade is required for entry or victory. Increasing preparation for later tiers is a long-term balance direction, not playable higher-tier scope. Early Arcane Point attainment and meaningful permanent build options follow the existing rules. No default gate healing or reward for inactivity.
+
+Balance must be validated on playable builds with representative fresh and improved characters, successful and failed Hunts, and different player skill levels. Assess earned improvement across Hunts, typical Hunt duration, boss counterplay and whether repeated play is intrinsically rewarding rather than compulsory. Exact numerical targets, drop tables, costs, XP curves and difficulty parameters remain open for later design and testing. This is not a guarantee of victory, loot, or a permanent upgrade on every run.
+
+Next discussion: resolve remaining defensive semantics; consolidate acceptance and P02 for owner approval. Consolidate P02 only after owner agreement. No P03, architecture, technology or production implementation authorized.
