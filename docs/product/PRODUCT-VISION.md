@@ -775,4 +775,20 @@ Preserve V08.12–20, V08.36 and V08.41: failure does not erase earned permanent
 
 Balance must be validated on playable builds with representative fresh and improved characters, successful and failed Hunts, and different player skill levels. Assess earned improvement across Hunts, typical Hunt duration, boss counterplay and whether repeated play is intrinsically rewarding rather than compulsory. Exact numerical targets, drop tables, costs, XP curves and difficulty parameters remain open for later design and testing. This is not a guarantee of victory, loot, or a permanent upgrade on every run.
 
-Next discussion: resolve remaining defensive semantics; consolidate acceptance and P02 for owner approval. Consolidate P02 only after owner agreement. No P03, architecture, technology or production implementation authorized.
+## V08.52 — Defensive magic behaviour (approved)
+
+V08.52 approved: Flame Barrier activates automatically below the configured Blood Rune HP threshold when available and the mage is alive; an active barrier absorbs damage up to its capacity or duration. No new activation during cooldown; when cooldown expires, automatically reactivate if the condition remains true and the spell is available. Fatal damage before activation cannot be retroactively prevented. Preserve pre-Hunt magical configuration, no manual cast or override, material-driven crafting, Arcane Web/Hunt Card amplification and simple controls. Exact capacity, duration, cooldown, threshold ranges, damage ordering within a simulation step, cooldown start and other numeric/technical details remain open for later design and playtests. No scope or phase expansion.
+
+| Situation | Approved behaviour |
+| --- | --- |
+| Living mage below configured HP threshold | Automatically activate Flame Barrier if available. |
+| Barrier active | Absorb damage until capacity is exhausted or duration expires. |
+| Cooldown active | No new activation. |
+| Cooldown expired while HP remains below threshold | Automatically activate again when available; crossing the threshold again is not required. |
+| Fatal attack before activation | No retroactive rescue or resurrection. |
+
+The condition is strictly below the configured threshold, as in V08.27. An already active barrier may protect against otherwise fatal damage according to its remaining capacity; the death rule concerns damage that is fatal before activation. Exact same-step ordering, cooldown start, concurrent-hit resolution, threshold calculation, absorption eligibility, visual feedback and numerical limits remain open. No example percentage, duration, secondary Burn effect or new rune is selected. Preserve V08.25–27, earned recovery rules and the temporary/permanent progression boundary.
+
+Candidate acceptance: craft and bind Flame Barrier before the Hunt, observe activation below threshold and no activation at or above threshold or while unavailable; exercise absorption depletion and duration expiry; test cooldown expiry while health remains low, recovery above threshold, fatal damage before activation, interruption/resume without reset or duplicate effect, and accurate cooldown feedback. Confirm no manual override. Numerical balance is determined with playable builds and playtests.
+
+Next discussion: consolidate P02 product vision and first-playable acceptance for explicit owner approval; separate deferred balance, technology and implementation questions from product decisions. Consolidate P02 only after owner agreement. No P03, architecture, technology or production implementation authorized.
