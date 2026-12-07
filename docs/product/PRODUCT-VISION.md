@@ -665,6 +665,25 @@ Candidate first-playable acceptance: demonstrate a discoverable optional Reliqua
 
 ### V08.43 clarification — Future Rare encounter variety (owner intent)
 
-V08.43 clarification: the owner explicitly intends multiple distinct Rare encounters in the eventual game; The Reliquary is only one of them and the first selected Rare for Fire Tier I first playable, not a limit on the future roster. Additional Rare identities, habitats, mechanics, school distribution, spawn rules and rewards remain open. No new first-playable encounters or phase expansion approved. The pending V08.44 Bell Warden proposal remains unapproved. Preserve the distinction between ordinary creatures, Elite variants, optional Rares, minibosses and Wyrms. Future Rares may have their own recognizable identities, habitats, encounter mechanics and distinctive rewards, including potentially multiple Rares within one school; this is a design direction, not a selected roster or per-school quota. The Reliquary's ritual mechanics are specific to its identity, not mandatory for all Rares. Preserve optionality, existing banking and Wyrm-exclusive material provenance.
+V08.43 clarification: the owner explicitly intends multiple distinct Rare encounters in the eventual game; The Reliquary is only one of them and the first selected Rare for Fire Tier I first playable, not a limit on the future roster. Additional Rare identities, habitats, mechanics, school distribution, spawn rules and rewards remain open. No new first-playable encounters or phase expansion approved. V08.44 was subsequently approved on 2026-12-07; see the Bell Warden decision. Preserve the distinction between ordinary creatures, Elite variants, optional Rares, minibosses and Wyrms. Future Rares may have their own recognizable identities, habitats, encounter mechanics and distinctive rewards, including potentially multiple Rares within one school; this is a design direction, not a selected roster or per-school quota. The Reliquary's ritual mechanics are specific to its identity, not mandatory for all Rares. Preserve optionality, existing banking and Wyrm-exclusive material provenance.
 
-Next discussion: refine Bell Warden and Ashfang encounter mechanics, first-playable Hunt layout and preparation/reward balance; resolve remaining detailed defensive semantics and acceptance before P02 consolidation. Consolidate P02 only after owner agreement. No P03, architecture, technology or production implementation authorized.
+## V08.44 — The Bell Warden (approved)
+
+The owner approved The Bell Warden's design and explicitly welcomed its creepy atmosphere. It is the last monumental guardian before Ashfang, not an optional Rare. Its presence is foreshadowed by a distant heavy bell; tolls and environmental vibrations become more perceptible as the player approaches. After its defeat the bell falls silent and the path to Ashfang becomes accessible. The contrast between ominous sound and silence is an intended experiential beat, not a requirement for excessive audio volume or mandatory device vibration.
+
+| Mechanic | Approved direction |
+| --- | --- |
+| Bell Smash | Powerful impact capable of producing a crater. |
+| Shockwave | Physical wave through the landscape. |
+| Toll | Powerful magical attack originating from the bell. |
+| Rally | Calls supporting creatures. |
+| The Bell Cracks | The damaged bell changes the Warden's attacks as combat escalates. |
+| Destruction | Attacks destroy obstacles and reshape the battlefield. |
+
+Historical reference: [V1 creature canon, section 13](https://github.com/pjotrcasteel/Wyrmforge/blob/2b401722164b2d34a0ee4388869d64555e1306c8/docs/canon/creatures-and-encounters.md). Preserve its recognizable Smash, Toll, Rally and Crack identity while reconciling mechanics with the physical world and procedural terrain. Historical timing, health multipliers, numerical damage, fixed attack cycles, add caps, phase thresholds, node/arena rules, art and runtime code are not adopted.
+
+Preserve the single approved safe gate before the mandatory miniboss and Wyrm, readable attack anticipation and counterplay, creature/environment interactions, material banking and legitimate Wyrm reward settlement. Terrain destruction or alternate routes must not bypass the required defeat or permanently block the route to Ashfang. The Warden is not a source of Wyrm-exclusive materials. Exact attack shapes, shockwave behavior, phase triggers, add identities and behavior, damage, rewards, audio attenuation and accessibility presentation remain open. Essential progression and combat information must not depend solely on sound.
+
+Candidate first-playable acceptance: recognize the Warden's presence before seeing it, experience its distinct attacks and changed behavior after the bell cracks, observe meaningful terrain damage with fair counterplay, and verify that defeat silences the bell and enables Ashfang access without allowing progression bypass. Validate across representative generated terrain. Fire Tier I remains the first playable. No architecture, implementation or phase advancement authorized.
+
+Next discussion: refine Ashfang encounter mechanics, first-playable Hunt layout and preparation/reward balance; resolve remaining detailed defensive semantics and acceptance before P02 consolidation. Consolidate P02 only after owner agreement. No P03, architecture, technology or production implementation authorized.

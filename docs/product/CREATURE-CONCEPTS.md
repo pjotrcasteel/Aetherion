@@ -55,7 +55,11 @@ V08.43 approved: The Reliquary is a rare, non-guaranteed, optional ritual-based 
 
 ## Future Rare encounter variety (V08.43 clarification)
 
-V08.43 clarification: the owner explicitly intends multiple distinct Rare encounters in the eventual game; The Reliquary is only one of them and the first selected Rare for Fire Tier I first playable, not a limit on the future roster. Additional Rare identities, habitats, mechanics, school distribution, spawn rules and rewards remain open. No new first-playable encounters or phase expansion approved. The pending V08.44 Bell Warden proposal remains unapproved. Rare concepts should not be constrained to The Reliquary's ritual mechanics. Multiple Rares within a school are a possible future direction, not a fixed count. See [product vision](PRODUCT-VISION.md).
+V08.43 clarification: the owner explicitly intends multiple distinct Rare encounters in the eventual game; The Reliquary is only one of them and the first selected Rare for Fire Tier I first playable, not a limit on the future roster. Additional Rare identities, habitats, mechanics, school distribution, spawn rules and rewards remain open. No new first-playable encounters or phase expansion approved. V08.44 was subsequently approved on 2026-12-07; see the Bell Warden decision. Rare concepts should not be constrained to The Reliquary's ritual mechanics. Multiple Rares within a school are a possible future direction, not a fixed count. See [product vision](PRODUCT-VISION.md).
+
+## The Bell Warden (V08.44 approved)
+
+V08.44 approved: The Bell Warden is the mandatory monumental pre-lair guardian in Fire Tier I, with an explicitly creepy, ominous atmosphere. Distant bell tolls and increasingly perceptible vibrations foreshadow its presence; Bell Smash, physical shockwaves, magical Toll, Rally supporting creatures, cracked-bell attack escalation and actual terrain destruction define combat. Its defeat silences the bell and unlocks access to Ashfang. Preserve readable counterplay, safe gate, mandatory progression reachability and Wyrm-exclusive material provenance. Exact attack patterns, phase thresholds, sound/vibration presentation, terrain effects, supporting creatures and rewards remain open. No old runtime code, numerical balance, arena rules or phase advancement adopted. See [product vision](PRODUCT-VISION.md) for approved mechanics and candidate acceptance. V1 canon remains historical reference only.
 
 ## Other recovered concepts (not first-slice expansion)
 
