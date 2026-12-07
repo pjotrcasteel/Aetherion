@@ -1,3 +1,27 @@
+# Open questions — current active register
+
+The P02.4 consolidation is pending owner acceptance. The [product vision](../product/PRODUCT-VISION.md) and supporting product documents preserve the specific V01–V08.52 decisions and open details. Do not mistake already approved mechanics for unresolved product choices.
+
+| Stage | Remaining decisions / evidence |
+| --- | --- |
+| P02.4 | Explicit owner sign-off on consolidated vision, audience, single-player first-playable exclusions and proposed A01–A10 acceptance outcomes; explicit permission to start P03. |
+| P03 | Identity and branding details beyond selected Aetherion/WyrmForge names; final school naming and presentation terminology where relevant. |
+| P04 | Engine decomposition and authoritative ownership, Kernel contracts, scheduling, event/query ordering, consistency/recovery, state lifetimes, terrain/physics/navigation boundaries, deterministic generation/replay semantics, durable Hunt and reward settlement. No direct engine dependencies or shared mutable authority. |
+| P04/P05 | High-priority WorldPainter/World Machine research; landforms, masks, erosion, coherent material/habitat distribution, reproducible seeds, voxel conversion at required scale, traversal/deep crater/collision/support experiments, target mobile cost. No algorithm/dependency selected. |
+| P05 | Runtime/framework, renderer and platform feasibility; C# GitHub Pages portrait preview plus actual mobile devices, measured representative workloads. Exact device/OS/browser profiles and budgets. |
+| P06–P08 | Context recovery exercise, governance, independent review, CI/branch enforcement, evidence retention, quantitative test metrics, device budgets, seed sampling and combined automated/visual/gameplay acceptance. |
+| P09 and implementation/playtests | Precise Fire content and art, licensing, controls/HUD/camera, procedural distributions, spawn/attack parameters, damage/fall/absorption ordering, cooldowns and thresholds, recipes/rarity/drops, first-playable node/card selection, stacking/caps, XP and mastery curves, material costs, recovery effects and pacing. Determine balance through actual playable builds; exact milestones need owner approval. |
+| Deferred product scope | Other schools/hybrids, playable higher Wyrm tiers, Legendary activation, Ascension, future Rare variety, persistent-world mode, longer expeditions/Endless, advanced defensive runes and possible alchemy. Detailed designs remain open. |
+| P10 | Explicit owner architecture approval before production implementation. |
+
+Already settled product behaviours include V08.50 scope, V08.51 reward/preparation direction and V08.52 defensive core semantics; numerical and technical details remain open. No open question authorizes implementation or changes to accepted non-negotiables.
+
+---
+
+## Historical open-question register (through V08.52)
+
+Retained for detailed provenance. Earlier entries that refer to approved later decisions as open are superseded by the current register and subsequent explicit approvals in the product vision.
+
 # Open questions
 
 Resolve in the relevant preparation phase, not by assumption.

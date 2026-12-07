@@ -1,4 +1,71 @@
-# P02.1 — Product vision proposal
+# P02 — Product vision and decision history
+
+Status: **P02.4 consolidation prepared for owner acceptance; P02 not yet accepted.** This current overview consolidates the individual approved decisions through V08.52. Detailed decisions and their qualifications below remain authoritative; older proposals and examples are historical where superseded. The audience recommendation, consolidated acceptance checklist and phase closure require explicit owner sign-off. No production implementation, new architecture or technology choice is authorized.
+
+## P02.4 — Consolidated product vision (owner review)
+
+### Purpose and audience
+
+Aetherion is a reusable C# world-simulation and game platform, proven through WyrmForge as its first reference game (V01–02). Build reusable capabilities against actual game requirements, not a speculative universal engine. WyrmForge centers on magical experimentation, exploration, visible power growth, earned victory and physical world interactions. Proposed audience for final sign-off: players who enjoy accessible action combat, build experimentation, environmental tactics and replayable exploration. First playable is a single-player experience; multiplayer and competitive systems are outside its scope. The audience wording and explicit first-playable exclusions are consolidation proposals, not new prior owner approvals.
+
+### Approved product direction
+
+| Area | Consolidated direction | Decision references |
+| --- | --- | --- |
+| Presentation and access | Isometric 2.5D pixel art in a physically spatial world; mobile-first portrait, readable cooldowns and simple controls. Shareable GitHub Pages playtest always uses mobile layout, including desktop keyboard/mouse; feasibility must be demonstrated without changing C# engine requirements. | V04–06, V08.46–48 |
+| World and agency | Ordinary Hunts reset between runs; a distinct persistent-world mode is a later direction. Select an archetype-associated region, explore branching routes in an open-looking coherent landscape. Gather tangible resources; destruction changes the actual world. | V03, V07, V08.37–42 |
+| Terrain | Hybrid procedural natural geography with authored landmarks, coherent geology/ecology and progressive school/tier influence. Same seed, generation version and inputs reproduce the initial world. WorldPainter/World Machine are research references only. Destructible voxels remain at 1:1 source-pixel scale; no enlargement to fix traversal. | V08.37–42, V08.46 |
+| Movement and combat | Automatic offensive baseline plus manual aiming/casting and environmental targeting. Automatic step, vault, climb and safe descent where physically possible, without complex controls. Uncontrolled falls may cause impact damage; creatures follow consistent physical principles. | V05, V08.28–31, V08.46–48 |
+| Living world | Creature-specific perception, awareness, movement, memory, relationships and meaningful environmental interaction; ordinary rewards and earned XP use simple eligibility rules. Enemies including Rares and bosses can damage terrain; fair counterplay and progression remain intact. | V08.29–36 |
+| Hunt choices | Environmental clues and optional risk/reward exploration, no artificial deadline or mandatory grind. One safe gate before mandatory Bell Warden and Ashfang in Fire Tier I; optional chance-based Reliquary; typical completed Hunt 15–25 minutes. | V08.2–4, V08.13–14, V08.37–45, V08.50–51 |
+| Magic and crafting | Material-driven permanent attributes, behaviour and appearance. Six schools as long-term direction; final naming open. Common/Uncommon/Rare are crafting inputs without special inherent properties; only Epic/Legendary may have special properties. Advanced cross-school magic later. | V07, V08.5–8, V08.25–27 |
+| Permanent progression | Main Spell levels 1–5 with 0/1/2/3/5 mutator sockets; research and equipping separate. Character XP/level award shared Arcane Points; independent School Mastery and actual investment govern deeper Web access. Permanent node discovery, earned material-cost respec, finite regular point budget, general cross-school bonuses and conditional spell/mutator effects. Minor/Major/Keystone/Mutator/Legendary types; school and hybrid Legendaries later. | V08.8–9, V08.15–24, V08.48–49 |
+| Temporary progression | At the safe gate, immediately bank collected materials, then two or three sequential one-of-three card picks. Cards-first UI; smaller cumulative bonuses support rather than replace crafted magic. No default gate healing; recovery requires applicable earned effects. Selected permanent and card effects reinforce one another, including environmental resilience. | V07, V08.12, V08.14–16, V08.49 |
+| Wyrm progression | Five independent tiers per school, increasingly powerful and challenging; exponential power direction, not fixed numerical multiplier. Legitimate victory unlocks next tier of same school; earlier tiers replayable. Wyrm-exclusive material origin preserved. Essence Absorption variants communicate part of rewards, full result screen confirms them. | V08.7–11, V08.13, V08.28–30, V08.39 |
+| Lifecycle | Pause/resume same Hunt and state, no rewind or reroll. Death or abandonment loses unbanked loot and temporary cards; earned XP/mastery and secured progression remain. Legitimate Wyrm defeat immediately secures remaining materials and earned Wyrm rewards independently of presentation. No duplicated payouts. | V08.10–12, V08.17, V08.23, V08.51 |
+
+### First playable — Fire Tier I (approved scope, V08.50–52)
+
+A complete replayable Hunt, not an engine demo. Start on a forest path and gradually approach volcanic terrain. Preparation includes material-driven offensive magic and Flame Barrier bound to a configurable Blood Rune before the Hunt. When alive and below the threshold, the barrier activates automatically if available, absorbs damage until capacity or duration expires, and can reactivate after cooldown if the condition remains true. No manual override or retroactive rescue from fatal damage before activation.
+
+Explore and gather, use deliberate environmental attacks and normal/Elite combat. Support all seven Fire creatures (The Hollowed, Ashling, Mire Hound, Penitent, Ash Slinger, Ash Priest, Drowned Wraith), each Elite-eligible using its base model. The Reliquary is a rare optional ritual encounter (wards, corruption, escalating rites, physical destruction); support both Hunts with and without it. Safe gate banks materials and provides card choices. Mandatory Bell Warden (ominous tolling, physical smash/shockwave, magical Toll, Rally and cracked-bell escalation) must be defeated before Ashfang (ground/aerial combat and volcanic fury). No destructive progression bypass; retain fair counterplay and reachable required objectives. Legitimate victory triggers Essence Absorption and the result/return flow. The generated geography and encounter order beyond required milestones remain variable, not a fixed map or script.
+
+The permanent loop includes the Main Spell level 1→2 upgrade and first socket, research and equip a compatible mutator, and approximately 15–25 functional Fire Web nodes including Minor, Major, at least one Keystone and at least one Mutator. Earned XP/mastery, first Arcane Point attainable before Wyrm victory, permanent discovery and material-cost respec are in scope. Demonstrate earned build improvements in a later Hunt. A fresh-build victory is possible but challenging; meaningful failed Hunts can still advance the mage. No compulsory losses, arbitrary spell-level entry locks or guaranteed upgrade every attempt.
+
+### First-playable acceptance checklist (consolidated proposal for sign-off)
+
+These are product outcomes to verify later, not completed tests or a release commitment. Exact sampling, quantitative tolerances, device profiles, tools and performance thresholds belong to P04/P05/P08/P09.
+
+| ID | Evidence to obtain |
+| --- | --- |
+| A01 | A new player understands portrait controls, cooldowns and preparation, completes a Hunt without developer controls and can repeat it. Actual mobile touch/readability and performance, plus representative desktop mobile-layout preview. |
+| A02 | Multiple reproducible initial Fire worlds show meaningful differences, coherent landforms/resources/habitats, gradual volcanic influence, optional detours and environmental clues. Evaluate all nine V08.42 criteria through automated checks, visual review, playtests and representative device measurements. |
+| A03 | Real gathering/destruction, collision, actor response and physical consequences agree. Traverse small steps, slopes, low obstacles and climbable deep craters with ordinary movement; contrast safe descent with collapse/knockback-induced falls. Preserve 1:1 voxel scale, impassable surfaces and meaningful hazards. |
+| A04 | Exercise all seven creature roles and Elite eligibility, representative perception/memory/ecology and enemy terrain destruction. Show optional Reliquary presence/absence, distinct ritual mechanics and eligible rewards. |
+| A05 | Exactly one safe gate before Bell Warden and Ashfang. Immediate one-time banking, two or three sequential choices, correct temporary stacking and no default healing. Exercise earned recovery under its agreed later effect rules. |
+| A06 | Mandatory Bell Warden defeat enables Ashfang access; alternate routes/destruction cannot bypass it or permanently block required progression. Distinct bosses, recognizable signature mechanics, physical damage and fair counterplay. |
+| A07 | Failure before/after gate, abandonment, pause/resume during combat and card selection, and interruption during Essence Absorption preserve the approved lifecycle and reward outcomes without rewind/reroll/duplication. Verify Wyrm-exclusive provenance and legitimate tier unlock, not playable Tier II. |
+| A08 | Craft and bind Flame Barrier; verify eligible automatic activation, bounded absorption, expiry, cooldown, low-health reactivation and no retroactive rescue. Readable feedback and no manual override. |
+| A09 | Earn first Arcane Point without victory, retain earned progress after death, unlock level 2 and a socket, research/equip a compatible mutator, make meaningful Fire Web choices and earned respec; observe an earned improvement in a later Hunt. No bypass of research, prerequisites or point budget. |
+| A10 | Representative fresh and improved builds demonstrate achievable but challenging victory, meaningful earned progress and optional risk/reward. Assess typical 15–25 minute completion pacing, satisfaction, replay motivation and balance via owner/tester playtests. No fixed attempt count or artificial timer. |
+
+### Explicit exclusions and future direction (consolidation proposal)
+
+First playable is Fire Tier I only. Defer playable higher tiers and other schools, advanced hybrid spellcraft and rune combinations, Legendary activation, Ascension, longer expeditions and Endless Mode, separate persistent-world mode and possible alchemy. Future Rare variety is intended; no fixed per-school roster quota. No requirement for full geological/ecological simulation, universal destructibility, multiplayer/competitive services, a universal editor or all historical features. Deferred does not mean rejected. Historical V1/V2 code, numerical balance, asset licenses, arena rules and implementation are not adopted.
+
+### Remaining design and verification work
+
+The current [open questions](../memory/OPEN_QUESTIONS.md) distinguish pending approval, later product detail, technology, architecture and validation. Numerical balance, specific recipes, node/card contents, creature parameters, visual/audio assets, final naming, exact inputs, runtime contracts and physical device evidence are not decided by this consolidation. The [non-negotiables](../memory/NON_NEGOTIABLES.md) and [architecture direction](../architecture/ARCHITECTURE.md) remain binding. P03 requires explicit owner approval; P10 remains the production implementation gate.
+
+Detailed supporting documents: [creature concepts](CREATURE-CONCEPTS.md), [terrain generation references](TERRAIN-GENERATION-REFERENCES.md), [spellcraft progression](SPELLCRAFT-PROGRESSION.md), [Wyrm progression](WYRM-PROGRESSION.md).
+
+---
+
+## Historical P02.1–P02.3 decision record
+
+The original discussion record follows. Its dated approvals remain valid; earlier proposed scope, open items and sequencing statements must be read in light of later approved decisions. P02.4 does not erase the detailed record or settle unapproved examples.
+
+### Original P02.1 proposal status (historical)
 
 Status: PARTIALLY APPROVED — owner approved V01 and V02 direction on 2026-12-06, plus material-driven archetype spellcraft outside Hunts, rarity properties, advanced hybrid magic and cumulative multi-pick Hunt cards under V07. V03 partially approved (hybrid world, archetype-region selection before Hunts, branching Hunts with an open-world appearance, safe gates, exploration and consequential resource gathering); gate UX prioritizes cards before the material overview, and gates permanently secure gathered materials; death loses only unbanked loot and temporary Hunt Cards; V06 mobile-first and GitHub Pages playtest direction approved; portrait primary orientation approved under V04/V06; V05 hybrid combat with clearly visible spell cooldowns approved; V04 isometric 2.5D pixel-art direction approved; V08 complete first Hunt with support for optional hidden chance-based Rare encounters, occasional Elite variants of normal enemies, a miniboss and final Wyrm with one gate before miniboss and Wyrm approved as scope direction; owner additionally proposes procedural generation with a handcrafted feel in the first Hunt; Fire-first approved, every Hunt starts on a forest path and increasingly reflects its archetype toward the Wyrm; detailed V03–V08 decisions and final P02 acceptance remain open. No engine decomposition, runtime or renderer technology is approved. The owner authorized entry into P02; all existing [non-negotiables](../memory/NON_NEGOTIABLES.md) remain binding. Historical inspiration and limitations are in the [P01 synthesis](../retrospective/P01-04-EVIDENCE-AND-SYNTHESIS.md) and [product history](../retrospective/P01-03-PRODUCT-HISTORY.md).
 
@@ -791,4 +858,4 @@ The condition is strictly below the configured threshold, as in V08.27. An alrea
 
 Candidate acceptance: craft and bind Flame Barrier before the Hunt, observe activation below threshold and no activation at or above threshold or while unavailable; exercise absorption depletion and duration expiry; test cooldown expiry while health remains low, recovery above threshold, fatal damage before activation, interruption/resume without reset or duplicate effect, and accurate cooldown feedback. Confirm no manual override. Numerical balance is determined with playable builds and playtests.
 
-Next discussion: consolidate P02 product vision and first-playable acceptance for explicit owner approval; separate deferred balance, technology and implementation questions from product decisions. Consolidate P02 only after owner agreement. No P03, architecture, technology or production implementation authorized.
+Current next action: owner reviews the P02.4 consolidation above. No P03 or production implementation until the appropriate explicit approvals.
