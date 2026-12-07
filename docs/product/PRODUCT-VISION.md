@@ -644,4 +644,23 @@ Acceptance must combine automated tests with actual visual assessment and playte
 
 Preserve approved hybrid procedural generation, continuous transitions, tier-dependent environmental influence, meaningful environmental clues, optional exploration and risk/reward (V08.37–41), safe gates and mandatory progression. Fire Tier I remains the first playable. Carry these product-quality criteria into authorized research and later quality-gate design; exact metrics, devices, evaluation rubric, sampling, test tools and technical enforcement remain open. No world-generation implementation, architecture, dependency or phase advancement is authorized by this decision.
 
-Next discussion: refine first-playable Hunt layout, encounter mechanics and preparation/reward balance, including Bell Warden, The Reliquary and Ashfang; resolve remaining detailed defensive semantics and acceptance before P02 consolidation. Consolidate P02 only after owner agreement. No P03, architecture, technology or production implementation authorized.
+## V08.43 — The Reliquary: Rare encounter (approved)
+
+The owner approved preserving The Reliquary's rare ritual-based identity and extending it into Aetherion's physical world. It is associated with abandoned ruins and dark rituals; environmental magical clues can reveal its presence. It is not guaranteed in every Hunt and the player may decline the encounter without losing access to required progression.
+
+| Mechanic | Approved direction |
+| --- | --- |
+| Discovery | Rare, not guaranteed per Hunt; discoverable through meaningful environmental clues. |
+| Ritual Wards | Protect The Reliquary while present. |
+| Corruption | Creates dangerous areas on the terrain. |
+| Deepening | Rituals grow more powerful as combat progresses. |
+| Destruction | Attacks can cause actual environmental damage. |
+| Rewards | Valuable, distinctive materials. |
+
+Historical reference: [V1 creature canon, section 12](https://github.com/pjotrcasteel/Wyrmforge/blob/2b401722164b2d34a0ee4388869d64555e1306c8/docs/canon/creatures-and-encounters.md). The historical Ward, Corruption, Seal and Deepening design informs this direction; the old spawn percentage, node rules, numerical stats, fixed rite cycle, withdrawal conditions, art and runtime code are not adopted. Seal is a historical reference, not a separately approved new attack requirement.
+
+Preserve readable counterplay, shared physical consequences, existing reward banking, optional risk/reward and Wyrm-exclusive material provenance. Distinctive Rare rewards must not grant Wyrm-exclusive materials or bypass mandatory Bell Warden progression. Exact reward exclusivity, rarity, payout, ward effects, phase transitions, terrain damage and encounter engagement/disengagement remain open.
+
+Candidate first-playable acceptance: demonstrate a discoverable optional Reliquary encounter with protective wards, corruption, recognizable ritual escalation and meaningful environmental damage; demonstrate that players can avoid it and still complete required progression, and that eligible defeat yields the intended reward once. Validate rarity and balance across multiple generated Hunts later. Fire Tier I remains the first playable. No architecture, implementation or phase advancement authorized.
+
+Next discussion: refine Bell Warden and Ashfang encounter mechanics, first-playable Hunt layout and preparation/reward balance; resolve remaining detailed defensive semantics and acceptance before P02 consolidation. Consolidate P02 only after owner agreement. No P03, architecture, technology or production implementation authorized.

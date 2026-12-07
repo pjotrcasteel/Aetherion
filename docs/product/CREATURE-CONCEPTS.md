@@ -49,6 +49,10 @@ V08.35 approved: creature-specific awareness and memory support investigation, p
 
 V08.36 approved with owner simplicity constraint: ordinary creature materials may remain lootable regardless of death cause; XP rewards meaningful direct or indirect player participation, not unrelated creature deaths. Prefer a simple yes/no eligibility rule for first playable, not proportional damage or contribution scoring. Exact participation qualification, drops and balance remain open. Preserve Wyrm-exclusive material provenance and legitimate victory settlement, existing banking and progression. No new complex reward system, architecture or phase expansion. See [product vision](PRODUCT-VISION.md). No creature-specific drop table is selected.
 
+## The Reliquary (V08.43 approved)
+
+V08.43 approved: The Reliquary is a rare, non-guaranteed, optional ritual-based encounter associated with abandoned ruins and discoverable through environmental magical clues. Protective Ritual Wards, Corruption hazards, Deepening ritual escalation, actual terrain damage and valuable distinctive material rewards define its identity. Preserve readable counterplay, optionality, safe gates, mandatory Bell Warden before Ashfang, existing banking and Wyrm-exclusive material provenance. Exact spawn probability, habitat placement, attacks, ward protection, phase thresholds, withdrawal and rewards remain open. No old runtime code, numerical balance, arena rules or phase advancement adopted. See [product vision](PRODUCT-VISION.md) for the approved mechanics and candidate acceptance. The V1 canon remains a historical reference only.
+
 ## Other recovered concepts (not first-slice expansion)
 
 | Region | Ordinary creatures | Special encounters |
@@ -63,4 +67,4 @@ The historical ecology also names Stormcoil and Voidweaver as Wyrms. This is a b
 - Preserve creature concepts and recognizable identities. The owner judges historical animations inadequate and wants all of them redone over time. Existing assets may be considered temporary references/placeholders, not final approved art. Asset reuse, compatibility, provenance and licenses still require review. No old runtime code, numeric IDs, sprite pipeline or balance values adopted.
 - Candidate future art acceptance: readable silhouettes on a portrait screen, grounded movement, attack anticipation and impact aligned with simulation timing, coherent hit reactions and death; Elite status recognizable without relying solely on color. Final animation production and asset selection follow later approved phases.
 
-Return to [product vision](PRODUCT-VISION.md). The complete Fire roster is approved product scope; no architecture, implementation or detailed boss mechanics approved by this note.
+Return to [product vision](PRODUCT-VISION.md). The complete Fire roster is approved product scope; no architecture or implementation approved by this note; follow the explicitly approved encounter directions above and in the product vision.
