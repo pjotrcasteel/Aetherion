@@ -68,3 +68,9 @@ See [retrospective synthesis](../retrospective/P01-04-EVIDENCE-AND-SYNTHESIS.md)
 | L26 | V1 synthetic painter visits reduced 37.5%, not a measured phone FPS gain; real visual acceptance rejected near-black scene. | Separate operation counts, real device frame/thermal evidence and owner visual/gameplay acceptance. |
 
 P01 retrospective delivered and owner authorized P02. No new product/architecture decisions were made during P01; no executed tests or raw device verification during P01.
+
+## P02 owner-reported traversal lesson
+
+| ID | Observation / evidence | Prevention candidate |
+| --- | --- | --- |
+| L27 | Owner observed in V2 that damaged voxel terrain sometimes became difficult to climb. No reproduction or technical root cause established in this session. | Retain pixel-scale voxels; reproduce representative damaged-terrain traversal scenarios, evaluate movement and navigation against actual occupancy, preserve meaningful obstacles and required reachability. Validate on mobile (V08.46). |
