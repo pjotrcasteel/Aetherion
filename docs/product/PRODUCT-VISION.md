@@ -602,4 +602,16 @@ The intended product direction is a shared procedural generation capability with
 
 First playable remains Fire Tier I. Demonstrating adjacent-tier differences is a future acceptance candidate when higher tiers are authorized; do not require higher-tier content, a fixed five-profile implementation, or higher-tier runtime tests for first playable. Preserve Tier I generation acceptance and research the extensibility of the generation direction in the authorized P04/P05 phases. No phase advancement.
 
+## V08.40 — Exploration and environmental storytelling (approved)
+
+The owner approved curiosity-driven exploration: the world itself provides meaningful visual and auditory clues to discoveries rather than relying on ubiquitous objective markers, minimap icons or arrows. Exploration should be rewarded and procedural generation must place clues coherently with the actual landscape, material distributions, habitats and encounters, not merely scatter arbitrary hints.
+
+Illustrative clues include burnt or fallen trees indicating creature activity, unusual rock coloration suggesting a deposit, ruins inviting investigation, creature sounds, large claw marks suggesting proximity to a Wyrm, and unusual magical phenomena suggesting a possible Rare encounter. These are candidate examples, not mandatory features or guaranteed reward signals.
+
+Candidate distinction: generated environmental clues associated with actual world features; emergent clues resulting from Hunt events such as creature-caused destruction; atmospheric details that need not signal a reward. This is a conceptual distinction, not a required three-part implementation or new tracking system. Preserve the approved living world, destructibility, continuous biome transitions and tier-dependent environmental influence (V08.30–39).
+
+Fire Tier I remains the first playable. Preserve recognizable entry, mandatory encounter reachability, optional chance-based The Reliquary, safe gate, Bell Warden before Ashfang, and Wyrm-exclusive material provenance. Avoid making essential information depend solely on sound or color; exact accessibility and navigation aids remain open rather than prohibiting minimaps or all UI guidance.
+
+Candidate first-playable acceptance: demonstrate meaningful environmental clues that guide discovery of actual world features on varied generated Hunts, without requiring pervasive objective markers. Exact clue types, density, presentation, discovery rewards and validation criteria remain open. No new quest system, architecture, dependency, production implementation or phase advancement authorized.
+
 Next discussion: refine first-playable Hunt layout and generation acceptance, Bell Warden, The Reliquary and Ashfang encounter mechanics, and preparation/reward balance; resolve remaining detailed defensive semantics and acceptance before P02 consolidation. Consolidate P02 only after owner agreement. No P03, architecture, technology or production implementation authorized.
