@@ -1,6 +1,6 @@
 # P03 — Identity and branding
 
-Status: P03 active; P03.1 approved on 2026-12-07. Subsequent identity decisions remain open. No gameplay, architecture, technology, final assets or implementation approval.
+Status: P03 active; P03.1 and P03.2 approved; P03.3 Primal name approved, Storm/Lightning naming pending (2026-12-07). Subsequent identity decisions remain open. No gameplay, architecture, technology, final assets or implementation approval.
 
 ## B01 — Brand architecture (approved)
 
@@ -11,8 +11,18 @@ Status: P03 active; P03.1 approved on 2026-12-07. Subsequent identity decisions 
 
 Owner explicitly agreed on 2026-12-07. [Issue #153](https://github.com/pjotrcasteel/Aetherion/issues/153). The [approved product vision](../product/PRODUCT-VISION.md) remains binding.
 
+## B02 — Identity and atmosphere (approved)
+
+Mystical Dark Fantasy: beautiful, living, magical and dangerous rather than uniformly grim or desaturated. The owner explicitly wants a colorful magical forest at the start and colorful volcanic areas. Vivid fire, lava, magical light and warm hues contrast with gray rock, ash and rough stone. The world may be inviting and wondrous, while creatures, ruins and increasing Wyrm influence create mystery and menace. Preserve gradual biome transitions and pixel-art readability. Exact hues, lighting methods and assets remain open.
+
+## B03 — Magic Schools (partially approved)
+
+Primal is the owner-approved sixth school name, replacing historical Summoner/Companion working names. It evokes primordial nature, wild creatures and companionship; Conjuring may be a technique concept, not a new approved mechanic. Fire, Frost, Arcane and Necromancy retain existing names. Storm remains the historical working name; the Storm versus Lightning choice requires explicit confirmation. No new school or playable content beyond Fire Tier I; palette, icons, precise school mechanics and visual language remain open.
+
+Owner decisions B02 and B03 (Primal) recorded 2026-12-07, [issue #155](https://github.com/pjotrcasteel/Aetherion/issues/155).
+
 ## Remaining P03 discussion (proposed sequence)
 
-P03.2 identity and atmosphere; P03.3 six Magic Schools; P03.4 visual design language; P03.5 symbols and colors; P03.6 naming conventions; P03.7 UI identity; P03.8 audio identity; P03.9 consolidated brand bible and owner approval.
+P03.3 resolve Storm/Lightning naming and confirm roster; P03.4 visual design language; P03.5 symbols and colors; P03.6 naming conventions; P03.7 UI identity; P03.8 audio identity; P03.9 consolidated brand bible and owner approval.
 
 P04 requires explicit P03 exit approval. No ChatGPT Work delegation before all preparation is finished and P10 approved; authorized P05 experiments are handled jointly.
