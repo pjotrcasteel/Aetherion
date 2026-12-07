@@ -1,12 +1,12 @@
 # P02 — Product vision and decision history
 
-Status: **P02.4 consolidation prepared for owner acceptance; P02 not yet accepted.** This current overview consolidates the individual approved decisions through V08.52. Detailed decisions and their qualifications below remain authoritative; older proposals and examples are historical where superseded. The audience recommendation, consolidated acceptance checklist and phase closure require explicit owner sign-off. No production implementation, new architecture or technology choice is authorized.
+Status: **P02 accepted by the owner on 2026-12-07; P03 authorized.** This current overview consolidates the individual approved decisions through V08.52. Detailed decisions and their qualifications below remain authoritative; older proposals and examples are historical where superseded. The owner explicitly approved the audience, single-player first-playable scope, exclusions and A01–A10 acceptance outcomes on 2026-12-07 ([issue #151](https://github.com/pjotrcasteel/Aetherion/issues/151)). These outcomes are requirements for future verification, not completed tests. No production implementation, new architecture or technology choice is authorized.
 
-## P02.4 — Consolidated product vision (owner review)
+## P02.4 — Consolidated product vision (owner accepted)
 
 ### Purpose and audience
 
-Aetherion is a reusable C# world-simulation and game platform, proven through WyrmForge as its first reference game (V01–02). Build reusable capabilities against actual game requirements, not a speculative universal engine. WyrmForge centers on magical experimentation, exploration, visible power growth, earned victory and physical world interactions. Proposed audience for final sign-off: players who enjoy accessible action combat, build experimentation, environmental tactics and replayable exploration. First playable is a single-player experience; multiplayer and competitive systems are outside its scope. The audience wording and explicit first-playable exclusions are consolidation proposals, not new prior owner approvals.
+Aetherion is a reusable C# world-simulation and game platform, proven through WyrmForge as its first reference game (V01–02). Build reusable capabilities against actual game requirements, not a speculative universal engine. WyrmForge centers on magical experimentation, exploration, visible power growth, earned victory and physical world interactions. Approved audience: players who enjoy accessible action combat, build experimentation, environmental tactics and replayable exploration. First playable is a single-player experience; multiplayer and competitive systems are outside its scope. The audience wording and explicit first-playable exclusions were approved at P02 exit.
 
 ### Approved product direction
 
@@ -32,7 +32,7 @@ Explore and gather, use deliberate environmental attacks and normal/Elite combat
 
 The permanent loop includes the Main Spell level 1→2 upgrade and first socket, research and equip a compatible mutator, and approximately 15–25 functional Fire Web nodes including Minor, Major, at least one Keystone and at least one Mutator. Earned XP/mastery, first Arcane Point attainable before Wyrm victory, permanent discovery and material-cost respec are in scope. Demonstrate earned build improvements in a later Hunt. A fresh-build victory is possible but challenging; meaningful failed Hunts can still advance the mage. No compulsory losses, arbitrary spell-level entry locks or guaranteed upgrade every attempt.
 
-### First-playable acceptance checklist (consolidated proposal for sign-off)
+### First-playable acceptance checklist (owner approved)
 
 These are product outcomes to verify later, not completed tests or a release commitment. Exact sampling, quantitative tolerances, device profiles, tools and performance thresholds belong to P04/P05/P08/P09.
 
@@ -49,7 +49,7 @@ These are product outcomes to verify later, not completed tests or a release com
 | A09 | Earn first Arcane Point without victory, retain earned progress after death, unlock level 2 and a socket, research/equip a compatible mutator, make meaningful Fire Web choices and earned respec; observe an earned improvement in a later Hunt. No bypass of research, prerequisites or point budget. |
 | A10 | Representative fresh and improved builds demonstrate achievable but challenging victory, meaningful earned progress and optional risk/reward. Assess typical 15–25 minute completion pacing, satisfaction, replay motivation and balance via owner/tester playtests. No fixed attempt count or artificial timer. |
 
-### Explicit exclusions and future direction (consolidation proposal)
+### Explicit exclusions and future direction (owner approved)
 
 First playable is Fire Tier I only. Defer playable higher tiers and other schools, advanced hybrid spellcraft and rune combinations, Legendary activation, Ascension, longer expeditions and Endless Mode, separate persistent-world mode and possible alchemy. Future Rare variety is intended; no fixed per-school roster quota. No requirement for full geological/ecological simulation, universal destructibility, multiplayer/competitive services, a universal editor or all historical features. Deferred does not mean rejected. Historical V1/V2 code, numerical balance, asset licenses, arena rules and implementation are not adopted.
 
