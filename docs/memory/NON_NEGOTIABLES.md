@@ -10,5 +10,6 @@
 8. Persist owner intent, decisions, current state and handover. Never rely on chat memory.
 9. Do not change architecture, technology, scope or advance a preparation approval gate without explicit owner approval.
 10. No production implementation until preparation and architecture are approved.
+11. Preserve destructible voxel terrain and its pixel-art identity: one voxel edge corresponds to one source artwork pixel at the common world scale (1:1). Address traversal on damaged terrain without enlarging voxels or discarding voxel destruction. Exact world-unit calibration and technical solution require P04/P05 validation (V08.46).
 
 If a conflict arises, record it and resolve it with the owner before changing the affected boundary. These requirements may not be silently weakened by an AI.
