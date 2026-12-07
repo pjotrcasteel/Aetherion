@@ -614,4 +614,14 @@ Fire Tier I remains the first playable. Preserve recognizable entry, mandatory e
 
 Candidate first-playable acceptance: demonstrate meaningful environmental clues that guide discovery of actual world features on varied generated Hunts, without requiring pervasive objective markers. Exact clue types, density, presentation, discovery rewards and validation criteria remain open. No new quest system, architecture, dependency, production implementation or phase advancement authorized.
 
+## V08.41 — Meaningful exploration and risk versus reward (approved)
+
+The owner approved meaningful optional exploration during a Hunt, with natural trade-offs between risk, preparation and reward. Longer detours may yield additional materials and XP, while combat and environmental hazards can cost health and make the eventual Wyrm encounter more challenging. A shorter route can reduce preparation opportunities without imposing a mandatory grind or preventing a skilled player from progressing. Special encounters may offer valuable rewards but remain optional where previously defined as such.
+
+An illustrative branching woodland route may offer a relatively safer path, a detour toward ruins, or a more dangerous optional Rare encounter, before converging toward the safe gate, Bell Warden and Ashfang. This is not a mandatory three-branch topology, fixed map, guaranteed Rare, explicit route-selection menu or requirement to classify routes with UI labels. Exploration should arise naturally from V08.37–40 procedural variation and environmental clues.
+
+No artificial Hunt timer or compulsory grinding. Preserve the typical duration as a pacing target rather than a deadline, the mandatory Bell Warden before Ashfang, the single approved safe gate in Fire Tier I, optional chance-based The Reliquary, existing material banking, earned permanent XP, simple reward attribution (V08.36), no forced losses and legitimate Wyrm victory settlement. The safe route is relative, not guaranteed risk-free; additional exploration is not guaranteed to improve immediate combat readiness.
+
+Candidate first-playable acceptance: demonstrate materially different optional routes or detours with understandable risk/reward differences, potential benefit from exploration and valid mandatory progression without completing optional encounters. Exact route topology, resource and encounter distribution, reward amounts, preparation/readiness and health balance, and pacing validation remain open. No new progression system, architecture, dependency, production implementation or phase advancement authorized.
+
 Next discussion: refine first-playable Hunt layout and generation acceptance, Bell Warden, The Reliquary and Ashfang encounter mechanics, and preparation/reward balance; resolve remaining detailed defensive semantics and acceptance before P02 consolidation. Consolidate P02 only after owner agreement. No P03, architecture, technology or production implementation authorized.
