@@ -624,4 +624,24 @@ No artificial Hunt timer or compulsory grinding. Preserve the typical duration a
 
 Candidate first-playable acceptance: demonstrate materially different optional routes or detours with understandable risk/reward differences, potential benefit from exploration and valid mandatory progression without completing optional encounters. Exact route topology, resource and encounter distribution, reward amounts, preparation/readiness and health balance, and pacing validation remain open. No new progression system, architecture, dependency, production implementation or phase advancement authorized.
 
-Next discussion: refine first-playable Hunt layout and generation acceptance, Bell Warden, The Reliquary and Ashfang encounter mechanics, and preparation/reward balance; resolve remaining detailed defensive semantics and acceptance before P02 consolidation. Consolidate P02 only after owner agreement. No P03, architecture, technology or production implementation authorized.
+## V08.42 — World generation quality (approved)
+
+The owner approved technical correctness, visually convincing terrain and interesting gameplay as necessary quality dimensions for procedural generation. A technically valid but uninteresting world is insufficient.
+
+| Criterion | Intended quality |
+| --- | --- |
+| Natural Geography | Convincing mountains, valleys and watercourses. |
+| Geological Consistency | Materials and resource deposits fit the geology. |
+| Ecological Consistency | Creatures and vegetation fit their habitats. |
+| Replayability | Meaningful variation across Hunts. |
+| Exploration | Interesting locations and optional alternate routes. |
+| Accessibility | Required encounters and progression remain reachable. |
+| Physical Consistency | Terrain supports the approved destruction and physical interactions. |
+| Performance | Suitable for target mobile devices. |
+| Reproducibility | The same seed and generation version reproduce the initial world for the same generation inputs. |
+
+Acceptance must combine automated tests with actual visual assessment and playtesting across multiple generated worlds. Mobile performance requires representative device evidence, not inference from desktop results. Technical, visual and gameplay quality all need to be acceptable; no weighted score, numerical target or fixed sample count is selected. Reproducibility concerns initial generation, not identical subsequent player actions or every runtime state; additional inputs, versioning and cross-platform determinism semantics require technical definition.
+
+Preserve approved hybrid procedural generation, continuous transitions, tier-dependent environmental influence, meaningful environmental clues, optional exploration and risk/reward (V08.37–41), safe gates and mandatory progression. Fire Tier I remains the first playable. Carry these product-quality criteria into authorized research and later quality-gate design; exact metrics, devices, evaluation rubric, sampling, test tools and technical enforcement remain open. No world-generation implementation, architecture, dependency or phase advancement is authorized by this decision.
+
+Next discussion: refine first-playable Hunt layout, encounter mechanics and preparation/reward balance, including Bell Warden, The Reliquary and Ashfang; resolve remaining detailed defensive semantics and acceptance before P02 consolidation. Consolidate P02 only after owner agreement. No P03, architecture, technology or production implementation authorized.
