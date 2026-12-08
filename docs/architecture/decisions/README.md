@@ -29,6 +29,7 @@ The following foundation decisions are accepted direction from owner discussion 
 | [ADR-0018](ADR-0018-simulation-clock-and-adaptive-workloads.md) | Accepted (P04.5.1) | Fixed simulation timestep, independent presentation and per-workload adaptation for thermal pressure and lag. |
 | [ADR-0019](ADR-0019-adaptive-performance-controller.md) | Accepted (P04.5.2) | Adaptive Performance Controller, workload-specific controls and stable recovery. |
 | [ADR-0020](ADR-0020-dependency-aware-workload-scheduling.md) | Accepted (P04.5.3) | Dependency-aware workload scheduling, explicit declarations, priorities and bounded execution capacity. |
+| [ADR-0021](ADR-0021-overload-and-recovery-strategy.md) | Accepted (P04.5.4) | Graceful degradation, bounded catch-up and recovery; gameplay-integrated recovery windows remain a candidate. |
 | P01 | Proposed | Specific .NET version, test and profiling libraries, fixed timestep design, native renderer, deployment targets and full engine inventory. Validate in the relevant phase before approval. |
 
 Future ADRs include date, status, context, alternatives, decision, consequences, validation evidence and explicit owner approval. Do not revise accepted direction silently.

@@ -46,4 +46,6 @@ P04.5.2 approved: [ADR-0019](decisions/ADR-0019-adaptive-performance-controller.
 
 P04.5.3 approved: [ADR-0020](decisions/ADR-0020-dependency-aware-workload-scheduling.md) records dependency-aware, priority-based scheduling at workload level, explicit workload declarations and shared bounded execution capacity. Independent jobs may run concurrently only within declared dependencies, versioned read validity and owner write scopes. Exact scheduler, deadlines, threading and overload policy remain open.
 
+P04.5.4 approved: [ADR-0021](decisions/ADR-0021-overload-and-recovery-strategy.md) records graceful degradation, bounded catch-up, controlled slowdown/safe pause under critical overload and gradual recovery. Owner proposed gameplay-integrated recovery windows (e.g. Wyrm fly-up) as a candidate, not an approved change to boss behavior. Preserve fixed timestep, mandatory work, owner authority and voxel resolution. Exact overload thresholds, pause/input handling and recovery-window contracts remain open.
+
 See [decisions](decisions/README.md) and [non-negotiables](../memory/NON_NEGOTIABLES.md).
