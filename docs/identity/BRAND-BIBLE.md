@@ -1,6 +1,6 @@
 # P03 — Identity and branding
 
-Status: P03 active; P03.1–P03.3 approved (2026-12-07); P03.4 visual direction approved subject to feasibility; P03.5 school color and shape identities and P03.6 naming conventions and P03.7 Gothic Mystical UI identity and P03.8 Immersive Mystical Fantasy audio identity approved (2026-12-08). Subsequent identity decisions remain open. No gameplay, architecture, technology, final assets or implementation approval.
+Status: P03 consolidated Brand Bible explicitly accepted by the owner on 2026-12-08; P04 Architecture & Engine Design authorized ([issue #169](https://github.com/pjotrcasteel/Aetherion/issues/169)). B01–B08 accepted direction; B04 remains conditional on feasibility. No final assets, technology or implementation approval.
 
 ## B01 — Brand architecture (approved)
 
@@ -104,8 +104,8 @@ Music adapts gradually to environment and threat. Sound communicates actual worl
 
 Fire Tier I is the only first-playable school/region scope. Other schools are future sonic identity references. Exact compositions, instruments, clips, licensing, spatialization, mixing, playback implementation and measurable device/audio acceptance criteria remain open for later design and testing. Verify representative gameplay with headphones and mobile speakers; no current playback, performance or asset-quality claim. No new gameplay or implementation authorization.
 
-## Remaining P03 discussion (proposed sequence)
+## B09 — Consolidated acceptance (approved)
 
-P03.9 consolidated brand bible and explicit owner approval. B01–B08 directions are recorded; P03 exit remains pending.
+The owner explicitly accepted the full Brand Bible and authorized P04 on 2026-12-08 ([issue #169](https://github.com/pjotrcasteel/Aetherion/issues/169)). B01–B08 form the approved identity baseline; the modern pixel-art/voxel direction retains its technical feasibility condition. Final logo, slogan, typography, artwork, audio assets, exact UI layouts, accessibility and device validation remain open for their relevant later phases. The illustrative slogan "Magic. Discovery. Power." was not approved as final brand copy. P02 first-playable scope remains binding.
 
-P04 requires explicit P03 exit approval. No ChatGPT Work delegation before all preparation is finished and P10 approved; authorized P05 experiments are handled jointly.
+P04 architecture design may begin. No production implementation or ChatGPT Work delegation before all preparation is complete and P10 explicitly approved; authorized P05 experiments are handled jointly.

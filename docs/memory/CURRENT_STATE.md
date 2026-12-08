@@ -1,6 +1,6 @@
 # Current state
 
-P00/P01 delivered. P02 accepted explicitly on 2026-12-07; P03 Identity & Branding authorized. [Issue #151](https://github.com/pjotrcasteel/Aetherion/issues/151) records acceptance of the consolidated [product vision](../product/PRODUCT-VISION.md), audience, single-player Fire Tier I, exclusions and A01–A10. Previous verified main f2922545c15e05f95b2b52ab364540cc797cd136 (PR #166, issue #165 closed). No gameplay scope expansion.
+P00/P01 delivered. P02 accepted explicitly on 2026-12-07; P03 Identity & Branding accepted on 2026-12-08; P04 Architecture & Engine Design authorized. [Issue #151](https://github.com/pjotrcasteel/Aetherion/issues/151) records acceptance of the consolidated [product vision](../product/PRODUCT-VISION.md), audience, single-player Fire Tier I, exclusions and A01–A10. Previous verified main c8efdb5c18c62421acf56aa21fa81e8729fe722c (PR #168, issue #167 closed). No gameplay scope expansion.
 
 P03.1 approved: independent platform and game brands, with subtle 'Powered by Aetherion' endorsement. See [identity register](../identity/BRAND-BIBLE.md) and [issue #153](https://github.com/pjotrcasteel/Aetherion/issues/153). No ChatGPT Work delegation before completion and explicit approval of P10; P05 experiments handled jointly.
 
@@ -16,4 +16,6 @@ P03.7 approved: Gothic Mystical UI based on owner-supplied V1 Fireball ritual ed
 
 P03.8 approved: magical, epic, satisfying immersive audio as a core experience quality, including school identities, dynamic environmental music, meaningful cues, physical impact sounds, mix clarity and separate volume controls. [Issue #167](https://github.com/pjotrcasteel/Aetherion/issues/167). Final audio assets and technical validation pending.
 
-Next authorized action: P03.9 consolidated brand bible review and explicit owner approval before P04. Existing Aetherion/WyrmForge names and approved P02 decisions remain binding; no unapproved new branding decisions. Record proposals separately. P04 needs explicit P03 exit approval; no production implementation before P10. Legacy P00 branch remains; CI and independent review not yet configured; documentation self-review only. No runtime tests applicable.
+P03.9 accepted: consolidated [Brand Bible](../identity/BRAND-BIBLE.md) and B01–B08 identity direction approved; P04 authorized ([issue #169](https://github.com/pjotrcasteel/Aetherion/issues/169)). B04 feasibility condition and later asset/device validation obligations remain.
+
+Next authorized action: discuss P04 architecture boundaries, engine responsibilities/ownership and World Kernel coordination before detailed contracts, scheduling and recovery design. Record proposals separately; no final stack selection, scope expansion or production implementation before P10. Legacy P00 branch remains; CI and independent review not yet configured; documentation self-review only. No runtime tests applicable.
