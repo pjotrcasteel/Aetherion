@@ -62,4 +62,6 @@ P04.6.5a approved: [ADR-0027](decisions/ADR-0027-one-way-hunt-progression-constr
 
 P04.6.5 approved: [ADR-0028](decisions/ADR-0028-graph-based-world-generation.md) records configurable logical progression graphs separated from physical world generation, authored landmark templates, procedural connectivity and bounded validation/repair. WyrmForge owns Hunt rules; Aetherion realizes generic spatial constraints and streams regions. No numerical topology anchors, fixed graph representation or new content. Exact contracts, algorithms and budgets remain open.
 
+P04.6.6 approved: [ADR-0029](decisions/ADR-0029-deterministic-world-generation.md) records versioned reproducible initial generation, hierarchical independent random streams and order-independent results. Reproducible defect fixtures support simpler, faster development. Seed-plus-changes and snapshots remain persistence candidates; exact algorithms, platform equivalence and compatibility policies remain open.
+
 See [decisions](decisions/README.md) and [non-negotiables](../memory/NON_NEGOTIABLES.md).
