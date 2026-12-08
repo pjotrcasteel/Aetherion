@@ -30,4 +30,6 @@ P04.3.3 approved: [ADR-0011](decisions/ADR-0011-entity-lifecycle-and-identity.md
 
 P04.3.4 approved: [ADR-0012](decisions/ADR-0012-state-lifetimes-and-consistency.md) records Definition, Persistent, Session, Transient and Derived state categories and versioned committed state. Owner-only commits, consistent read-only views with explicit version/lifetime, stale-write protection, reconstructible derived state and explicit cross-owner consistency. P04.3 foundational ownership direction is consolidated; concrete consistency, ordering, recovery and storage protocols remain open in subsequent P04 steps.
 
+P04.4.1a owner requirement: performance is a cross-cutting architectural priority. All useful optimization techniques may be considered, subject to measured evidence, correctness and existing non-negotiables. No mandated allocations, serialization or copying on hot paths without justification; optimize within Kernel-mediated contracts and owner boundaries. See [ADR-0013](decisions/ADR-0013-performance-first.md). Exact techniques, budgets and eight proposed Kernel responsibilities/three communication forms remain pending.
+
 See [decisions](decisions/README.md) and [non-negotiables](../memory/NON_NEGOTIABLES.md).

@@ -14,4 +14,6 @@
 
 12. Do not delegate to ChatGPT Work until all preparation phases P00–P10 are complete and P10 explicitly approved. Any authorized P05 experiments are handled jointly during preparation.
 
+13. Performance is a cross-cutting architectural priority from the outset. Consider all useful optimization techniques; retain measured improvements within approved correctness, state ownership, simulation/presentation, pixel-scale voxel and preparation constraints. No optimization may silently change accepted gameplay or bypass an architectural boundary. See [ADR-0013](../architecture/decisions/ADR-0013-performance-first.md).
+
 If a conflict arises, record it and resolve it with the owner before changing the affected boundary. These requirements may not be silently weakened by an AI.
