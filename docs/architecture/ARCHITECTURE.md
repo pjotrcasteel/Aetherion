@@ -52,4 +52,6 @@ P04.5.5 approved: [ADR-0022](decisions/ADR-0022-world-lifecycle-and-safe-suspens
 
 P04.6.1 approved: [ADR-0023](decisions/ADR-0023-layered-hybrid-world-generation.md) records nine logical hybrid generation responsibilities, from game-provided world recipe through macro geography, environmental fields, terrain formation, material distribution, ecology, landmarks/encounters, validation and voxel realization. Generation may be iterative; validate realized voxel terrain and actual traversal. Preserve content boundaries and approved Hunt requirements. Exact algorithms, order, representation and streaming remain open.
 
+P04.6.2 approved: [ADR-0024](decisions/ADR-0024-multiscale-landform-generation.md) records multi-scale landform generation and composable generic terrain operators. Preserve macro geographic coherence, meso landform variation and micro detail, with game-defined recipes and actual 1:1 volumetric voxel realization. Coarse intermediate fields and selective erosion are candidates; exact operators, algorithms, representations and budgets remain open.
+
 See [decisions](decisions/README.md) and [non-negotiables](../memory/NON_NEGOTIABLES.md).
