@@ -1,6 +1,6 @@
 # P03 — Identity and branding
 
-Status: P03 active; P03.1–P03.3 approved (2026-12-07); P03.4 visual direction approved subject to feasibility (2026-12-08). Subsequent identity decisions remain open. No gameplay, architecture, technology, final assets or implementation approval.
+Status: P03 active; P03.1–P03.3 approved (2026-12-07); P03.4 visual direction approved subject to feasibility; P03.5 school color and shape identities approved (2026-12-08). Subsequent identity decisions remain open. No gameplay, architecture, technology, final assets or implementation approval.
 
 ## B01 — Brand architecture (approved)
 
@@ -17,7 +17,7 @@ Mystical Dark Fantasy: beautiful, living, magical and dangerous rather than unif
 
 ## B03 — Magic Schools (approved names)
 
-Primal is the owner-approved sixth school name, replacing historical Summoner/Companion working names. It evokes primordial nature, wild creatures and companionship; Conjuring may be a technique concept, not a new approved mechanic. Fire, Frost, Arcane and Necromancy retain existing names. Storm is the approved final school name rather than Lightning. Its thematic identity encompasses lightning and broader atmospheric forces; wind and physical object interactions are illustrative possibilities, not approved gameplay. The canonical roster is Fire, Frost, Storm, Arcane, Necromancy and Primal. Historical records retain the original wording; use this roster for new work. No new school or playable content beyond Fire Tier I; palette, icons, precise school mechanics and visual language remain open.
+Primal is the owner-approved sixth school name, replacing historical Summoner/Companion working names. It evokes primordial nature, wild creatures and companionship; Conjuring may be a technique concept, not a new approved mechanic. Fire, Frost, Arcane and Necromancy retain existing names. Storm is the approved final school name rather than Lightning. Its thematic identity encompasses lightning and broader atmospheric forces; wind and physical object interactions are illustrative possibilities, not approved gameplay. The canonical roster is Fire, Frost, Storm, Arcane, Necromancy and Primal. Historical records retain the original wording; use this roster for new work. No new school or playable content beyond Fire Tier I; precise school mechanics and final artwork remain open; see B05 for approved color and shape direction.
 
 Owner decisions B02 and B03 (Primal) recorded 2026-12-07, [issue #155](https://github.com/pjotrcasteel/Aetherion/issues/155). Storm and the six-school roster confirmed on 2026-12-07, [issue #157](https://github.com/pjotrcasteel/Aetherion/issues/157).
 
@@ -27,8 +27,25 @@ Modern pixel art over a genuine fine-grained destructible voxel world. Natural, 
 
 The owner approved this direction on 2026-12-08 conditional on feasibility ([issue #159](https://github.com/pjotrcasteel/Aetherion/issues/159)). P04/P05 must evaluate representative scenes with lighting, effects, fine-scale destruction and mobile workloads. Visual effects may be scaled or simplified where necessary; no silent increase in voxel size or replacement of genuine destruction. Bring conflicts to the owner. Exact renderer, techniques, asset resolution, effect budgets and performance thresholds remain open. No guarantee that every proposed effect will coexist at target performance; no new gameplay or technology approval.
 
+## B05 — School symbols and color identity (approved direction)
+
+Each Magic School is recognizable across spells, materials, Arcane Web, Hunt Cards, Wyrms and environment through both color and shape, not color alone. The following reference swatches and conceptual symbols guide artwork; exact hues and final assets may be refined while retaining the approved identity.
+
+| School | Reference palette (dark to bright, or grouped) | Shape language and conceptual symbol |
+| --- | --- | --- |
+| Fire | #8C2018, #DC3826, #FF782D, #FFBD42, #FFF0AE | Flame, sharp points, heat and explosive energy |
+| Frost | #173E75, #287DCC, #65CAEF, #B6ECFF, #F0FCFF | Snowflake, crystalline geometry, ice and snow |
+| Storm | #51486C, #93721C, #E4BB19, #FFE65C, #FFF9CF | Lightning bolt, angular energy lines, atmospheric energy |
+| Arcane | #302052, #6936A3, #A45FE8, #D09CFF, #F4DDFF | Stars/sparks, circles and runes, etheric energy |
+| Necromancy | #202B27, #405848, #829B65, #B9C9A2, #DFE5D3 | Skull, bones and ritual forms; cool, pale, desaturated spectral decay |
+| Primal | Earth: #49301F, #805032, #B58B53; living green: #236B3B, #38AC52, #80DD68 | Leaf/tree, roots and organic forms; warm, earthy, wild and alive |
+
+Primal explicitly balances approximately half earthy brown (wood, bark, roots, soil; particularly physical manifestations) with half living green (particularly magical energy). This is an overall identity guideline, not an exact per-asset quota. Warm browns and vibrant greens distinguish it from Necromancy's colder, paler spectral colors.
+
+Future hybrid magic may combine the recognizable visual languages of its constituent schools. Fire/Frost, Fire/Necromancy, Storm/Arcane and Primal/Frost were illustrative visual examples, not additional approved gameplay, recipes or first-playable scope. Exact palettes, final icon artwork and legibility in actual mobile scenes require later artwork and testing. Owner approved B05 with the Primal refinement on 2026-12-08 ([issue #161](https://github.com/pjotrcasteel/Aetherion/issues/161)).
+
 ## Remaining P03 discussion (proposed sequence)
 
-P03.5 symbols and colors; P03.6 naming conventions; P03.7 UI identity; P03.8 audio identity; P03.9 consolidated brand bible and owner approval.
+P03.6 naming conventions; P03.7 UI identity; P03.8 audio identity; P03.9 consolidated brand bible and owner approval.
 
 P04 requires explicit P03 exit approval. No ChatGPT Work delegation before all preparation is finished and P10 approved; authorized P05 experiments are handled jointly.
