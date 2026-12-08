@@ -33,6 +33,10 @@ Illustrative material definitions (not real schema or balance):
 
 Aetherion evaluates the same generic destruction mechanism with these different definitions; permission and physical resistance are distinct. All damage routes must respect the configured policy according to the eventual contract. Game B is hypothetical; Game A is not an approved WyrmForge design change.
 
+## World generation material placement (approved direction)
+
+[ADR-0003](decisions/ADR-0003-configurable-material-placement.md) records owner acceptance of generic terrain analysis and configurable Material Placement & Distribution within World Generation. Games define the material IDs and placement conditions; Aetherion determines where they apply. Rules can use volumetric surface orientation, slope, depth/exposure, geological strata, elevation, moisture, temperature and erosion-derived fields. Priority, variation and transitions are explicit configuration concerns. Initial generation supplies proposed voxel material assignments; Terrain owns committed voxel state. Runtime exposure after destruction must not automatically reapply surface placement rules. Exact predicates, conflict/default behavior, field definitions and formats remain open in P04.4/P04.6.
+
 ## Pending decisions and acceptance evidence
 
 - P04.2/3: exact engine/game ownership of definitions and state, content loading/validation responsibility, game policies and allowed extension points.
