@@ -23,6 +23,7 @@ The following foundation decisions are accepted direction from owner discussion 
 | [ADR-0012](ADR-0012-state-lifetimes-and-consistency.md) | Accepted (P04.3.4) | State lifetime categories and versioned committed state; explicit read validity and cross-owner consistency. |
 | [ADR-0013](ADR-0013-performance-first.md) | Accepted requirement (P04.4.1a) | Performance-first across all engines and Kernel; optimization freedom within correctness and approved boundaries. |
 | [ADR-0014](ADR-0014-world-kernel-responsibilities.md) | Accepted (P04.4.1) | Eight Kernel responsibilities; commands, events and queries; low-overhead typed in-process communication. |
+| [ADR-0015](ADR-0015-communication-contract-semantics.md) | Accepted (P04.4.2) | Command/event/query semantics, first-class batching, lightweight contracts and bounded event cascades. |
 | P01 | Proposed | Specific .NET version, test and profiling libraries, fixed timestep design, native renderer, deployment targets and full engine inventory. Validate in the relevant phase before approval. |
 
 Future ADRs include date, status, context, alternatives, decision, consequences, validation evidence and explicit owner approval. Do not revise accepted direction silently.

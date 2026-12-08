@@ -34,4 +34,6 @@ P04.4.1a owner requirement: performance is a cross-cutting architectural priorit
 
 P04.4.1 approved: [ADR-0014](decisions/ADR-0014-world-kernel-responsibilities.md) records eight logical Kernel responsibilities: Engine Registry, Lifecycle Coordinator, Command Router, Event Dispatcher, Query Router, Snapshot Coordinator, Execution Coordinator and Diagnostics. Commands request actions, events report committed facts, queries read information. Typed in-process contracts with no mandatory serialization or durable transport; synchronous/deferred execution and batching where appropriate, subject to explicit ordering and consistency semantics. Kernel coordinates without owning domain state or implementing game rules. Exact interfaces, scheduling, routing and performance budgets remain open.
 
+P04.4.2 approved: [ADR-0015](decisions/ADR-0015-communication-contract-semantics.md) records single-owner command/query requests, committed event facts, explicit command outcomes, controlled direct/deferred execution, first-class batch communication and lightweight contracts. Bound event cascades and preserve read-only buffer lifetime and owner authority. Exact interfaces, scheduling, batch atomicity, delivery/failure semantics and measured budgets remain open.
+
 See [decisions](decisions/README.md) and [non-negotiables](../memory/NON_NEGOTIABLES.md).
