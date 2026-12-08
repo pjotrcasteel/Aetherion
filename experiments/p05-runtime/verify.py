@@ -4,7 +4,6 @@ import http.server
 import json
 import pathlib
 import statistics
-import sys
 import threading
 import time
 

@@ -9,11 +9,12 @@ permissions:
   contents: read
 jobs:
   runtime:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     defaults:
       run:
         working-directory: experiments/p05-runtime
+        shell: bash
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
@@ -27,6 +28,7 @@ jobs:
           mkdir -p evidence
           dotnet --info | tee evidence/dotnet-info.txt
           uname -a | tee evidence/os.txt
+          python oracle.py | tee evidence/oracle.txt
           dotnet build Headless -c Release
           dotnet run --project Headless -c Release --no-build | tee evidence/headless.txt
       - name: Publish browser and prepare static subpath

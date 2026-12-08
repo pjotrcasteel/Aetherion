@@ -10,6 +10,7 @@ Run in this directory with the pinned SDK and Python:
 
 ```sh
 mkdir -p evidence
+python oracle.py > evidence/oracle.txt
 dotnet --info > evidence/dotnet-info.txt
 dotnet build Headless -c Release
 dotnet run --project Headless -c Release --no-build > evidence/headless.txt
@@ -25,3 +26,5 @@ python verify.py
 The workflow runs a static HTTP server under /Aetherion/ without SPA rewriting or server-side simulation, checks browser output against headless and expected digests, and retains evidence. No public deployment. Managed heap is an estimate, not process RSS or device memory; allocation -1 means unavailable. Startup-to-result includes workload and localhost loading, not cold network startup. Total published bytes includes compression variants, not transfer size. No frame-rate, thermal, device or native claims. Actual GitHub Pages deployment, physical iOS/Android, native host and AOT/direct-WASM comparison remain follow-ups. No benchmark thresholds established.
 
 Environment preflight: current local Linux x86_64 has Node and Chromium but no dotnet executable or SDK at usual locations; attempt to reach official SDK metadata failed DNS resolution. No local C# build/run. Workflow evidence must be inspected at exact PR head before merge. Independent review unavailable. No P05 exit or production authorization.
+
+First run [48161899912](https://github.com/pjotrcasteel/Aetherion/actions/runs/48161899912), head f7de213c84dd36aa0645b65d3cd7b17be824ab11: SDK 10.0.404, Ubuntu 26.04 x64; headless build succeeded with 0 warnings/errors, all 20 expected digests observed. Browser Release publish succeeded; Playwright dependency installation failed before browser execution because Ubuntu 26.04 was unsupported by pinned Playwright 1.56.0. Pin runner to Ubuntu 24.04, enable Bash pipefail, retain independent oracle as reproducible test fixture, and avoid incidental favicon requests. No browser outcome or performance result from first run. Subsequent exact-head validation required.
