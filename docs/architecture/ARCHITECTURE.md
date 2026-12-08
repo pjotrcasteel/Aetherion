@@ -84,4 +84,6 @@ P04.7.6 approved: [ADR-0038](decisions/ADR-0038-hybrid-fluid-simulation.md). Con
 
 P04.7.7 approved: [ADR-0039](decisions/ADR-0039-dynamic-traversal-and-navigation.md). Intuitive automatic traversal, capability-based movement and localized dependency-aware navigation updates in changing worlds; preserve fall consequences, physical correctness and imperceptible optimization. Exact algorithms, movement thresholds and budgets remain open.
 
+P04.7.8 approved in principle, subject to owner naturalness/performance criterion: [ADR-0040](decisions/ADR-0040-natural-adaptive-creature-intelligence.md). Natural creature behavior at low simulation cost: lightweight configurable profiles, observation-based decisions, relevance-aware workloads and predictive activation. Exact AI models, budgets and naturalness evidence remain open.
+
 See [decisions](decisions/README.md) and [non-negotiables](../memory/NON_NEGOTIABLES.md).
