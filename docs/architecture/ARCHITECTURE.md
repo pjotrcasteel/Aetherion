@@ -98,4 +98,8 @@ P04.8.3 approved: [ADR-0044](decisions/ADR-0044-save-compatibility-and-version-e
 
 P04.8.4 approved: [ADR-0045](decisions/ADR-0045-hunt-lifecycle-and-reward-settlement.md). Reusable coherent Hunt settlement with stable operation identities, separate permanent/session lifetimes and recovery without duplicate rewards. Quest-unlocked loot sanctuaries are distinct from progression gates; no cards or default healing at sanctuaries. Fire Tier I scope unchanged.
 
+P04.8.5 approved: [ADR-0046](decisions/ADR-0046-bounded-state-retention-and-world-cleanup.md). Dependency-aware retirement, bounded checkpoint retention, compaction and resource reclamation without loss of required state or durable progression. Distinguish ordinary Hunts from future persistent worlds. Exact policies, algorithms and budgets remain open.
+
+P04.8 persistence and recovery direction consolidated in ADR-0042 through ADR-0046. P04.8.4 remains accepted in principle; implementation and validation remain open. Next P04.9 measurement and validation design, not P05 authorization.
+
 See [decisions](decisions/README.md) and [non-negotiables](../memory/NON_NEGOTIABLES.md).
