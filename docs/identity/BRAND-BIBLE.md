@@ -1,6 +1,6 @@
 # P03 — Identity and branding
 
-Status: P03 active; P03.1–P03.3 approved (2026-12-07); P03.4 visual direction approved subject to feasibility; P03.5 school color and shape identities and P03.6 naming conventions and P03.7 Gothic Mystical UI identity approved (2026-12-08). Subsequent identity decisions remain open. No gameplay, architecture, technology, final assets or implementation approval.
+Status: P03 active; P03.1–P03.3 approved (2026-12-07); P03.4 visual direction approved subject to feasibility; P03.5 school color and shape identities and P03.6 naming conventions and P03.7 Gothic Mystical UI identity and P03.8 Immersive Mystical Fantasy audio identity approved (2026-12-08). Subsequent identity decisions remain open. No gameplay, architecture, technology, final assets or implementation approval.
 
 ## B01 — Brand architecture (approved)
 
@@ -76,8 +76,36 @@ The owner-provided screenshots are IMG_7105.webp (Fireball Lv 1 editor) and IMG_
 
 These are read-only visual/source references, not authorization to copy runtime code, old gameplay rules, numerical balance, HUD resource semantics or original assets automatically. V3 P02 decisions remain binding, including Main Spell progression and automatic Flame Barrier/Blood Rune behavior. Exact screens, asset provenance/licensing, accessibility, device validation and visual approval remain later work. No implementation or scope expansion.
 
+## B08 — Immersive Mystical Fantasy audio (approved direction)
+
+Audio is a core experiential quality, not background decoration or a late polish task. The owner explicitly emphasizes magical, epic and exceptionally satisfying sound ("eargasm") on 2026-12-08 ([issue #167](https://github.com/pjotrcasteel/Aetherion/issues/167)). Aim for memorable musical peaks, tactile and powerful spell feedback, environmental immersion and meaningful quiet. Epic does not mean continuously loud; preserve contrast, clarity and listening comfort.
+
+| School | Sonic identity (direction, not final assets) |
+| --- | --- |
+| Fire | Crackling flames, powerful low impacts and explosions |
+| Frost | Crystalline tones, cracking and shattering ice |
+| Storm | Electrical discharges, sharp energy and thunder |
+| Arcane | Ethereal tones and magical resonance |
+| Necromancy | Whispers, distorted voices and spectral textures |
+| Primal | Deep wooden tones and organic natural resonance |
+
+### Fire Tier I sound journey
+
+- Forest: birds, wind, flowing water and subtle mysterious music; natural ambience supports a colorful magical world.
+- Volcanic region: cracking rock, bubbling lava and deep ominous textures, gradually replacing forest ambience as influence and danger increase.
+- Gate: recognizable calming musical theme, without changing the existing gate safety/recovery rules.
+- The Bell Warden: distant ominous bell tolls foreshadow the encounter and grow more perceptible as the player approaches; preserve the approved creepy identity.
+- Ashfang: epic orchestral direction and weighty percussion, with audible presence before visual contact where appropriate.
+- Essence Absorption: satisfying musical crescendo and reward feedback, independent of authoritative reward settlement.
+
+### Experience rules
+
+Music adapts gradually to environment and threat. Sound communicates actual world activity and meaningful cues rather than arbitrary ambience alone. Spell sounds convey power and school identity; physical impacts/destruction reflect the contacted material. Important combat cues remain intelligible through dense effects, and silence can contribute to tension. Provide separate music, ambience and effects volume settings; meaningful gameplay information must also remain accessible without audio. Preserve species-specific hearing and the distinction between simulation and presentation: playback does not define gameplay perception. These are experience-level requirements, not selected audio-engine contracts.
+
+Fire Tier I is the only first-playable school/region scope. Other schools are future sonic identity references. Exact compositions, instruments, clips, licensing, spatialization, mixing, playback implementation and measurable device/audio acceptance criteria remain open for later design and testing. Verify representative gameplay with headphones and mobile speakers; no current playback, performance or asset-quality claim. No new gameplay or implementation authorization.
+
 ## Remaining P03 discussion (proposed sequence)
 
-P03.8 audio identity; P03.9 consolidated brand bible and owner approval.
+P03.9 consolidated brand bible and explicit owner approval. B01–B08 directions are recorded; P03 exit remains pending.
 
 P04 requires explicit P03 exit approval. No ChatGPT Work delegation before all preparation is finished and P10 approved; authorized P05 experiments are handled jointly.
