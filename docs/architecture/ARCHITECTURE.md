@@ -42,4 +42,6 @@ P04.4.4 approved: [ADR-0017](decisions/ADR-0017-failure-handling-and-contract-ev
 
 P04.5.1 approved: [ADR-0018](decisions/ADR-0018-simulation-clock-and-adaptive-workloads.md) records fixed authoritative simulation timestep, separate presentation time and differing workload frequencies. Owner requires individual workload adaptation in response to thermal pressure and lag, centrally coordinated within safe engine-defined limits. Preserve required gameplay outcomes and voxel scale. Exact frequencies, thermal telemetry, adaptation controller, budgets and overload/catch-up policies remain open.
 
+P04.5.2 approved: [ADR-0019](decisions/ADR-0019-adaptive-performance-controller.md) records a centrally coordinated Adaptive Performance Controller with individual workload controls, selective/predictive adjustment where supported, gradual recovery and hysteresis. Owners declare safe ranges and implement adjustments; authoritative gameplay, fixed timestep and pixel-scale voxel invariants remain binding. Exact telemetry, algorithms, resource budgets and overload behavior remain open.
+
 See [decisions](decisions/README.md) and [non-negotiables](../memory/NON_NEGOTIABLES.md).
