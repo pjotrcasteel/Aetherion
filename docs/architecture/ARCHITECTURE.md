@@ -82,4 +82,6 @@ P04.7.5 approved: [ADR-0037](decisions/ADR-0037-material-interactions-and-enviro
 
 P04.7.6 approved: [ADR-0038](decisions/ADR-0038-hybrid-fluid-simulation.md). Configurable, terrain-responsive fluids with hybrid stable/dynamic/cosmetic representations, localized processing and imperceptible transitions; Timberborn is an explicit P05 research reference. Exact algorithms, enabled capabilities, conservation rules and budgets remain open.
 
+P04.7.7 approved: [ADR-0039](decisions/ADR-0039-dynamic-traversal-and-navigation.md). Intuitive automatic traversal, capability-based movement and localized dependency-aware navigation updates in changing worlds; preserve fall consequences, physical correctness and imperceptible optimization. Exact algorithms, movement thresholds and budgets remain open.
+
 See [decisions](decisions/README.md) and [non-negotiables](../memory/NON_NEGOTIABLES.md).
