@@ -102,4 +102,6 @@ P04.7.9 accepted: [ADR-0041](../architecture/decisions/ADR-0041-controlled-cross
 
 P04.7 design direction consolidated; P04.7.8 acceptance in principle remains subject to naturalness and performance validation. No runtime evidence or phase exit approval implied.
 
-Next authorized action: Discuss P04.8.1 persistence ownership and consistent world checkpoints; no acceptance implied. Record proposals separately; no final stack selection, scope expansion or production implementation before P10. Legacy P00 branch remains; CI and independent review not yet configured; documentation self-review only. No runtime tests applicable.
+P04.8.1 accepted: [ADR-0042](../architecture/decisions/ADR-0042-hybrid-persistence-and-consistent-checkpoints.md), [issue #257](https://github.com/pjotrcasteel/Aetherion/issues/257). Hybrid persistence with owner-defined durable state, Kernel-coordinated consistent checkpoints, versioned generation plus changes or snapshots, and bounded background saving. Occasional loading waits around 30 seconds are acceptable to the owner, not a target. Concrete technologies and budgets remain open for experiments.
+
+Next authorized action: Discuss P04.8.2 crash-safe checkpoint publication and recovery; no acceptance implied. Record proposals separately; no final stack selection, scope expansion or production implementation before P10. Legacy P00 branch remains; CI and independent review not yet configured; documentation self-review only. No runtime tests applicable.

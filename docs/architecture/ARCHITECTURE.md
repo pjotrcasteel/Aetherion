@@ -90,4 +90,6 @@ P04.7.9 approved: [ADR-0041](decisions/ADR-0041-controlled-cross-engine-chain-re
 
 P04.7 living-world design direction consolidated in ADR-0033 through ADR-0041. Feasibility, exact contracts, measured budgets and technical validation remain open; P04.7.8 retains the explicit naturalness/performance criterion. P04.8 addresses persistence and recovery.
 
+P04.8.1 approved: [ADR-0042](decisions/ADR-0042-hybrid-persistence-and-consistent-checkpoints.md). Hybrid persistence with owner-defined durable state, Kernel-coordinated consistent checkpoints, versioned generation plus changes or snapshots, and bounded background saving. Occasional loading waits around 30 seconds are acceptable to the owner, not a target. Concrete technologies and budgets remain open for experiments.
+
 See [decisions](decisions/README.md) and [non-negotiables](../memory/NON_NEGOTIABLES.md).
