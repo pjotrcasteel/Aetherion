@@ -1,0 +1,17 @@
+# ADR-0031 — Cross-chunk consistency
+
+- Status: Accepted architectural direction (P04.6.8), 2026-12-08.
+- Owner approval: [issue #235](https://github.com/pjotrcasteel/Aetherion/issues/235).
+- Related: [ADR-0030](ADR-0030-seamless-adaptive-world-streaming.md), [ADR-0027](ADR-0027-one-way-hunt-progression-constraints.md), [ADR-0004](ADR-0004-world-simulation-boundaries.md), [ADR-0013](ADR-0013-performance-first.md).
+
+## Decision
+
+Technical chunks are storage, scheduling and streaming optimizations, not physical gameplay boundaries. Developers request interactions in world space; Kernel-mediated coordination identifies affected regions and routes work to authoritative owners. No engine-to-engine dependencies or shared mutable authority. Terrain and destruction, movement and collision, navigation, fluids and structural effects where applicable, lighting, spatial audio and entity identity must remain coherent across region edges and corners. A single interaction must not be duplicated, clipped or silently lost at a chunk boundary. Required work and dependencies remain available until safe completion or an explicit safe outcome; unloaded data must not be treated as empty terrain. Derived representations must respect authoritative revisions and readiness. No mandatory global lock or atomic transaction protocol is selected.
+
+## Natural world boundaries and readability
+
+The owner explicitly proposes thick indestructible forests, cliffs, rock formations and fog at intentional world boundaries to conceal technical work. Such boundaries are authored or generated world features, not automatically aligned with technical chunk boundaries. Aetherion supplies generic mechanisms for material properties, spatial constraints and presentation; WyrmForge defines content and progression rules. The player must be able to distinguish destructible from indestructible features consistently before attempting interaction. Candidate visual cues include silhouettes, material patterns and environmental presentation, supplemented by readable impact feedback; exact art conventions and semantics remain open. Fog may conceal distant detail or streaming work but cannot replace authoritative collision or hide an unexpected change in destructibility. Preserve true 1:1 pixel-scale voxel destruction in destructible terrain, natural exploration and mandatory one-way gate/miniboss progression; destruction cannot bypass required progression. Do not blanket-disable destruction along technical seams or add arbitrary invisible collision to solve streaming problems. Natural boundaries are opportunities, not a requirement for every chunk edge.
+
+## Optimization candidates and validation
+
+Evaluate ghost cells, dirty regions, batched mutations, dependency pinning, versioned boundary data and bounded scheduling against mobile performance budgets. These are candidates, not mandated implementation. Test an interaction centered on an edge and a four-chunk corner against an equivalent interior interaction; compare physical consequences and state ownership, collision and navigation coherence, entity identity, presentation continuity, unload/reload preservation and safe failure under pressure. Validate natural boundary readability, no progression bypass and representative device performance. Exact consistency/visibility protocols, art conventions, workload budgets and algorithms remain open. Documentation self-review only; no runtime validation or independent review; no production implementation or Work before P10.

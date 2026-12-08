@@ -39,6 +39,7 @@ The following foundation decisions are accepted direction from owner discussion 
 | [ADR-0028](ADR-0028-graph-based-world-generation.md) | Accepted (P04.6.5) | Configurable progression graphs, authored landmarks, procedural connectivity and bounded validation. |
 | [ADR-0029](ADR-0029-deterministic-world-generation.md) | Accepted (P04.6.6) | Hierarchical seeds, order-independent generation and versioned reproducibility. |
 | [ADR-0030](ADR-0030-seamless-adaptive-world-streaming.md) | Accepted (P04.6.7) | Seamless adaptive streaming, predictive prefetch and independent workload activation. |
+| [ADR-0031](ADR-0031-cross-chunk-consistency.md) | Accepted (P04.6.8) | Transparent world-space interactions across technical chunks, Kernel-mediated execution and coherent authoritative state; natural physical boundaries may conceal streaming and must communicate destructibility. Exact protocols, visual conventions and budgets remain open. |
 | P01 | Proposed | Specific .NET version, test and profiling libraries, fixed timestep design, native renderer, deployment targets and full engine inventory. Validate in the relevant phase before approval. |
 
 Future ADRs include date, status, context, alternatives, decision, consequences, validation evidence and explicit owner approval. Do not revise accepted direction silently.
