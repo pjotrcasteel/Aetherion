@@ -36,4 +36,6 @@ P04.4.1 approved: [ADR-0014](decisions/ADR-0014-world-kernel-responsibilities.md
 
 P04.4.2 approved: [ADR-0015](decisions/ADR-0015-communication-contract-semantics.md) records single-owner command/query requests, committed event facts, explicit command outcomes, controlled direct/deferred execution, first-class batch communication and lightweight contracts. Bound event cascades and preserve read-only buffer lifetime and owner authority. Exact interfaces, scheduling, batch atomicity, delivery/failure semantics and measured budgets remain open.
 
+P04.4.3 approved: [ADR-0016](decisions/ADR-0016-contract-registration-and-isolation.md) records explicit contract/capability registration, fail-fast startup validation, contract isolation, precomputed routing direction and automated architecture enforcement. Optional responsibilities and replacement implementations are valid only when required contracts remain satisfied. Exact project layout, registration technology and runtime lifecycle semantics remain open.
+
 See [decisions](decisions/README.md) and [non-negotiables](../memory/NON_NEGOTIABLES.md).
