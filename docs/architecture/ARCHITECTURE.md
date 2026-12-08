@@ -1,12 +1,12 @@
-# Architecture — approved direction, detailed design pending
+# Architecture — P04 direction approved, technical validation pending
 
 The owner requires one central organ controlling all engines, with no direct dependencies among engines. We call this organ the World Kernel. Central coordination does not imply central ownership of domain state.
 
 The owner approved an in-process C# modular architecture and coordination-only World Kernel on 2026-12-08 (P04.1; [ADR-0001](decisions/ADR-0001-in-process-modular-architecture.md)). The following is its architectural direction; exact contracts and lifecycle remain to be designed: host composes the Kernel and engines; engines implement contracts; the Kernel mediates command routing, events, queries, snapshots and scheduling. Engine implementation assemblies cannot reference other engine implementations or the Kernel implementation. Engines must not obtain other engines through service locators or indirect concrete references. State is owned by the relevant engine and exposed through explicit read-only contracts or snapshots. Presentation reads simulation output and submits intent through the Kernel.
 
-Potential Kernel responsibilities: lifecycle, routing, fixed-step scheduling, job coordination, snapshot coordination, diagnostics, replay. Potential domains: terrain generation, streaming, voxel state, physics, structural simulation, objects, fluids, environment, navigation, intelligence, combat, magic, encounters, materials, lighting, rendering, effects and audio.
+Initial candidate Kernel responsibilities (historical; superseded by approved ADRs below): lifecycle, routing, fixed-step scheduling, job coordination, snapshot coordination, diagnostics, replay. Potential domains: terrain generation, streaming, voxel state, physics, structural simulation, objects, fluids, environment, navigation, intelligence, combat, magic, encounters, materials, lighting, rendering, effects and audio.
 
-The potential responsibilities and engine inventory above remain design candidates. P04 must resolve ownership, message ordering, consistency, failure modes, state lifetimes, memory and CPU overhead, and prove that the Kernel is not a bottleneck or a domain-logic hub. P05 validates the runtime and renderer. No production implementation or ChatGPT Work is authorized before P10.
+The subsequent P04 decisions below establish the logical responsibility and ownership direction. Exact implementation contracts, ordering, consistency protocols, failure modes and measured memory/CPU overhead still require technical validation; no claim that the Kernel is already proven inexpensive. P05 validates the runtime and renderer. No production implementation or ChatGPT Work is authorized before P10.
 
 P04.2.1 approved: games supply their own content and configure reusable mechanisms (including material breakability) through versioned, validated definitions and content contracts. No game-specific assets or hardcoded game rules in the platform. See [ADR-0002](decisions/ADR-0002-game-content-and-configuration.md) and [game content contracts](GAME-CONTENT-CONTRACTS.md). Exact schemas, pipeline, extension interfaces and engine inventory remain open.
 
@@ -108,6 +108,8 @@ P04.9.2 approved: [ADR-0048](decisions/ADR-0048-adaptive-device-profiles-and-per
 
 P04.9.3 approved: [ADR-0049](decisions/ADR-0049-automated-verification-and-reproducibility.md). Automated architecture and correctness verification, reusable headless scenarios, targeted reproducible diagnostic capture and evidence-based implementation PRs. Exact frameworks, reproducibility guarantees, thresholds and enforcement remain open.
 
-P04.9 verification direction consolidated in ADR-0047 through ADR-0049. Review the consolidated P04 direction and proposed P05 validation priorities before seeking explicit P04 exit approval; no technology selection or implementation authorization implied.
+P04.9 verification direction consolidated in ADR-0047 through ADR-0049.
+
+On 2026-12-08 the owner explicitly approved the consolidated P04 architecture direction (ADR-0001–0049) and authorized entry into P05 Technology & Experiments ([issue #275](https://github.com/pjotrcasteel/Aetherion/issues/275)). Conditional acceptances, unresolved technical details and validation obligations remain binding. No production implementation or ChatGPT Work before P10. See [P05 proposed experiment plan](../roadmap/P05-EXPERIMENTS.md). This is approval of direction, not evidence of runtime feasibility or final architecture sign-off.
 
 See [decisions](decisions/README.md) and [non-negotiables](../memory/NON_NEGOTIABLES.md).
