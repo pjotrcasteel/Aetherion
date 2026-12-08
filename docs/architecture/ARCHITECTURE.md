@@ -78,4 +78,6 @@ P04.7.3 approved: [ADR-0035](decisions/ADR-0035-structural-stability-and-collaps
 
 P04.7.4 approved: [ADR-0036](decisions/ADR-0036-physical-bodies-impacts-and-settling.md). Generic physical bodies, impacts, sleeping/reactivation and candidate efficient settled representations; preserve meaningful interaction and imperceptible optimization transitions during normal play. Exact models, lifetimes, algorithms and budgets remain open.
 
+P04.7.5 approved: [ADR-0037](decisions/ADR-0037-material-interactions-and-environmental-processes.md). Configurable material properties and emergent environmental processes, localized dependency-aware activation and propagation, stable inactivity and safe overload handling. Exact models, enabled processes, algorithms and budgets remain open.
+
 See [decisions](decisions/README.md) and [non-negotiables](../memory/NON_NEGOTIABLES.md).
