@@ -106,4 +106,8 @@ P04.9.1 approved: [ADR-0047](decisions/ADR-0047-performance-observatory-and-vali
 
 P04.9.2 approved: [ADR-0048](decisions/ADR-0048-adaptive-device-profiles-and-performance-budgets.md). Capability-driven adaptive profiles and sustained frame pacing; provisional 60 FPS aspiration with stable 30 FPS fallback, subject to physical-device evidence. Protected authoritative gameplay and independent safe workload controls. Exact supported devices, guarantees and budgets remain open.
 
+P04.9.3 approved: [ADR-0049](decisions/ADR-0049-automated-verification-and-reproducibility.md). Automated architecture and correctness verification, reusable headless scenarios, targeted reproducible diagnostic capture and evidence-based implementation PRs. Exact frameworks, reproducibility guarantees, thresholds and enforcement remain open.
+
+P04.9 verification direction consolidated in ADR-0047 through ADR-0049. Review the consolidated P04 direction and proposed P05 validation priorities before seeking explicit P04 exit approval; no technology selection or implementation authorization implied.
+
 See [decisions](decisions/README.md) and [non-negotiables](../memory/NON_NEGOTIABLES.md).
