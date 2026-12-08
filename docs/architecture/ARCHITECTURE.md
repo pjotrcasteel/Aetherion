@@ -54,4 +54,6 @@ P04.6.1 approved: [ADR-0023](decisions/ADR-0023-layered-hybrid-world-generation.
 
 P04.6.2 approved: [ADR-0024](decisions/ADR-0024-multiscale-landform-generation.md) records multi-scale landform generation and composable generic terrain operators. Preserve macro geographic coherence, meso landform variation and micro detail, with game-defined recipes and actual 1:1 volumetric voxel realization. Coarse intermediate fields and selective erosion are candidates; exact operators, algorithms, representations and budgets remain open.
 
+P04.6.3 approved: [ADR-0025](decisions/ADR-0025-environmental-fields-and-biome-transitions.md) records generic spatial environmental fields, extensible game-defined influence fields and continuous biome transitions. Shared geographic inputs preserve coherence across chunk boundaries; efficient evaluation and caching must respect field validity and ownership. Initial generation and runtime environmental authority remain distinct. Exact mappings, representations and budgets remain open.
+
 See [decisions](decisions/README.md) and [non-negotiables](../memory/NON_NEGOTIABLES.md).
