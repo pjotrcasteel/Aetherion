@@ -244,3 +244,5 @@ The owner authorized P00 documentation setup in the newly created repository. No
 
 
 - 2026-12-08: P04.6.8 owner accepted transparent cross-chunk interactions and explicitly proposed thick indestructible forests, rock/cliff boundaries and fog to conceal technical work; destructible and indestructible features must be clearly distinguishable. [ADR-0031](../architecture/decisions/ADR-0031-cross-chunk-consistency.md), [issue #235](https://github.com/pjotrcasteel/Aetherion/issues/235). Preserve pixel-scale destruction, seamless normal play and one-way Hunt progression. No mandatory technique, scope expansion or implementation authorization.
+
+- 2026-12-08: P04.6.9 owner accepted automatic generation validation, deterministic bounded local repairs with revalidation, and safe regeneration/fallback if necessary. [ADR-0032](../architecture/decisions/ADR-0032-world-generation-validation-and-repair.md), [issue #237](https://github.com/pjotrcasteel/Aetherion/issues/237). Aetherion supplies mechanisms, WyrmForge defines game constraints. Preserve approved scope; no implementation or Work before P10.
