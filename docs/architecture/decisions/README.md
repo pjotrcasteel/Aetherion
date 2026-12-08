@@ -18,6 +18,7 @@ The following foundation decisions are accepted direction from owner discussion 
 | [ADR-0007](ADR-0007-wyrmforge-game-system-boundaries.md) | Accepted (P04.2.5) | Six WyrmForge game system boundaries; design for reuse and extract only with evidence. |
 | [ADR-0008](ADR-0008-supporting-infrastructure.md) | Accepted (P04.2.6) | Nine supporting infrastructure responsibilities; observability, reproducible testing and consolidated logical inventory. |
 | [ADR-0009](ADR-0009-single-authoritative-state-owner.md) | Accepted (P04.3.1) | Single authoritative owner, read-only contracts, shared identity and explicit Kernel-mediated mutations. |
+| [ADR-0010](ADR-0010-state-ownership-matrix.md) | Accepted (P04.3.2) | State ownership matrix; authoritative state distinct from derived, presentation and stored copies. |
 | P01 | Proposed | Specific .NET version, test and profiling libraries, fixed timestep design, native renderer, deployment targets and full engine inventory. Validate in the relevant phase before approval. |
 
 Future ADRs include date, status, context, alternatives, decision, consequences, validation evidence and explicit owner approval. Do not revise accepted direction silently.
