@@ -37,6 +37,7 @@ The following foundation decisions are accepted direction from owner discussion 
 | [ADR-0026](ADR-0026-geological-and-ecological-distribution.md) | Accepted (P04.6.4) | Conditional, weighted and clustered material/ecological placement; order-independent generation; Minecraft research reference. |
 | [ADR-0027](ADR-0027-one-way-hunt-progression-constraints.md) | Accepted constraint (P04.6.5a) | One-way gate progression, mandatory encounter reachability and variable route-web intent; see ADR-0028. |
 | [ADR-0028](ADR-0028-graph-based-world-generation.md) | Accepted (P04.6.5) | Configurable progression graphs, authored landmarks, procedural connectivity and bounded validation. |
+| [ADR-0029](ADR-0029-deterministic-world-generation.md) | Accepted (P04.6.6) | Hierarchical seeds, order-independent generation and versioned reproducibility. |
 | P01 | Proposed | Specific .NET version, test and profiling libraries, fixed timestep design, native renderer, deployment targets and full engine inventory. Validate in the relevant phase before approval. |
 
 Future ADRs include date, status, context, alternatives, decision, consequences, validation evidence and explicit owner approval. Do not revise accepted direction silently.
