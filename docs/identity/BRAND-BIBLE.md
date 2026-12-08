@@ -1,6 +1,6 @@
 # P03 — Identity and branding
 
-Status: P03 active; P03.1–P03.3 approved (2026-12-07); P03.4 visual direction approved subject to feasibility; P03.5 school color and shape identities approved (2026-12-08). Subsequent identity decisions remain open. No gameplay, architecture, technology, final assets or implementation approval.
+Status: P03 active; P03.1–P03.3 approved (2026-12-07); P03.4 visual direction approved subject to feasibility; P03.5 school color and shape identities and P03.6 naming conventions approved (2026-12-08). Subsequent identity decisions remain open. No gameplay, architecture, technology, final assets or implementation approval.
 
 ## B01 — Brand architecture (approved)
 
@@ -44,8 +44,21 @@ Primal explicitly balances approximately half earthy brown (wood, bark, roots, s
 
 Future hybrid magic may combine the recognizable visual languages of its constituent schools. Fire/Frost, Fire/Necromancy, Storm/Arcane and Primal/Frost were illustrative visual examples, not additional approved gameplay, recipes or first-playable scope. Exact palettes, final icon artwork and legibility in actual mobile scenes require later artwork and testing. Owner approved B05 with the Primal refinement on 2026-12-08 ([issue #161](https://github.com/pjotrcasteel/Aetherion/issues/161)).
 
+## B06 — Naming conventions (approved)
+
+Use English as the primary game language, with room for future localization. Keep technical implementation jargon out of the player-facing interface. Names should be readable, memorable and appropriate to the content's identity; avoid overusing Ancient, Eternal, Legendary and other grand adjectives.
+
+Three naming levels:
+- Ordinary: plain recognizable names for everyday materials, basic spells, attributes and progression (e.g. Iron Ore, Oak Wood, Obsidian, Fireball, Flame Barrier, Health, Armor, Cooldown, Character Level, School Mastery).
+- Thematic: school-specific evocative names for distinctive materials, spells and upgrades (illustrative examples: Emberheart, Frostshard, Thunderstone, Astral Fragment, Soul Fragment, Heartwood).
+- Iconic: distinct memorable names reserved for exceptional creatures, encounters, items and Wyrms. Retain the existing The Bell Warden, The Reliquary and Ashfang identities.
+
+Owner explicitly encourages looking at other RPGs for material inspiration. Later content-catalog design may research established material naming patterns and recognizable resource types, while retaining WyrmForge's own identity and avoiding copying distinctive proprietary content. Example names are not new catalog entries, rarity assignments or approved recipes. Existing P02 constraints remain: Common/Uncommon/Rare are grind resources, only Epic/Legendary may have special properties, and Wyrm-exclusive material provenance is preserved. No new gameplay or first-playable scope.
+
+Approved 2026-12-08 ([issue #163](https://github.com/pjotrcasteel/Aetherion/issues/163)). RPG catalog research is a later content-design input, not completed by this documentation slice.
+
 ## Remaining P03 discussion (proposed sequence)
 
-P03.6 naming conventions; P03.7 UI identity; P03.8 audio identity; P03.9 consolidated brand bible and owner approval.
+P03.7 UI identity; P03.8 audio identity; P03.9 consolidated brand bible and owner approval.
 
 P04 requires explicit P03 exit approval. No ChatGPT Work delegation before all preparation is finished and P10 approved; authorized P05 experiments are handled jointly.
