@@ -16,6 +16,7 @@ The following foundation decisions are accepted direction from owner discussion 
 | [ADR-0005](ADR-0005-intelligence-interaction-boundaries.md) | Accepted (P04.2.3) | Four Intelligence & Interaction responsibility boundaries; observation, intent, route planning and execution separated. |
 | [ADR-0006](ADR-0006-presentation-boundaries.md) | Accepted (P04.2.4) | Six Presentation responsibility boundaries, headless simulation and quality scaling independent of gameplay. |
 | [ADR-0007](ADR-0007-wyrmforge-game-system-boundaries.md) | Accepted (P04.2.5) | Six WyrmForge game system boundaries; design for reuse and extract only with evidence. |
+| [ADR-0008](ADR-0008-supporting-infrastructure.md) | Accepted (P04.2.6) | Nine supporting infrastructure responsibilities; observability, reproducible testing and consolidated logical inventory. |
 | P01 | Proposed | Specific .NET version, test and profiling libraries, fixed timestep design, native renderer, deployment targets and full engine inventory. Validate in the relevant phase before approval. |
 
 Future ADRs include date, status, context, alternatives, decision, consequences, validation evidence and explicit owner approval. Do not revise accepted direction silently.
