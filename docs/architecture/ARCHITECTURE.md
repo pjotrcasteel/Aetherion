@@ -56,4 +56,6 @@ P04.6.2 approved: [ADR-0024](decisions/ADR-0024-multiscale-landform-generation.m
 
 P04.6.3 approved: [ADR-0025](decisions/ADR-0025-environmental-fields-and-biome-transitions.md) records generic spatial environmental fields, extensible game-defined influence fields and continuous biome transitions. Shared geographic inputs preserve coherence across chunk boundaries; efficient evaluation and caching must respect field validity and ownership. Initial generation and runtime environmental authority remain distinct. Exact mappings, representations and budgets remain open.
 
+P04.6.4 approved: [ADR-0026](decisions/ADR-0026-geological-and-ecological-distribution.md) records condition-based placement, weighted distribution and natural clustering, with deterministic results independent of chunk loading order. Game-defined eligibility, suitability and placement/conflict rules govern coherent geology/ecology. Minecraft joins WorldPainter and World Machine as a research reference, not a dependency. Exact algorithms, catalog and budgets remain open.
+
 See [decisions](decisions/README.md) and [non-negotiables](../memory/NON_NEGOTIABLES.md).
