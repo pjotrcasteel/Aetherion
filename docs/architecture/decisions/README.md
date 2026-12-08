@@ -9,6 +9,7 @@ The following foundation decisions are accepted direction from owner discussion 
 | F03 | Accepted direction | One World Kernel mediates all inter-engine coordination. No direct engine dependencies; one owner per state. |
 | F04 | Accepted direction | Independent simulation and presentation, independent engine tests, measured performance. |
 | F05 | Accepted direction | Preparation and approval before implementation; persistent repository context and complete PRs. |
+| [ADR-0001](ADR-0001-in-process-modular-architecture.md) | Accepted (P04.1) | In-process modular C# architecture; coordination-only World Kernel, independent engines and single state ownership. |
 | P01 | Proposed | Specific .NET version, test and profiling libraries, fixed timestep design, native renderer, deployment targets and full engine inventory. Validate in the relevant phase before approval. |
 
 Future ADRs include date, status, context, alternatives, decision, consequences, validation evidence and explicit owner approval. Do not revise accepted direction silently.
