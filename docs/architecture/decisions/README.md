@@ -30,6 +30,7 @@ The following foundation decisions are accepted direction from owner discussion 
 | [ADR-0019](ADR-0019-adaptive-performance-controller.md) | Accepted (P04.5.2) | Adaptive Performance Controller, workload-specific controls and stable recovery. |
 | [ADR-0020](ADR-0020-dependency-aware-workload-scheduling.md) | Accepted (P04.5.3) | Dependency-aware workload scheduling, explicit declarations, priorities and bounded execution capacity. |
 | [ADR-0021](ADR-0021-overload-and-recovery-strategy.md) | Accepted (P04.5.4) | Graceful degradation, bounded catch-up and recovery; gameplay-integrated recovery windows remain a candidate. |
+| [ADR-0022](ADR-0022-world-lifecycle-and-safe-suspension.md) | Accepted (P04.5.5) | World lifecycle, pause/suspension and consistent resumption; immersive loading-screen design wish. |
 | P01 | Proposed | Specific .NET version, test and profiling libraries, fixed timestep design, native renderer, deployment targets and full engine inventory. Validate in the relevant phase before approval. |
 
 Future ADRs include date, status, context, alternatives, decision, consequences, validation evidence and explicit owner approval. Do not revise accepted direction silently.
