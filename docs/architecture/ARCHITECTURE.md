@@ -68,4 +68,6 @@ P04.6.7 approved: [ADR-0030](decisions/ADR-0030-seamless-adaptive-world-streamin
 
 P04.6.8 approved: [ADR-0031](decisions/ADR-0031-cross-chunk-consistency.md) records Transparent world-space interactions across technical chunks, Kernel-mediated execution and coherent authoritative state; natural physical boundaries may conceal streaming and must communicate destructibility. Exact protocols, visual conventions and budgets remain open.
 
+P04.6.9 approved: [ADR-0032](decisions/ADR-0032-world-generation-validation-and-repair.md). Automatic validation of generated worlds against physical, gameplay and supported workload constraints; deterministic bounded local repair, revalidation and safe fallback. Exact algorithms, thresholds and fallback policies remain open.
+
 See [decisions](decisions/README.md) and [non-negotiables](../memory/NON_NEGOTIABLES.md).
