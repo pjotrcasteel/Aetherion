@@ -8,7 +8,7 @@
 
 WyrmForge permits local exploration and backtracking within an area but requires forward progression on every main route toward the next gate or mandatory encounter. Crossing a gate commits the transition, depowers it for the remainder of the Hunt and disallows return to prior areas. Required miniboss defeat precedes Wyrm access; alternative physical routes or terrain destruction must not bypass required progression or create permanent softlocks. Optional discovery is not mandatory for progression. No changes to existing gate reward and banking rules, first-playable encounter roster or one-gate Fire Tier I scope.
 
-Owner suggested that Tier V Hunts could have 15–25 nodes in a web of choices, risk/reward and safe points. This is illustrative future scale, not a fixed number of nodes, visited encounters, gates, duration or approved Tier V implementation. Preserve extensibility without building unused higher-tier systems first.
+Owner clarified ([issue #227](https://github.com/pjotrcasteel/Aetherion/issues/227)) that the point is variable, scalable Hunt topology: a web of meaningful choices, risk/reward and safe points. All previously mentioned node counts are examples only, not targets, ranges, ceilings, tier-to-count mappings or acceptance criteria. The game specifies topology intent and constraints; the platform must not hardcode a tier or node count. Actual supported scale remains subject to measured resource budgets. No fixed count of visited encounters, gates or duration, and no Tier V implementation commitment. Preserve extensibility without building unused higher-tier systems first.
 
 ## Architectural constraints and proposed design
 
