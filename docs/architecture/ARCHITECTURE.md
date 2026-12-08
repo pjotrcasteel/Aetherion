@@ -48,4 +48,6 @@ P04.5.3 approved: [ADR-0020](decisions/ADR-0020-dependency-aware-workload-schedu
 
 P04.5.4 approved: [ADR-0021](decisions/ADR-0021-overload-and-recovery-strategy.md) records graceful degradation, bounded catch-up, controlled slowdown/safe pause under critical overload and gradual recovery. Owner proposed gameplay-integrated recovery windows (e.g. Wyrm fly-up) as a candidate, not an approved change to boss behavior. Preserve fixed timestep, mandatory work, owner authority and voxel resolution. Exact overload thresholds, pause/input handling and recovery-window contracts remain open.
 
+P04.5.5 approved: [ADR-0022](decisions/ADR-0022-world-lifecycle-and-safe-suspension.md) records generic world lifecycle, pause versus suspension, consistent resumption and no catch-up of inactive wall time. Owner expressed interest in unique loading screens with tips and tricks; record as a game presentation design wish, not a finalized UI or catalog. P04.5 foundational direction consolidated; exact lifecycle, loading and durable recovery protocols remain open.
+
 See [decisions](decisions/README.md) and [non-negotiables](../memory/NON_NEGOTIABLES.md).
