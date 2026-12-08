@@ -22,4 +22,6 @@ P04.2.6 approved: nine supporting infrastructure responsibilities — Input, Con
 
 P04.2 inventory consolidated: 19 generic platform responsibilities ([ADR-0004](decisions/ADR-0004-world-simulation-boundaries.md), [ADR-0005](decisions/ADR-0005-intelligence-interaction-boundaries.md), [ADR-0006](decisions/ADR-0006-presentation-boundaries.md)), six game systems ([ADR-0007](decisions/ADR-0007-wyrmforge-game-system-boundaries.md)), nine supporting responsibilities and the coordination-only World Kernel. Logical boundaries, not project count or first-playable implementation depth. P04.3 resolves state ownership; detailed architecture remains open.
 
+P04.3.1 approved: Single Writer, Multiple Readers via explicit contracts, Shared Identity, No Shared Mutable State and Explicit Mutation Requests via the World Kernel. Each engine owns its authoritative state; derived/read-only views do not become competing authorities. See [ADR-0009](decisions/ADR-0009-single-authoritative-state-owner.md). Exact ownership matrix, identity lifecycle and state consistency contracts remain open.
+
 See [decisions](decisions/README.md) and [non-negotiables](../memory/NON_NEGOTIABLES.md).

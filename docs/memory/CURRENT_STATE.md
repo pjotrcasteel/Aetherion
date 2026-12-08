@@ -1,6 +1,6 @@
 # Current state
 
-P00/P01 delivered. P02 accepted explicitly on 2026-12-07; P03 Identity & Branding accepted on 2026-12-08; P04 Architecture & Engine Design authorized. [Issue #151](https://github.com/pjotrcasteel/Aetherion/issues/151) records acceptance of the consolidated [product vision](../product/PRODUCT-VISION.md), audience, single-player Fire Tier I, exclusions and A01–A10. Previous verified main e4d1796b1b8d5ab408c4ec7e2f67b49fd0aba6ae (PR #186, issue #185 closed). No gameplay scope expansion.
+P00/P01 delivered. P02 accepted explicitly on 2026-12-07; P03 Identity & Branding accepted on 2026-12-08; P04 Architecture & Engine Design authorized. [Issue #151](https://github.com/pjotrcasteel/Aetherion/issues/151) records acceptance of the consolidated [product vision](../product/PRODUCT-VISION.md), audience, single-player Fire Tier I, exclusions and A01–A10. Previous verified main dd6c59c9af189c9f2bc54bb7c89709290eac7561 (PR #188, issue #187 closed). No gameplay scope expansion.
 
 P03.1 approved: independent platform and game brands, with subtle 'Powered by Aetherion' endorsement. See [identity register](../identity/BRAND-BIBLE.md) and [issue #153](https://github.com/pjotrcasteel/Aetherion/issues/153). No ChatGPT Work delegation before completion and explicit approval of P10; P05 experiments handled jointly.
 
@@ -34,4 +34,6 @@ P04.2.5 accepted: Magic, Combat, Encounter, Hunt, Progression and Inventory are 
 
 P04.2.6 accepted: Input, Content Pipeline, Persistence, Diagnostics, Profiler, Job Scheduler, Simulation Clock, Randomness and Testing Framework; no ownership/coordination bypass. Observability and headless reproducible scenarios from the start. [ADR-0008](../architecture/decisions/ADR-0008-supporting-infrastructure.md), [issue #187](https://github.com/pjotrcasteel/Aetherion/issues/187). P04.2 consolidated: 19 platform, six game and nine supporting logical responsibilities plus coordination-only Kernel. No mandatory physical project split or full feature depth.
 
-Next authorized action: P04.3 State Ownership, then P04.4 Kernel contracts. Record proposals separately; no final stack selection, scope expansion or production implementation before P10. Legacy P00 branch remains; CI and independent review not yet configured; documentation self-review only. No runtime tests applicable.
+P04.3.1 accepted: Single Writer, Multiple Readers via explicit contracts, Shared Identity (EntityId), No Shared Mutable State and Explicit Mutation Requests through the World Kernel. [ADR-0009](../architecture/decisions/ADR-0009-single-authoritative-state-owner.md), [issue #189](https://github.com/pjotrcasteel/Aetherion/issues/189). Read-only projections are permitted; no ECS, ID format, copy strategy or concrete storage selected.
+
+Next authorized action: P04.3.2 propose concrete state ownership matrix, followed by identity/state lifecycle and consistency design, then P04.4 Kernel contracts. Record proposals separately; no final stack selection, scope expansion or production implementation before P10. Legacy P00 branch remains; CI and independent review not yet configured; documentation self-review only. No runtime tests applicable.
