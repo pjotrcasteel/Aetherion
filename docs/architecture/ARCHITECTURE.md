@@ -40,4 +40,6 @@ P04.4.3 approved: [ADR-0016](decisions/ADR-0016-contract-registration-and-isolat
 
 P04.4.4 approved: [ADR-0017](decisions/ADR-0017-failure-handling-and-contract-evolution.md) records failure handling proportional to authoritative state impact, controlled expected outcomes, cleanup of incomplete initialization, safe stop for inconsistent simulation, preservation of valid saves and pragmatic contract evolution. P04.4 foundational Kernel and contract decisions consolidated. Exact failure/recovery, lifecycle, compatibility and scheduling protocols remain open.
 
+P04.5.1 approved: [ADR-0018](decisions/ADR-0018-simulation-clock-and-adaptive-workloads.md) records fixed authoritative simulation timestep, separate presentation time and differing workload frequencies. Owner requires individual workload adaptation in response to thermal pressure and lag, centrally coordinated within safe engine-defined limits. Preserve required gameplay outcomes and voxel scale. Exact frequencies, thermal telemetry, adaptation controller, budgets and overload/catch-up policies remain open.
+
 See [decisions](decisions/README.md) and [non-negotiables](../memory/NON_NEGOTIABLES.md).

@@ -26,6 +26,7 @@ The following foundation decisions are accepted direction from owner discussion 
 | [ADR-0015](ADR-0015-communication-contract-semantics.md) | Accepted (P04.4.2) | Command/event/query semantics, first-class batching, lightweight contracts and bounded event cascades. |
 | [ADR-0016](ADR-0016-contract-registration-and-isolation.md) | Accepted (P04.4.3) | Explicit registration, contract isolation, fail-fast validation, precomputed routing and automated boundary enforcement. |
 | [ADR-0017](ADR-0017-failure-handling-and-contract-evolution.md) | Accepted (P04.4.4) | Impact-based failure handling and pragmatic versioning at compatibility boundaries. |
+| [ADR-0018](ADR-0018-simulation-clock-and-adaptive-workloads.md) | Accepted (P04.5.1) | Fixed simulation timestep, independent presentation and per-workload adaptation for thermal pressure and lag. |
 | P01 | Proposed | Specific .NET version, test and profiling libraries, fixed timestep design, native renderer, deployment targets and full engine inventory. Validate in the relevant phase before approval. |
 
 Future ADRs include date, status, context, alternatives, decision, consequences, validation evidence and explicit owner approval. Do not revise accepted direction silently.
