@@ -80,4 +80,6 @@ P04.7.4 approved: [ADR-0036](decisions/ADR-0036-physical-bodies-impacts-and-sett
 
 P04.7.5 approved: [ADR-0037](decisions/ADR-0037-material-interactions-and-environmental-processes.md). Configurable material properties and emergent environmental processes, localized dependency-aware activation and propagation, stable inactivity and safe overload handling. Exact models, enabled processes, algorithms and budgets remain open.
 
+P04.7.6 approved: [ADR-0038](decisions/ADR-0038-hybrid-fluid-simulation.md). Configurable, terrain-responsive fluids with hybrid stable/dynamic/cosmetic representations, localized processing and imperceptible transitions; Timberborn is an explicit P05 research reference. Exact algorithms, enabled capabilities, conservation rules and budgets remain open.
+
 See [decisions](decisions/README.md) and [non-negotiables](../memory/NON_NEGOTIABLES.md).

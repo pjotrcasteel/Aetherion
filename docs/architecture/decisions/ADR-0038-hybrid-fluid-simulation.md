@@ -1,0 +1,21 @@
+# ADR-0038 — Hybrid fluid simulation
+
+- Status: Accepted architectural direction (P04.7.6), 2026-12-08.
+- Owner approval: [issue #249](https://github.com/pjotrcasteel/Aetherion/issues/249).
+- Related: [ADR-0004](ADR-0004-world-simulation-boundaries.md), [ADR-0013](ADR-0013-performance-first.md), [ADR-0019](ADR-0019-adaptive-performance-controller.md), [ADR-0031](ADR-0031-cross-chunk-consistency.md), [ADR-0034](ADR-0034-terrain-destruction-and-localized-mutations.md), [ADR-0036](ADR-0036-physical-bodies-impacts-and-settling.md), [ADR-0037](ADR-0037-material-interactions-and-environmental-processes.md).
+
+## Decision
+
+Provide believable terrain-responsive fluid behavior rather than requiring scientific fluid fidelity. Fluid owns authoritative fluid state and flow; Material interprets configurable properties; Terrain owns committed voxel state, Physics owns physical motion/collision and Environment owns environmental process state. All coordination is through World Kernel contracts. Aetherion supplies mechanisms; WyrmForge provides definitions and game rules. Candidate properties include density, viscosity, thermal behavior, conductivity, flow behavior and material interactions. Water, lava, toxic and magical liquids and examples of freezing, cooling, displacement and buoyancy illustrate potential capabilities, not new first-playable requirements.
+
+Distinguish stable fluid, dynamic fluid and cosmetic fluid effects as conceptual representations. Stable bodies should require minimal active computation until disturbed; dynamic flow responds to terrain and relevant physical changes. Decorative splashes, foam and droplets may scale independently. An ongoing waterfall or current with meaningful gameplay consequences cannot be treated as inactive merely because it looks steady. Evaluate simplified representations without silently altering authoritative fluid behavior, interactions or persistence. Representation transitions must be imperceptible during normal supported play and preserve cross-chunk consistency, 1:1 terrain voxel semantics, collision/traversal, progression constraints and appropriate volume accounting, including explicitly configured sources, sinks and transformations. Exact conservation rules, fluid resolution and activation semantics remain open.
+
+Investigate grid-based flow, sparse storage, sleeping regions, localized updates, simplified flow networks and independent presentation. Expand the affected region where physical dependencies require it. Bound workloads with approved overload handling; do not silently omit gameplay-relevant fluid effects or rely on cosmetic rendering as physical authority.
+
+## Owner-specified research reference: Timberborn
+
+Study Mechanistry's public descriptions during P05. The [2023 developer deep dive](https://www.gamedeveloper.com/design/deep-dive-timberborn-s-water-mechanics) documents an earlier tile-depth model with virtual neighbor connections, momentum and discrete simulation updates separated from continuous rendering, and discusses interactions with terrain, irrigation and navigation performance. [Update 6, October 10, 2024](https://mechanistry.com/press/wonders-of-water-timberborn-update-6-adds-3d-water-physics-new-skyward-engineering-and-official-mod-support) introduced 3D water behavior supporting vertically layered waterways, aqueducts and submerged passages. Do not assume the historical algorithm describes the later implementation. Use these as research and gameplay references, not adopted code, dependencies or evidence of mobile feasibility. Aetherion's finer voxel scale, destructible geometry and device targets require independent evaluation.
+
+## Validation
+
+Test terrain barrier removal, stable-to-dynamic activation, ongoing currents, enclosed and vertically overlapping fluid regions, cross-chunk flow, source/sink accounting, eligible material interactions, persistence, navigation and collision consequences, and representation continuity. Compare candidate approaches for bounded update latency, frame times, memory and thermal performance on representative mobile devices. No fixed solver, resolution, numerical thresholds, additional content scope or production implementation approved. Documentation self-review only; no runtime validation or independent review. No ChatGPT Work before P10.
