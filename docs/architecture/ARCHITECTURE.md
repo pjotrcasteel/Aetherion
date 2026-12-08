@@ -104,4 +104,6 @@ P04.8 persistence and recovery direction consolidated in ADR-0042 through ADR-00
 
 P04.9.1 approved: [ADR-0047](decisions/ADR-0047-performance-observatory-and-validation-workloads.md). Built-in, low-overhead observability with per-engine/workload attribution, reproducible representative workloads and distinct evidence tiers. Exact instrumentation, device targets, numerical budgets and tooling remain open.
 
+P04.9.2 approved: [ADR-0048](decisions/ADR-0048-adaptive-device-profiles-and-performance-budgets.md). Capability-driven adaptive profiles and sustained frame pacing; provisional 60 FPS aspiration with stable 30 FPS fallback, subject to physical-device evidence. Protected authoritative gameplay and independent safe workload controls. Exact supported devices, guarantees and budgets remain open.
+
 See [decisions](decisions/README.md) and [non-negotiables](../memory/NON_NEGOTIABLES.md).
