@@ -16,4 +16,6 @@ P04.2.3 approved: four logical Intelligence & Interaction responsibilities — P
 
 P04.2.4 approved: six logical Presentation responsibilities — Rendering, Lighting, Animation, VFX, Audio and UI. Simulation remains authoritative and headless-capable; presentation consumes outputs and submits intents through the Kernel. Presentation quality scaling must not alter gameplay or voxel scale. See [ADR-0006](decisions/ADR-0006-presentation-boundaries.md). Exact technologies, supported formats and performance budgets remain open.
 
+P04.2.5 approved: six WyrmForge-specific logical systems — Magic, Combat, Encounter, Hunt, Progression and Inventory. Game systems communicate through Kernel contracts and do not become platform dependencies. Extract generic mechanisms into Aetherion only on evidence of reuse and explicit architectural approval. See [ADR-0007](decisions/ADR-0007-wyrmforge-game-system-boundaries.md). Exact state ownership, cross-system transactions and supporting responsibilities remain open.
+
 See [decisions](decisions/README.md) and [non-negotiables](../memory/NON_NEGOTIABLES.md).
