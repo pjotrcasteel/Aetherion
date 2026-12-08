@@ -8,4 +8,6 @@ Potential Kernel responsibilities: lifecycle, routing, fixed-step scheduling, jo
 
 The potential responsibilities and engine inventory above remain design candidates. P04 must resolve ownership, message ordering, consistency, failure modes, state lifetimes, memory and CPU overhead, and prove that the Kernel is not a bottleneck or a domain-logic hub. P05 validates the runtime and renderer. No production implementation or ChatGPT Work is authorized before P10.
 
+P04.2 owner requirement: games supply their own content and configure the reusable mechanisms (including material breakability); no game-specific assets or hardcoded content rules in the platform. See [game content contract requirements and proposal](GAME-CONTENT-CONTRACTS.md). The concrete delivery contract and inventory are not yet approved.
+
 See [decisions](decisions/README.md) and [non-negotiables](../memory/NON_NEGOTIABLES.md).
