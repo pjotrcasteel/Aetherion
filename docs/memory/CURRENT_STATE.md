@@ -1,6 +1,6 @@
 # Current state
 
-P00/P01 delivered. P02 accepted explicitly on 2026-12-07; P03 Identity & Branding authorized. [Issue #151](https://github.com/pjotrcasteel/Aetherion/issues/151) records acceptance of the consolidated [product vision](../product/PRODUCT-VISION.md), audience, single-player Fire Tier I, exclusions and A01–A10. Previous verified main 76e12014b1b937617242d7ecda1e58e66ff439d0 (PR #160, issue #159 closed). No gameplay scope expansion.
+P00/P01 delivered. P02 accepted explicitly on 2026-12-07; P03 Identity & Branding authorized. [Issue #151](https://github.com/pjotrcasteel/Aetherion/issues/151) records acceptance of the consolidated [product vision](../product/PRODUCT-VISION.md), audience, single-player Fire Tier I, exclusions and A01–A10. Previous verified main 77e758463fa9641b2467b1a65f372c6abd6feeb6 (PR #162, issue #161 closed). No gameplay scope expansion.
 
 P03.1 approved: independent platform and game brands, with subtle 'Powered by Aetherion' endorsement. See [identity register](../identity/BRAND-BIBLE.md) and [issue #153](https://github.com/pjotrcasteel/Aetherion/issues/153). No ChatGPT Work delegation before completion and explicit approval of P10; P05 experiments handled jointly.
 
@@ -10,4 +10,6 @@ P03.4 approved direction subject to feasibility: modern pixel art with genuine 1
 
 P03.5 approved: six school color and shape identities, with Primal approximately half warm earthy browns and half living greens, not an exact per-asset quota. Reference swatches and conceptual symbols in [brand bible](../identity/BRAND-BIBLE.md); [issue #161](https://github.com/pjotrcasteel/Aetherion/issues/161). Final assets and mobile legibility validation pending.
 
-Next authorized action: discuss P03.6 naming conventions, followed by remaining identity decisions. Existing Aetherion/WyrmForge names and approved P02 decisions remain binding; no unapproved new branding decisions. Record proposals separately. P04 needs explicit P03 exit approval; no production implementation before P10. Legacy P00 branch remains; CI and independent review not yet configured; documentation self-review only. No runtime tests applicable.
+P03.6 approved: clear ordinary, thematic and iconic naming levels; English primary; other RPGs as material inspiration without changing approved rarity/provenance rules. [Issue #163](https://github.com/pjotrcasteel/Aetherion/issues/163). Material catalog research remains later content work.
+
+Next authorized action: discuss P03.7 UI identity, followed by P03.8 audio identity and P03.9 consolidation. Existing Aetherion/WyrmForge names and approved P02 decisions remain binding; no unapproved new branding decisions. Record proposals separately. P04 needs explicit P03 exit approval; no production implementation before P10. Legacy P00 branch remains; CI and independent review not yet configured; documentation self-review only. No runtime tests applicable.
