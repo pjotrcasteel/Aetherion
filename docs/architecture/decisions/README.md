@@ -34,6 +34,7 @@ The following foundation decisions are accepted direction from owner discussion 
 | [ADR-0023](ADR-0023-layered-hybrid-world-generation.md) | Accepted (P04.6.1) | Layered hybrid procedural generation, game-authored recipes and final voxel-world validation. |
 | [ADR-0024](ADR-0024-multiscale-landform-generation.md) | Accepted (P04.6.2) | Multi-scale landforms and composable generic terrain operators; volumetric voxel realization retained. |
 | [ADR-0025](ADR-0025-environmental-fields-and-biome-transitions.md) | Accepted (P04.6.3) | Generic environmental fields, custom influence fields and continuous biome transitions. |
+| [ADR-0026](ADR-0026-geological-and-ecological-distribution.md) | Accepted (P04.6.4) | Conditional, weighted and clustered material/ecological placement; order-independent generation; Minecraft research reference. |
 | P01 | Proposed | Specific .NET version, test and profiling libraries, fixed timestep design, native renderer, deployment targets and full engine inventory. Validate in the relevant phase before approval. |
 
 Future ADRs include date, status, context, alternatives, decision, consequences, validation evidence and explicit owner approval. Do not revise accepted direction silently.
