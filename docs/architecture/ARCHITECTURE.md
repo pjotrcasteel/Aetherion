@@ -44,4 +44,6 @@ P04.5.1 approved: [ADR-0018](decisions/ADR-0018-simulation-clock-and-adaptive-wo
 
 P04.5.2 approved: [ADR-0019](decisions/ADR-0019-adaptive-performance-controller.md) records a centrally coordinated Adaptive Performance Controller with individual workload controls, selective/predictive adjustment where supported, gradual recovery and hysteresis. Owners declare safe ranges and implement adjustments; authoritative gameplay, fixed timestep and pixel-scale voxel invariants remain binding. Exact telemetry, algorithms, resource budgets and overload behavior remain open.
 
+P04.5.3 approved: [ADR-0020](decisions/ADR-0020-dependency-aware-workload-scheduling.md) records dependency-aware, priority-based scheduling at workload level, explicit workload declarations and shared bounded execution capacity. Independent jobs may run concurrently only within declared dependencies, versioned read validity and owner write scopes. Exact scheduler, deadlines, threading and overload policy remain open.
+
 See [decisions](decisions/README.md) and [non-negotiables](../memory/NON_NEGOTIABLES.md).
