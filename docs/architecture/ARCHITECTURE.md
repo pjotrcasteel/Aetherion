@@ -18,4 +18,8 @@ P04.2.4 approved: six logical Presentation responsibilities — Rendering, Light
 
 P04.2.5 approved: six WyrmForge-specific logical systems — Magic, Combat, Encounter, Hunt, Progression and Inventory. Game systems communicate through Kernel contracts and do not become platform dependencies. Extract generic mechanisms into Aetherion only on evidence of reuse and explicit architectural approval. See [ADR-0007](decisions/ADR-0007-wyrmforge-game-system-boundaries.md). Exact state ownership, cross-system transactions and supporting responsibilities remain open.
 
+P04.2.6 approved: nine supporting infrastructure responsibilities — Input, Content Pipeline, Persistence, Diagnostics, Profiler, Job Scheduler, Simulation Clock, Randomness and Testing Framework. Support mechanisms do not bypass Kernel-mediated communication or authoritative ownership. Observability and headless seeded scenario testing are foundational. See [ADR-0008](decisions/ADR-0008-supporting-infrastructure.md).
+
+P04.2 inventory consolidated: 19 generic platform responsibilities ([ADR-0004](decisions/ADR-0004-world-simulation-boundaries.md), [ADR-0005](decisions/ADR-0005-intelligence-interaction-boundaries.md), [ADR-0006](decisions/ADR-0006-presentation-boundaries.md)), six game systems ([ADR-0007](decisions/ADR-0007-wyrmforge-game-system-boundaries.md)), nine supporting responsibilities and the coordination-only World Kernel. Logical boundaries, not project count or first-playable implementation depth. P04.3 resolves state ownership; detailed architecture remains open.
+
 See [decisions](decisions/README.md) and [non-negotiables](../memory/NON_NEGOTIABLES.md).
