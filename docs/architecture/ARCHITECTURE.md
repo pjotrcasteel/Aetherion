@@ -94,4 +94,6 @@ P04.8.1 approved: [ADR-0042](decisions/ADR-0042-hybrid-persistence-and-consisten
 
 P04.8.2 approved: [ADR-0043](decisions/ADR-0043-crash-safe-checkpoint-publication-and-recovery.md). Crash-safe checkpoint publication, automatic coherent recovery, preservation of a valid fallback and differentiated durability for critical progression. Preserve confirmed rewards and approved resume rules. Exact protocols, retention, recovery windows and budgets remain open.
 
+P04.8.3 approved: [ADR-0044](decisions/ADR-0044-save-compatibility-and-version-evolution.md). Independently versioned owner persistence contracts, coherent migration of supported saves, version-aware world reconstruction and protection of player investments without indefinite experimental compatibility. Exact migration mechanisms, supported versions and budgets remain open.
+
 See [decisions](decisions/README.md) and [non-negotiables](../memory/NON_NEGOTIABLES.md).
