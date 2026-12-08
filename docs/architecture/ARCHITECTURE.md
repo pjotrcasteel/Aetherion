@@ -28,4 +28,6 @@ P04.3.2 approved: [ADR-0010](decisions/ADR-0010-state-ownership-matrix.md) recor
 
 P04.3.3 approved: [ADR-0011](decisions/ADR-0011-entity-lifecycle-and-identity.md) records definition/instance separation, capability-based composition, generic entity lifecycle, stable identity and stale-reference protection. Gameplay death is distinct from technical removal; owner requires scalable temporary retention of defeated entities. Exact retention policy, lifecycle protocols and performance budgets remain open.
 
+P04.3.4 approved: [ADR-0012](decisions/ADR-0012-state-lifetimes-and-consistency.md) records Definition, Persistent, Session, Transient and Derived state categories and versioned committed state. Owner-only commits, consistent read-only views with explicit version/lifetime, stale-write protection, reconstructible derived state and explicit cross-owner consistency. P04.3 foundational ownership direction is consolidated; concrete consistency, ordering, recovery and storage protocols remain open in subsequent P04 steps.
+
 See [decisions](decisions/README.md) and [non-negotiables](../memory/NON_NEGOTIABLES.md).
