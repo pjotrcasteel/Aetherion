@@ -1,6 +1,6 @@
 # Current state
 
-P00/P01 delivered. P02 accepted explicitly on 2026-12-07; P03 Identity & Branding accepted on 2026-12-08; P04 Architecture & Engine Design authorized. [Issue #151](https://github.com/pjotrcasteel/Aetherion/issues/151) records acceptance of the consolidated [product vision](../product/PRODUCT-VISION.md), audience, single-player Fire Tier I, exclusions and A01–A10. Previous verified main 90bca4132e31570f20a2791f32bfda9cffab4887 (PR #182, issue #181 closed). No gameplay scope expansion.
+P00/P01 delivered. P02 accepted explicitly on 2026-12-07; P03 Identity & Branding accepted on 2026-12-08; P04 Architecture & Engine Design authorized. [Issue #151](https://github.com/pjotrcasteel/Aetherion/issues/151) records acceptance of the consolidated [product vision](../product/PRODUCT-VISION.md), audience, single-player Fire Tier I, exclusions and A01–A10. Previous verified main d054b9545505592ce2ead9d0433a8794cf7e71b5 (PR #184, issue #183 closed). No gameplay scope expansion.
 
 P03.1 approved: independent platform and game brands, with subtle 'Powered by Aetherion' endorsement. See [identity register](../identity/BRAND-BIBLE.md) and [issue #153](https://github.com/pjotrcasteel/Aetherion/issues/153). No ChatGPT Work delegation before completion and explicit approval of P10; P05 experiments handled jointly.
 
@@ -30,4 +30,6 @@ P04.2.3 accepted: Perception, Intelligence, Navigation and Interaction logical b
 
 P04.2.4 accepted: Rendering, Lighting, Animation, VFX, Audio and UI logical boundaries. Headless simulation/testing, game-owned assets/profiles and visual/audio quality scaling independent of gameplay and voxel scale. [ADR-0006](../architecture/decisions/ADR-0006-presentation-boundaries.md), [issue #183](https://github.com/pjotrcasteel/Aetherion/issues/183). Map/animation formats, exact rendering/audio stack, budgets and device validation remain open.
 
-Next authorized action: P04.2.5 game-specific systems, followed by supporting responsibilities; then P04.3 ownership and P04.4 Kernel contracts. Record proposals separately; no final stack selection, scope expansion or production implementation before P10. Legacy P00 branch remains; CI and independent review not yet configured; documentation self-review only. No runtime tests applicable.
+P04.2.5 accepted: Magic, Combat, Encounter, Hunt, Progression and Inventory are WyrmForge-owned logical systems, coordinated via Kernel contracts. Generic functionality can be promoted into Aetherion on evidence of reuse and explicit approval. [ADR-0007](../architecture/decisions/ADR-0007-wyrmforge-game-system-boundaries.md), [issue #185](https://github.com/pjotrcasteel/Aetherion/issues/185). Exact state ownership, settlement and transaction protocols remain open.
+
+Next authorized action: P04.2.6 supporting responsibilities and inventory consolidation; then P04.3 ownership and P04.4 Kernel contracts. Record proposals separately; no final stack selection, scope expansion or production implementation before P10. Legacy P00 branch remains; CI and independent review not yet configured; documentation self-review only. No runtime tests applicable.
