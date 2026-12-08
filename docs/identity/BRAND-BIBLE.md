@@ -1,6 +1,6 @@
 # P03 — Identity and branding
 
-Status: P03 active; P03.1–P03.3 approved (2026-12-07); P03.4 visual direction approved subject to feasibility; P03.5 school color and shape identities and P03.6 naming conventions approved (2026-12-08). Subsequent identity decisions remain open. No gameplay, architecture, technology, final assets or implementation approval.
+Status: P03 active; P03.1–P03.3 approved (2026-12-07); P03.4 visual direction approved subject to feasibility; P03.5 school color and shape identities and P03.6 naming conventions and P03.7 Gothic Mystical UI identity approved (2026-12-08). Subsequent identity decisions remain open. No gameplay, architecture, technology, final assets or implementation approval.
 
 ## B01 — Brand architecture (approved)
 
@@ -57,8 +57,27 @@ Owner explicitly encourages looking at other RPGs for material inspiration. Late
 
 Approved 2026-12-08 ([issue #163](https://github.com/pjotrcasteel/Aetherion/issues/163)). RPG catalog research is a later content-design input, not completed by this documentation slice.
 
+## B07 — Gothic Mystical UI identity (approved direction)
+
+The owner explicitly selected the original V1 Fireball ritual editor and Gothic Hunt HUD, supplying two actual mobile screenshots and approving preservation and further development of their visual identity on 2026-12-08 ([issue #165](https://github.com/pjotrcasteel/Aetherion/issues/165)). These are the primary visual quality references, superseding the earlier generic Modern Mystical UI sketches and the mistaken selection of the V1 elemental Research circle as the main reference.
+
+- **Arcane Nexus / Spellcraft:** dark stone Gothic chamber, layered bronze/copper frames, warm ivory serif headings, large detailed pixel-art spell centerpiece, tactile metal mutation sockets, clear locked states, diamond progression indicators, contextual upgrade/material panel and school-specific magical lighting.
+- **Hunt HUD:** compact ornate bottom HUD with faceted crimson health crystal, dark plum metal chassis, bronze/gold ornament, recognizable central spell slots, visible independent authoritative cooldowns and integrated level/XP bar. Decorative character is retained; interaction remains simple. The purple orb in the historical capture does not authorize a new resource, fake fill or mandatory unused UI space. Its V3 function or omission is a later UX decision.
+- **Shared visual language:** dark obsidian and stone, Gothic plum, ancient bronze, warm gold and ivory; use the six approved school palettes for magical accents. Illustrative reference swatches: #161319, #302B35, #39264F, #96623E, #D5A66B, #EFDFC2. Exact colors, typography, artwork and layouts may be refined.
+- **Other surfaces:** carry the same material/typographic identity into Research, Arcane Web, material inventory, Hunt Cards and gate UI while preserving their own functions and approved cards-first gate hierarchy. Do not copy the V1 Research interaction merely because it shares a visual language.
+- **Mobile:** preserve portrait readability, sufficient touch targets and unobscured world, clear active/locked/available states and accessible readable body text. Quality must be demonstrated on actual mobile builds; screenshots are visual references, not proof of V3 performance or functionality.
+
+### Pinned V1 references
+
+The owner-provided screenshots are IMG_7105.webp (Fireball Lv 1 editor) and IMG_7104.jpeg (ornate Hunt HUD). They were visually inspected in the approval conversation; raw phone screenshots have not been copied into this public repository. Durable source references at the historical V1 baseline:
+
+- [Fireball ritual editor](https://github.com/pjotrcasteel/Wyrmforge/blob/2b401722164b2d34a0ee4388869d64555e1306c8/src/Wyrmforge.Presentation.Web/Features/Forge/FireballRitualView.razor), [style](https://github.com/pjotrcasteel/Wyrmforge/blob/2b401722164b2d34a0ee4388869d64555e1306c8/src/Wyrmforge.Presentation.Web/Features/Forge/FireballRitualView.razor.css), [ritual chamber art](https://github.com/pjotrcasteel/Wyrmforge/blob/2b401722164b2d34a0ee4388869d64555e1306c8/src/Wyrmforge.Presentation.Web/wwwroot/art/arcane-nexus/ritual-chamber.svg), [central Fireball artwork](https://github.com/pjotrcasteel/Wyrmforge/blob/2b401722164b2d34a0ee4388869d64555e1306c8/src/Wyrmforge.Presentation.Web/wwwroot/art/fireball-ritual-hero.png), [original ritual editor PR #184](https://github.com/pjotrcasteel/Wyrmforge/pull/184), [style cohesion record](https://github.com/pjotrcasteel/Wyrmforge/blob/2b401722164b2d34a0ee4388869d64555e1306c8/docs/playtesting/nexus-style-cohesion-2026-10-22.md).
+- [Compact Hunt HUD design](https://github.com/pjotrcasteel/Wyrmforge/blob/2b401722164b2d34a0ee4388869d64555e1306c8/docs/playtesting/compact-hunt-hud.md), [layered HUD art contract](https://github.com/pjotrcasteel/Wyrmforge/blob/2b401722164b2d34a0ee4388869d64555e1306c8/docs/playtesting/pixel-hunt-hud-layered-assets.md), [ornate chassis artwork](https://github.com/pjotrcasteel/Wyrmforge/blob/2b401722164b2d34a0ee4388869d64555e1306c8/src/Wyrmforge.Presentation.Web/wwwroot/art/hunt-hud/nexus-chassis.webp), [ruby artwork](https://github.com/pjotrcasteel/Wyrmforge/blob/2b401722164b2d34a0ee4388869d64555e1306c8/src/Wyrmforge.Presentation.Web/wwwroot/art/hunt-hud/nexus-ruby.webp), [ember artwork](https://github.com/pjotrcasteel/Wyrmforge/blob/2b401722164b2d34a0ee4388869d64555e1306c8/src/Wyrmforge.Presentation.Web/wwwroot/art/hunt-hud/nexus-ember.webp), [ward artwork](https://github.com/pjotrcasteel/Wyrmforge/blob/2b401722164b2d34a0ee4388869d64555e1306c8/src/Wyrmforge.Presentation.Web/wwwroot/art/hunt-hud/nexus-ward.webp).
+
+These are read-only visual/source references, not authorization to copy runtime code, old gameplay rules, numerical balance, HUD resource semantics or original assets automatically. V3 P02 decisions remain binding, including Main Spell progression and automatic Flame Barrier/Blood Rune behavior. Exact screens, asset provenance/licensing, accessibility, device validation and visual approval remain later work. No implementation or scope expansion.
+
 ## Remaining P03 discussion (proposed sequence)
 
-P03.7 UI identity; P03.8 audio identity; P03.9 consolidated brand bible and owner approval.
+P03.8 audio identity; P03.9 consolidated brand bible and owner approval.
 
 P04 requires explicit P03 exit approval. No ChatGPT Work delegation before all preparation is finished and P10 approved; authorized P05 experiments are handled jointly.
