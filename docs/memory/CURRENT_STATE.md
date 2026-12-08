@@ -1,6 +1,6 @@
 # Current state
 
-P00/P01 delivered. P02 accepted explicitly on 2026-12-07; P03 Identity & Branding accepted on 2026-12-08; P04 Architecture & Engine Design authorized. [Issue #151](https://github.com/pjotrcasteel/Aetherion/issues/151) records acceptance of the consolidated [product vision](../product/PRODUCT-VISION.md), audience, single-player Fire Tier I, exclusions and A01–A10. Previous verified main 14ec60c554df214efbf51b15039cf95026acc6db (PR #232, issue #231 closed). No gameplay scope expansion.
+P00/P01 delivered. P02 accepted explicitly on 2026-12-07; P03 Identity & Branding accepted on 2026-12-08; P04 Architecture & Engine Design approved; P05 Technology & Experiments authorized on 2026-12-08. [Issue #151](https://github.com/pjotrcasteel/Aetherion/issues/151) records acceptance of the consolidated [product vision](../product/PRODUCT-VISION.md), audience, single-player Fire Tier I, exclusions and A01–A10. Previous verified main e0db4053294027ab003b1bdcb90173fa9e2a4fae (PR #274, issue #273 closed). No gameplay scope expansion.
 
 P03.1 approved: independent platform and game brands, with subtle 'Powered by Aetherion' endorsement. See [identity register](../identity/BRAND-BIBLE.md) and [issue #153](https://github.com/pjotrcasteel/Aetherion/issues/153). No ChatGPT Work delegation before completion and explicit approval of P10; P05 experiments handled jointly.
 
@@ -122,6 +122,8 @@ P04.9.2 accepted: [ADR-0048](../architecture/decisions/ADR-0048-adaptive-device-
 
 P04.9.3 accepted: [ADR-0049](../architecture/decisions/ADR-0049-automated-verification-and-reproducibility.md), [issue #273](https://github.com/pjotrcasteel/Aetherion/issues/273). Automated architecture and correctness verification, reusable headless scenarios, targeted reproducible diagnostic capture and evidence-based implementation PRs. Exact frameworks, reproducibility guarantees, thresholds and enforcement remain open.
 
-P04.9 verification direction consolidated; P04 exit remains pending architecture consolidation and owner approval. Prior conditional directions and all outstanding validation obligations remain binding.
+P04.9 verification direction consolidated.
 
-Next authorized action: Review P04 architecture consolidation and proposed P05 validation priorities; explicit P04 exit approval required before P05. Record proposals separately; no final stack selection, scope expansion or production implementation before P10. Legacy P00 branch remains; CI and independent review not yet configured; documentation self-review only. No runtime tests applicable.
+On 2026-12-08 the owner explicitly approved the consolidated P04 architecture direction (ADR-0001–0049) and authorized entry into P05 Technology & Experiments ([issue #275](https://github.com/pjotrcasteel/Aetherion/issues/275)). Conditional acceptances, unresolved technical details and validation obligations remain binding. No production implementation or ChatGPT Work before P10. Proposed experiments: [P05 plan](../roadmap/P05-EXPERIMENTS.md).
+
+Next authorized action: P05.1 — jointly define and execute a bounded C# runtime and static browser-host feasibility experiment; compare candidates and record actual evidence before any runtime or renderer selection. The remaining P05 sequence is a proposal, subject to evidence and owner review. Legacy P00 branch remains; CI and independent review not yet configured; documentation self-review only; no P05 runtime or device evidence yet.
