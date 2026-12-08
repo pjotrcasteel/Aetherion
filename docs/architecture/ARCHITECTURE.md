@@ -70,4 +70,6 @@ P04.6.8 approved: [ADR-0031](decisions/ADR-0031-cross-chunk-consistency.md) reco
 
 P04.6.9 approved: [ADR-0032](decisions/ADR-0032-world-generation-validation-and-repair.md). Automatic validation of generated worlds against physical, gameplay and supported workload constraints; deterministic bounded local repair, revalidation and safe fallback. Exact algorithms, thresholds and fallback policies remain open.
 
+P04.7.1 approved: [ADR-0033](decisions/ADR-0033-unified-world-interactions.md). Source-independent physical interactions and emergent consequences via Kernel-mediated owner contracts; authoritative gameplay effects separated from scalable cosmetic detail. Exact contracts, ordering, simulation depth and budgets remain open.
+
 See [decisions](decisions/README.md) and [non-negotiables](../memory/NON_NEGOTIABLES.md).
