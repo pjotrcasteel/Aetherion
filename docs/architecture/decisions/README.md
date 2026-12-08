@@ -13,6 +13,7 @@ The following foundation decisions are accepted direction from owner discussion 
 | [ADR-0002](ADR-0002-game-content-and-configuration.md) | Accepted (P04.2.1) | Reusable mechanisms separated from game-defined policy, configuration and assets; versioned validated content contracts. |
 | [ADR-0003](ADR-0003-configurable-material-placement.md) | Accepted (P04.2.2a) | Generic Material Placement & Distribution within World Generation; game-provided rules; distinct runtime terrain mutation lifecycle. |
 | [ADR-0004](ADR-0004-world-simulation-boundaries.md) | Accepted (P04.2.2) | Nine World Simulation responsibility boundaries; initial generation distinct from ongoing simulation. |
+| [ADR-0005](ADR-0005-intelligence-interaction-boundaries.md) | Accepted (P04.2.3) | Four Intelligence & Interaction responsibility boundaries; observation, intent, route planning and execution separated. |
 | P01 | Proposed | Specific .NET version, test and profiling libraries, fixed timestep design, native renderer, deployment targets and full engine inventory. Validate in the relevant phase before approval. |
 
 Future ADRs include date, status, context, alternatives, decision, consequences, validation evidence and explicit owner approval. Do not revise accepted direction silently.

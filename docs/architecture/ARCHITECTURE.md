@@ -12,4 +12,6 @@ P04.2.1 approved: games supply their own content and configure reusable mechanis
 
 P04.2.2a approved: World Generation includes generic Material Placement & Distribution, evaluating game-provided rules against volumetric geometry, geology and environmental fields. Terrain remains the owner of committed voxel state; initial placement is not automatically reapplied after runtime damage. [ADR-0003](decisions/ADR-0003-configurable-material-placement.md). P04.2.2 now accepts the nine logical World Simulation boundaries in [ADR-0004](decisions/ADR-0004-world-simulation-boundaries.md): World Generation, Terrain, Streaming, Physics, Structural, Fluid, Environment, Material and Entity. Detailed ownership, algorithms and remaining engine groups are open.
 
+P04.2.3 approved: four logical Intelligence & Interaction responsibilities — Perception, Intelligence, Navigation and Interaction. Perception observes, Intelligence decides, Navigation plans, Physics executes movement; game profiles configure behavior and capabilities. All coordination is Kernel-mediated. See [ADR-0005](decisions/ADR-0005-intelligence-interaction-boundaries.md). Exact algorithms and state contracts remain open.
+
 See [decisions](decisions/README.md) and [non-negotiables](../memory/NON_NEGOTIABLES.md).
