@@ -72,4 +72,6 @@ P04.6.9 approved: [ADR-0032](decisions/ADR-0032-world-generation-validation-and-
 
 P04.7.1 approved: [ADR-0033](decisions/ADR-0033-unified-world-interactions.md). Source-independent physical interactions and emergent consequences via Kernel-mediated owner contracts; authoritative gameplay effects separated from scalable cosmetic detail. Exact contracts, ordering, simulation depth and budgets remain open.
 
+P04.7.2 approved: [ADR-0034](decisions/ADR-0034-terrain-destruction-and-localized-mutations.md). Genuine pixel-scale terrain destruction with localized dependency-aware mutation processing; authoritative voxels and gameplay-relevant fragments separated from scalable cosmetic debris. Exact representation, batching, synchronization, algorithms and budgets remain open.
+
 See [decisions](decisions/README.md) and [non-negotiables](../memory/NON_NEGOTIABLES.md).
