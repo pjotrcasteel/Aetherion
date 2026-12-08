@@ -96,4 +96,6 @@ P04.8.2 approved: [ADR-0043](decisions/ADR-0043-crash-safe-checkpoint-publicatio
 
 P04.8.3 approved: [ADR-0044](decisions/ADR-0044-save-compatibility-and-version-evolution.md). Independently versioned owner persistence contracts, coherent migration of supported saves, version-aware world reconstruction and protection of player investments without indefinite experimental compatibility. Exact migration mechanisms, supported versions and budgets remain open.
 
+P04.8.4 approved: [ADR-0045](decisions/ADR-0045-hunt-lifecycle-and-reward-settlement.md). Reusable coherent Hunt settlement with stable operation identities, separate permanent/session lifetimes and recovery without duplicate rewards. Quest-unlocked loot sanctuaries are distinct from progression gates; no cards or default healing at sanctuaries. Fire Tier I scope unchanged.
+
 See [decisions](decisions/README.md) and [non-negotiables](../memory/NON_NEGOTIABLES.md).
