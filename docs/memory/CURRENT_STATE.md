@@ -112,4 +112,8 @@ Accepted future product direction: V08.53 — Optional challenge nodes and sanct
 
 P04.8.4 accepted in principle: [ADR-0045](../architecture/decisions/ADR-0045-hunt-lifecycle-and-reward-settlement.md), [issue #265](https://github.com/pjotrcasteel/Aetherion/issues/265). Reusable coherent Hunt settlement with stable operation identities, separate permanent/session lifetimes and recovery without duplicate rewards. Quest-unlocked loot sanctuaries are distinct from progression gates; no cards or default healing at sanctuaries. Fire Tier I scope unchanged.
 
-Next authorized action: Discuss P04.8.5 bounded save retention and world cleanup; no acceptance implied. Record proposals separately; no final stack selection, scope expansion or production implementation before P10. Legacy P00 branch remains; CI and independent review not yet configured; documentation self-review only. No runtime tests applicable.
+P04.8.5 accepted: [ADR-0046](../architecture/decisions/ADR-0046-bounded-state-retention-and-world-cleanup.md), [issue #267](https://github.com/pjotrcasteel/Aetherion/issues/267). Dependency-aware retirement, bounded checkpoint retention, compaction and resource reclamation without loss of required state or durable progression. Distinguish ordinary Hunts from future persistent worlds. Exact policies, algorithms and budgets remain open.
+
+P04.8 design direction consolidated; P04.8.4 remains accepted in principle, all validation obligations retained. No P04 exit approval implied.
+
+Next authorized action: Discuss P04.9.1 performance measurement and representative validation workloads; no acceptance implied. Record proposals separately; no final stack selection, scope expansion or production implementation before P10. Legacy P00 branch remains; CI and independent review not yet configured; documentation self-review only. No runtime tests applicable.
