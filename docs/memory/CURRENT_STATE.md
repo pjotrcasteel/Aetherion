@@ -1,6 +1,6 @@
 # Current state
 
-P00/P01 delivered. P02 accepted explicitly on 2026-12-07; P03 Identity & Branding accepted on 2026-12-08; P04 Architecture & Engine Design authorized. [Issue #151](https://github.com/pjotrcasteel/Aetherion/issues/151) records acceptance of the consolidated [product vision](../product/PRODUCT-VISION.md), audience, single-player Fire Tier I, exclusions and A01–A10. Previous verified main c8efdb5c18c62421acf56aa21fa81e8729fe722c (PR #168, issue #167 closed). No gameplay scope expansion.
+P00/P01 delivered. P02 accepted explicitly on 2026-12-07; P03 Identity & Branding accepted on 2026-12-08; P04 Architecture & Engine Design authorized. [Issue #151](https://github.com/pjotrcasteel/Aetherion/issues/151) records acceptance of the consolidated [product vision](../product/PRODUCT-VISION.md), audience, single-player Fire Tier I, exclusions and A01–A10. Previous verified main 880c365e3941a5e1695f8db131e5348e2da3fc5e (PR #170, issue #169 closed). No gameplay scope expansion.
 
 P03.1 approved: independent platform and game brands, with subtle 'Powered by Aetherion' endorsement. See [identity register](../identity/BRAND-BIBLE.md) and [issue #153](https://github.com/pjotrcasteel/Aetherion/issues/153). No ChatGPT Work delegation before completion and explicit approval of P10; P05 experiments handled jointly.
 
@@ -18,4 +18,6 @@ P03.8 approved: magical, epic, satisfying immersive audio as a core experience q
 
 P03.9 accepted: consolidated [Brand Bible](../identity/BRAND-BIBLE.md) and B01–B08 identity direction approved; P04 authorized ([issue #169](https://github.com/pjotrcasteel/Aetherion/issues/169)). B04 feasibility condition and later asset/device validation obligations remain.
 
-Next authorized action: discuss P04 architecture boundaries, engine responsibilities/ownership and World Kernel coordination before detailed contracts, scheduling and recovery design. Record proposals separately; no final stack selection, scope expansion or production implementation before P10. Legacy P00 branch remains; CI and independent review not yet configured; documentation self-review only. No runtime tests applicable.
+P04.1 approved: in-process C# modular architecture, independent engines, coordination-only World Kernel, single state ownership and separate presentation; [ADR-0001](../architecture/decisions/ADR-0001-in-process-modular-architecture.md), [issue #171](https://github.com/pjotrcasteel/Aetherion/issues/171). Exact runtime, engine inventory, contracts, scheduling and recovery remain open.
+
+Next authorized action: P04.2 discuss candidate engine inventory and responsibilities, then state ownership and detailed Kernel contracts. Record proposals separately; no final stack selection, scope expansion or production implementation before P10. Legacy P00 branch remains; CI and independent review not yet configured; documentation self-review only. No runtime tests applicable.
