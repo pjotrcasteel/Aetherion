@@ -66,4 +66,6 @@ P04.6.6 approved: [ADR-0029](decisions/ADR-0029-deterministic-world-generation.m
 
 P04.6.7 approved: [ADR-0030](decisions/ADR-0030-seamless-adaptive-world-streaming.md) records adaptive dependency-aware streaming, predictive prefetch and independent workload activation. Owner requires streaming to be imperceptible during normal play; prioritize readiness and continuity, preserve authoritative state and required simulation, and use safe fallback under overload. Exact residency policies, chunk dimensions, budgets and recovery protocols remain open.
 
+P04.6.8 approved: [ADR-0031](decisions/ADR-0031-cross-chunk-consistency.md) records Transparent world-space interactions across technical chunks, Kernel-mediated execution and coherent authoritative state; natural physical boundaries may conceal streaming and must communicate destructibility. Exact protocols, visual conventions and budgets remain open.
+
 See [decisions](decisions/README.md) and [non-negotiables](../memory/NON_NEGOTIABLES.md).

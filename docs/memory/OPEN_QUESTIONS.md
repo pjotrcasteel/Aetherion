@@ -84,3 +84,6 @@ Resolve in the relevant preparation phase, not by assumption.
 - P10: explicit owner sign-off before production implementation.
 
 No open question authorizes implementation or changes to accepted non-negotiables.
+
+
+- P04.6.8 accepted: [ADR-0031](../architecture/decisions/ADR-0031-cross-chunk-consistency.md), [issue #235](https://github.com/pjotrcasteel/Aetherion/issues/235). Transparent world-space interactions across technical chunks, Kernel-mediated execution and coherent authoritative state; natural physical boundaries may conceal streaming and must communicate destructibility. Exact protocols, visual conventions and budgets remain open. Validate interactions across edges/corners, coherent derived state, unload/reload and boundary readability; no specific protocol selected.
