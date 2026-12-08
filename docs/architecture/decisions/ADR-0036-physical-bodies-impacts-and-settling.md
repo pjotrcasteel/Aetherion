@@ -1,0 +1,17 @@
+# ADR-0036 — Physical bodies, impacts and settling
+
+- Status: Accepted architectural direction (P04.7.4), 2026-12-08.
+- Owner approval: [issue #245](https://github.com/pjotrcasteel/Aetherion/issues/245).
+- Related: [ADR-0004](ADR-0004-world-simulation-boundaries.md), [ADR-0013](ADR-0013-performance-first.md), [ADR-0019](ADR-0019-adaptive-performance-controller.md), [ADR-0031](ADR-0031-cross-chunk-consistency.md), [ADR-0033](ADR-0033-unified-world-interactions.md), [ADR-0034](ADR-0034-terrain-destruction-and-localized-mutations.md), [ADR-0035](ADR-0035-structural-stability-and-collapse.md).
+
+## Decision
+
+Meaningful detached objects remain physically present and interactive, with lifecycle semantics for attached, dynamic, settling, sleeping and reactivated bodies. These are conceptual states, not a prescribed state machine. Sleeping avoids unnecessary motion work while preserving collision, support, interaction and readiness to wake when required. Evaluate cheaper static representations for suitable settled objects and conversion back when disturbed; do not silently delete gameplay-relevant objects or alter their properties, spatial appearance, identity, persistence, or physical consequences. Transitions must preserve consistent state and avoid gaps or duplicate collision. The owner explicitly requires these optimizations to be imperceptible to players during normal supported play. Gameplay-visible physical events such as falling and settling remain visible; internal representation changes must not cause visible popping, disappearance, unexpected behavior or noticeable stalls. Overload handling follows prior accepted safety policies rather than promising imperceptibility under arbitrary device failure.
+
+Physics owns motion and collision; Terrain owns committed voxel state; Structural owns stability; Entity owns identity and lifecycle; game-owned systems determine gameplay eligibility, damage and attribution. Coordinate through World Kernel contracts without direct engine dependencies or shared mutable authority. Preserve the 1:1 voxel/source-pixel scale and mandatory progression. Generic operations such as impulses, knockback, attraction, repulsion, continuous force, torque, gravity modification and impacts are candidate capabilities for reusable physical interactions, not mandatory first-playable scope. Equivalent physical effects should follow shared mechanisms; player, creature and object outcomes depend on relevant properties and game rules.
+
+## Candidate optimization and verification
+
+Investigate efficient collision shapes, spatial indexing, grouped bodies, sleeping, collision filtering, continuous collision detection when required, and alternative static representations. Exact algorithms, activation and retention policies, representation conversions, resource budgets and library selection remain open. No example body count or active percentage is a target. Validate wake-up after support loss, impacts or eligible interactions, collision and identity preservation across conversion, visual continuity, repeated transitions, cross-chunk and unload/reload behavior, environmental damage attribution and no duplicate or lost state. Measure active and sleeping workload costs, memory, frame-time and wake latency on representative devices and assess imperceptibility in playtests. Optional effects may scale; required simulation may not be silently skipped.
+
+Documentation self-review only; no runtime validation or independent review. No new gameplay scope, production implementation or ChatGPT Work before P10.

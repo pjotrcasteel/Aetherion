@@ -76,4 +76,6 @@ P04.7.2 approved: [ADR-0034](decisions/ADR-0034-terrain-destruction-and-localize
 
 P04.7.3 approved: [ADR-0035](decisions/ADR-0035-structural-stability-and-collapse.md). Configurable, physically believable structural stability and event-driven dependency-aware collapse; stable structures require no unnecessary reevaluation, with explicit anchoring and scalable cosmetic effects. Exact models, algorithms and budgets remain open.
 
+P04.7.4 approved: [ADR-0036](decisions/ADR-0036-physical-bodies-impacts-and-settling.md). Generic physical bodies, impacts, sleeping/reactivation and candidate efficient settled representations; preserve meaningful interaction and imperceptible optimization transitions during normal play. Exact models, lifetimes, algorithms and budgets remain open.
+
 See [decisions](decisions/README.md) and [non-negotiables](../memory/NON_NEGOTIABLES.md).
