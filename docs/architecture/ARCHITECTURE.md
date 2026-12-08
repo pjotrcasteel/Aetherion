@@ -50,4 +50,6 @@ P04.5.4 approved: [ADR-0021](decisions/ADR-0021-overload-and-recovery-strategy.m
 
 P04.5.5 approved: [ADR-0022](decisions/ADR-0022-world-lifecycle-and-safe-suspension.md) records generic world lifecycle, pause versus suspension, consistent resumption and no catch-up of inactive wall time. Owner expressed interest in unique loading screens with tips and tricks; record as a game presentation design wish, not a finalized UI or catalog. P04.5 foundational direction consolidated; exact lifecycle, loading and durable recovery protocols remain open.
 
+P04.6.1 approved: [ADR-0023](decisions/ADR-0023-layered-hybrid-world-generation.md) records nine logical hybrid generation responsibilities, from game-provided world recipe through macro geography, environmental fields, terrain formation, material distribution, ecology, landmarks/encounters, validation and voxel realization. Generation may be iterative; validate realized voxel terrain and actual traversal. Preserve content boundaries and approved Hunt requirements. Exact algorithms, order, representation and streaming remain open.
+
 See [decisions](decisions/README.md) and [non-negotiables](../memory/NON_NEGOTIABLES.md).
