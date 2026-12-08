@@ -1,6 +1,6 @@
 # Current state
 
-P00/P01 delivered. P02 accepted explicitly on 2026-12-07; P03 Identity & Branding authorized. [Issue #151](https://github.com/pjotrcasteel/Aetherion/issues/151) records acceptance of the consolidated [product vision](../product/PRODUCT-VISION.md), audience, single-player Fire Tier I, exclusions and A01–A10. Previous verified main 99f9fb0ca52d109992db9de841773edd8e66f226 (PR #164, issue #163 closed). No gameplay scope expansion.
+P00/P01 delivered. P02 accepted explicitly on 2026-12-07; P03 Identity & Branding authorized. [Issue #151](https://github.com/pjotrcasteel/Aetherion/issues/151) records acceptance of the consolidated [product vision](../product/PRODUCT-VISION.md), audience, single-player Fire Tier I, exclusions and A01–A10. Previous verified main f2922545c15e05f95b2b52ab364540cc797cd136 (PR #166, issue #165 closed). No gameplay scope expansion.
 
 P03.1 approved: independent platform and game brands, with subtle 'Powered by Aetherion' endorsement. See [identity register](../identity/BRAND-BIBLE.md) and [issue #153](https://github.com/pjotrcasteel/Aetherion/issues/153). No ChatGPT Work delegation before completion and explicit approval of P10; P05 experiments handled jointly.
 
@@ -14,4 +14,6 @@ P03.6 approved: clear ordinary, thematic and iconic naming levels; English prima
 
 P03.7 approved: Gothic Mystical UI based on owner-supplied V1 Fireball ritual editor and ornate compact Hunt HUD screenshots. Preserve tactile frames, crystal orb, ivory serif headings, central spell/socket composition, integrated XP and clear cooldowns; keep mobile interaction simple. Pinned V1 references in [brand bible](../identity/BRAND-BIBLE.md); [issue #165](https://github.com/pjotrcasteel/Aetherion/issues/165). Raw screenshots not published; no old code, resource or gameplay adoption.
 
-Next authorized action: discuss P03.8 audio identity, followed by P03.9 consolidation. Existing Aetherion/WyrmForge names and approved P02 decisions remain binding; no unapproved new branding decisions. Record proposals separately. P04 needs explicit P03 exit approval; no production implementation before P10. Legacy P00 branch remains; CI and independent review not yet configured; documentation self-review only. No runtime tests applicable.
+P03.8 approved: magical, epic, satisfying immersive audio as a core experience quality, including school identities, dynamic environmental music, meaningful cues, physical impact sounds, mix clarity and separate volume controls. [Issue #167](https://github.com/pjotrcasteel/Aetherion/issues/167). Final audio assets and technical validation pending.
+
+Next authorized action: P03.9 consolidated brand bible review and explicit owner approval before P04. Existing Aetherion/WyrmForge names and approved P02 decisions remain binding; no unapproved new branding decisions. Record proposals separately. P04 needs explicit P03 exit approval; no production implementation before P10. Legacy P00 branch remains; CI and independent review not yet configured; documentation self-review only. No runtime tests applicable.
