@@ -86,4 +86,8 @@ P04.7.7 approved: [ADR-0039](decisions/ADR-0039-dynamic-traversal-and-navigation
 
 P04.7.8 approved in principle, subject to owner naturalness/performance criterion: [ADR-0040](decisions/ADR-0040-natural-adaptive-creature-intelligence.md). Natural creature behavior at low simulation cost: lightweight configurable profiles, observation-based decisions, relevance-aware workloads and predictive activation. Exact AI models, budgets and naturalness evidence remain open.
 
+P04.7.9 approved: [ADR-0041](decisions/ADR-0041-controlled-cross-engine-chain-reactions.md). Bounded cross-engine chain reactions using semantic batching, dependency/deadline-aware scheduling, safe deferral and optional scaling without losing mandatory consequences. Exact algorithms, queue semantics, budgets and recovery boundaries remain open.
+
+P04.7 living-world design direction consolidated in ADR-0033 through ADR-0041. Feasibility, exact contracts, measured budgets and technical validation remain open; P04.7.8 retains the explicit naturalness/performance criterion. P04.8 addresses persistence and recovery.
+
 See [decisions](decisions/README.md) and [non-negotiables](../memory/NON_NEGOTIABLES.md).

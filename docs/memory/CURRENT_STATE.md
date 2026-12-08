@@ -98,4 +98,8 @@ P04.7.7 accepted: [ADR-0039](../architecture/decisions/ADR-0039-dynamic-traversa
 
 P04.7.8 accepted in principle subject to naturalness/performance criterion: [ADR-0040](../architecture/decisions/ADR-0040-natural-adaptive-creature-intelligence.md), [issue #253](https://github.com/pjotrcasteel/Aetherion/issues/253). Natural creature behavior at low simulation cost: lightweight configurable profiles, observation-based decisions, relevance-aware workloads and predictive activation. Exact AI models, budgets and naturalness evidence remain open.
 
-Next authorized action: Discuss P04.7.9 bounded cross-engine chain reactions and living-world consistency; no acceptance implied. Record proposals separately; no final stack selection, scope expansion or production implementation before P10. Legacy P00 branch remains; CI and independent review not yet configured; documentation self-review only. No runtime tests applicable.
+P04.7.9 accepted: [ADR-0041](../architecture/decisions/ADR-0041-controlled-cross-engine-chain-reactions.md), [issue #255](https://github.com/pjotrcasteel/Aetherion/issues/255). Bounded cross-engine chain reactions using semantic batching, dependency/deadline-aware scheduling, safe deferral and optional scaling without losing mandatory consequences. Exact algorithms, queue semantics, budgets and recovery boundaries remain open.
+
+P04.7 design direction consolidated; P04.7.8 acceptance in principle remains subject to naturalness and performance validation. No runtime evidence or phase exit approval implied.
+
+Next authorized action: Discuss P04.8.1 persistence ownership and consistent world checkpoints; no acceptance implied. Record proposals separately; no final stack selection, scope expansion or production implementation before P10. Legacy P00 branch remains; CI and independent review not yet configured; documentation self-review only. No runtime tests applicable.
