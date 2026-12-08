@@ -92,4 +92,6 @@ P04.7 living-world design direction consolidated in ADR-0033 through ADR-0041. F
 
 P04.8.1 approved: [ADR-0042](decisions/ADR-0042-hybrid-persistence-and-consistent-checkpoints.md). Hybrid persistence with owner-defined durable state, Kernel-coordinated consistent checkpoints, versioned generation plus changes or snapshots, and bounded background saving. Occasional loading waits around 30 seconds are acceptable to the owner, not a target. Concrete technologies and budgets remain open for experiments.
 
+P04.8.2 approved: [ADR-0043](decisions/ADR-0043-crash-safe-checkpoint-publication-and-recovery.md). Crash-safe checkpoint publication, automatic coherent recovery, preservation of a valid fallback and differentiated durability for critical progression. Preserve confirmed rewards and approved resume rules. Exact protocols, retention, recovery windows and budgets remain open.
+
 See [decisions](decisions/README.md) and [non-negotiables](../memory/NON_NEGOTIABLES.md).
