@@ -1,6 +1,6 @@
 # Current state
 
-P00/P01 delivered. P02 accepted explicitly on 2026-12-07; P03 Identity & Branding accepted on 2026-12-08; P04 Architecture & Engine Design authorized. [Issue #151](https://github.com/pjotrcasteel/Aetherion/issues/151) records acceptance of the consolidated [product vision](../product/PRODUCT-VISION.md), audience, single-player Fire Tier I, exclusions and A01–A10. Previous verified main 6a4be0c3880daa37925ef0dd31c13455a9aa8a59 (PR #206, issue #205 closed). No gameplay scope expansion.
+P00/P01 delivered. P02 accepted explicitly on 2026-12-07; P03 Identity & Branding accepted on 2026-12-08; P04 Architecture & Engine Design authorized. [Issue #151](https://github.com/pjotrcasteel/Aetherion/issues/151) records acceptance of the consolidated [product vision](../product/PRODUCT-VISION.md), audience, single-player Fire Tier I, exclusions and A01–A10. Previous verified main 9fc5d34bab434df14eb4126b6abd805439feecb7 (PR #208, issue #207 closed). No gameplay scope expansion.
 
 P03.1 approved: independent platform and game brands, with subtle 'Powered by Aetherion' endorsement. See [identity register](../identity/BRAND-BIBLE.md) and [issue #153](https://github.com/pjotrcasteel/Aetherion/issues/153). No ChatGPT Work delegation before completion and explicit approval of P10; P05 experiments handled jointly.
 
@@ -54,4 +54,6 @@ P04.4.4 accepted: [ADR-0017](../architecture/decisions/ADR-0017-failure-handling
 
 P04.5.1 accepted: [ADR-0018](../architecture/decisions/ADR-0018-simulation-clock-and-adaptive-workloads.md), [issue #207](https://github.com/pjotrcasteel/Aetherion/issues/207). Fixed simulation timestep, independent presentation and differing execution frequencies. Owner requires individual workload adaptation to thermal pressure and lag. Exact rates, telemetry availability, controller, safe ranges, overload and recovery policies remain open.
 
-Next authorized action: P04.5.2 adaptive scheduling and resource budgets, then further simulation lifecycle and scheduling design. Record proposals separately; no final stack selection, scope expansion or production implementation before P10. Legacy P00 branch remains; CI and independent review not yet configured; documentation self-review only. No runtime tests applicable.
+P04.5.2 accepted: [ADR-0019](../architecture/decisions/ADR-0019-adaptive-performance-controller.md), [issue #209](https://github.com/pjotrcasteel/Aetherion/issues/209). Central Adaptive Performance Controller, per-workload safe controls, selective/predictive adjustment, gradual recovery and hysteresis. No selected controller algorithm, numerical budgets, thermal thresholds or critical overload policy.
+
+Next authorized action: P04.5.3 simulation execution ordering and dependency-aware scheduling, then remaining lifecycle and overload design. Record proposals separately; no final stack selection, scope expansion or production implementation before P10. Legacy P00 branch remains; CI and independent review not yet configured; documentation self-review only. No runtime tests applicable.
