@@ -116,4 +116,6 @@ P04.8.5 accepted: [ADR-0046](../architecture/decisions/ADR-0046-bounded-state-re
 
 P04.8 design direction consolidated; P04.8.4 remains accepted in principle, all validation obligations retained. No P04 exit approval implied.
 
-Next authorized action: Discuss P04.9.1 performance measurement and representative validation workloads; no acceptance implied. Record proposals separately; no final stack selection, scope expansion or production implementation before P10. Legacy P00 branch remains; CI and independent review not yet configured; documentation self-review only. No runtime tests applicable.
+P04.9.1 accepted: [ADR-0047](../architecture/decisions/ADR-0047-performance-observatory-and-validation-workloads.md), [issue #269](https://github.com/pjotrcasteel/Aetherion/issues/269). Built-in, low-overhead observability with per-engine/workload attribution, reproducible representative workloads and distinct evidence tiers. Exact instrumentation, device targets, numerical budgets and tooling remain open.
+
+Next authorized action: Discuss P04.9.2 device profiles and performance budgets; no acceptance implied. Record proposals separately; no final stack selection, scope expansion or production implementation before P10. Legacy P00 branch remains; CI and independent review not yet configured; documentation self-review only. No runtime tests applicable.
