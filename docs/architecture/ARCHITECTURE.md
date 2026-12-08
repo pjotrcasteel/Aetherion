@@ -26,4 +26,6 @@ P04.3.1 approved: Single Writer, Multiple Readers via explicit contracts, Shared
 
 P04.3.2 approved: [ADR-0010](decisions/ADR-0010-state-ownership-matrix.md) records the state ownership matrix for 19 platform responsibilities, six WyrmForge systems and supporting operational state. Derived and presentation state do not become authoritative copies; persistence stores owner state but does not own it. Exact field layouts, lifecycle and consistency protocols remain open.
 
+P04.3.3 approved: [ADR-0011](decisions/ADR-0011-entity-lifecycle-and-identity.md) records definition/instance separation, capability-based composition, generic entity lifecycle, stable identity and stale-reference protection. Gameplay death is distinct from technical removal; owner requires scalable temporary retention of defeated entities. Exact retention policy, lifecycle protocols and performance budgets remain open.
+
 See [decisions](decisions/README.md) and [non-negotiables](../memory/NON_NEGOTIABLES.md).

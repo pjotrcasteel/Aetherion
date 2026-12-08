@@ -1,6 +1,6 @@
 # Current state
 
-P00/P01 delivered. P02 accepted explicitly on 2026-12-07; P03 Identity & Branding accepted on 2026-12-08; P04 Architecture & Engine Design authorized. [Issue #151](https://github.com/pjotrcasteel/Aetherion/issues/151) records acceptance of the consolidated [product vision](../product/PRODUCT-VISION.md), audience, single-player Fire Tier I, exclusions and A01–A10. Previous verified main d1fa427cd06e002d1717a4a649e4b1f0e4db4b58 (PR #190, issue #189 closed). No gameplay scope expansion.
+P00/P01 delivered. P02 accepted explicitly on 2026-12-07; P03 Identity & Branding accepted on 2026-12-08; P04 Architecture & Engine Design authorized. [Issue #151](https://github.com/pjotrcasteel/Aetherion/issues/151) records acceptance of the consolidated [product vision](../product/PRODUCT-VISION.md), audience, single-player Fire Tier I, exclusions and A01–A10. Previous verified main 459dbc14ae60e39bd5ce244975061e5da7cfc596 (PR #192, issue #191 closed). No gameplay scope expansion.
 
 P03.1 approved: independent platform and game brands, with subtle 'Powered by Aetherion' endorsement. See [identity register](../identity/BRAND-BIBLE.md) and [issue #153](https://github.com/pjotrcasteel/Aetherion/issues/153). No ChatGPT Work delegation before completion and explicit approval of P10; P05 experiments handled jointly.
 
@@ -38,4 +38,6 @@ P04.3.1 accepted: Single Writer, Multiple Readers via explicit contracts, Shared
 
 P04.3.2 accepted: [state ownership matrix](../architecture/decisions/ADR-0010-state-ownership-matrix.md), [issue #191](https://github.com/pjotrcasteel/Aetherion/issues/191). Platform and game owners retain authoritative state; derived/read-only and presentation state do not compete with source authority. Persistence stores state without owning it. Exact field layouts, identity lifecycle and consistency remain open.
 
-Next authorized action: P04.3.3 Entity Lifecycle & Identity Management, followed by state lifecycle and consistency design, then P04.4 Kernel contracts. Record proposals separately; no final stack selection, scope expansion or production implementation before P10. Legacy P00 branch remains; CI and independent review not yet configured; documentation self-review only. No runtime tests applicable.
+P04.3.3 accepted: Entity Definition/Instance, capability composition, generic lifecycle and stable identity; gameplay death distinct from technical removal. Owner requires temporary corpse retention to be performance-scalable. [ADR-0011](../architecture/decisions/ADR-0011-entity-lifecycle-and-identity.md), [issue #193](https://github.com/pjotrcasteel/Aetherion/issues/193). Exact retention mechanisms, policy, budgets and recovery remain open.
+
+Next authorized action: P04.3.4 state lifetimes and read consistency, then P04.4 Kernel contracts. Record proposals separately; no final stack selection, scope expansion or production implementation before P10. Legacy P00 branch remains; CI and independent review not yet configured; documentation self-review only. No runtime tests applicable.
