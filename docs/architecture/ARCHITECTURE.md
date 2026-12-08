@@ -102,4 +102,6 @@ P04.8.5 approved: [ADR-0046](decisions/ADR-0046-bounded-state-retention-and-worl
 
 P04.8 persistence and recovery direction consolidated in ADR-0042 through ADR-0046. P04.8.4 remains accepted in principle; implementation and validation remain open. Next P04.9 measurement and validation design, not P05 authorization.
 
+P04.9.1 approved: [ADR-0047](decisions/ADR-0047-performance-observatory-and-validation-workloads.md). Built-in, low-overhead observability with per-engine/workload attribution, reproducible representative workloads and distinct evidence tiers. Exact instrumentation, device targets, numerical budgets and tooling remain open.
+
 See [decisions](decisions/README.md) and [non-negotiables](../memory/NON_NEGOTIABLES.md).
