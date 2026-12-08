@@ -38,4 +38,6 @@ P04.4.2 approved: [ADR-0015](decisions/ADR-0015-communication-contract-semantics
 
 P04.4.3 approved: [ADR-0016](decisions/ADR-0016-contract-registration-and-isolation.md) records explicit contract/capability registration, fail-fast startup validation, contract isolation, precomputed routing direction and automated architecture enforcement. Optional responsibilities and replacement implementations are valid only when required contracts remain satisfied. Exact project layout, registration technology and runtime lifecycle semantics remain open.
 
+P04.4.4 approved: [ADR-0017](decisions/ADR-0017-failure-handling-and-contract-evolution.md) records failure handling proportional to authoritative state impact, controlled expected outcomes, cleanup of incomplete initialization, safe stop for inconsistent simulation, preservation of valid saves and pragmatic contract evolution. P04.4 foundational Kernel and contract decisions consolidated. Exact failure/recovery, lifecycle, compatibility and scheduling protocols remain open.
+
 See [decisions](decisions/README.md) and [non-negotiables](../memory/NON_NEGOTIABLES.md).
