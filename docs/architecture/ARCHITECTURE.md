@@ -14,4 +14,6 @@ P04.2.2a approved: World Generation includes generic Material Placement & Distri
 
 P04.2.3 approved: four logical Intelligence & Interaction responsibilities — Perception, Intelligence, Navigation and Interaction. Perception observes, Intelligence decides, Navigation plans, Physics executes movement; game profiles configure behavior and capabilities. All coordination is Kernel-mediated. See [ADR-0005](decisions/ADR-0005-intelligence-interaction-boundaries.md). Exact algorithms and state contracts remain open.
 
+P04.2.4 approved: six logical Presentation responsibilities — Rendering, Lighting, Animation, VFX, Audio and UI. Simulation remains authoritative and headless-capable; presentation consumes outputs and submits intents through the Kernel. Presentation quality scaling must not alter gameplay or voxel scale. See [ADR-0006](decisions/ADR-0006-presentation-boundaries.md). Exact technologies, supported formats and performance budgets remain open.
+
 See [decisions](decisions/README.md) and [non-negotiables](../memory/NON_NEGOTIABLES.md).
