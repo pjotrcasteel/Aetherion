@@ -24,6 +24,14 @@ Aetherion is a reusable C# world-simulation and game platform, proven through Wy
 | Wyrm progression | Five independent tiers per school, increasingly powerful and challenging; exponential power direction, not fixed numerical multiplier. Legitimate victory unlocks next tier of same school; earlier tiers replayable. Wyrm-exclusive material origin preserved. Essence Absorption variants communicate part of rewards, full result screen confirms them. | V08.7–11, V08.13, V08.28–30, V08.39 |
 | Lifecycle | Pause/resume same Hunt and state, no rewind or reroll. Death or abandonment loses unbanked loot and temporary cards; earned XP/mastery and secured progression remain. Legitimate Wyrm defeat immediately secures remaining materials and earned Wyrm rewards independently of presentation. No duplicated payouts. | V08.10–12, V08.17, V08.23, V08.51 |
 
+
+
+### Owner refinement — one-way Hunt progression (2026-12-08)
+
+Accepted: freedom to explore and locally backtrack inside an area; every main progression route leads forward toward the next gate or required encounter. Once the player crosses a gate into the next area, the gate depowers for that Hunt and return to previous areas is forbidden. Required miniboss defeat remains a prerequisite for the final Wyrm, including under terrain destruction. Existing banking/card rules and reward integrity remain binding. Fire Tier I still has exactly one safe gate before Bell Warden and Ashfang; the chance-based Reliquary remains optional. Extend A05/A06/A07 with one-way transition, no progression bypass and restoration of the committed transition on recovery. No mandatory exploration of every optional route.
+
+Future higher tiers: owner suggests Tier V could have roughly 15–25 nodes in a web of choices, risk/reward and safe points. This is illustrative design intent, not a fixed count, duration, gate count, UI or implementation commitment. Higher-tier content remains outside the first playable. Concrete route semantics and graph architecture require approval. See [ADR-0027](../architecture/decisions/ADR-0027-one-way-hunt-progression-constraints.md) and [issue #225](https://github.com/pjotrcasteel/Aetherion/issues/225).
+
 ### First playable — Fire Tier I (approved scope, V08.50–52)
 
 A complete replayable Hunt, not an engine demo. Start on a forest path and gradually approach volcanic terrain. Preparation includes material-driven offensive magic and Flame Barrier bound to a configurable Blood Rune before the Hunt. When alive and below the threshold, the barrier activates automatically if available, absorbs damage until capacity or duration expires, and can reactivate after cooldown if the condition remains true. No manual override or retroactive rescue from fatal damage before activation.
