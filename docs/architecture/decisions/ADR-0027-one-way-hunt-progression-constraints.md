@@ -1,6 +1,6 @@
 # ADR-0027 — One-way Hunt progression constraints
 
-- Status: Accepted owner constraint (P04.6.5a), 2026-12-08. Concrete graph, landmark and validation architecture pending.
+- Status: Accepted owner constraint (P04.6.5a), 2026-12-08. Subsequent architectural direction accepted in [ADR-0028](ADR-0028-graph-based-world-generation.md); exact implementation remains open.
 - Owner approval: [issue #225](https://github.com/pjotrcasteel/Aetherion/issues/225).
 - Related: [ADR-0023](ADR-0023-layered-hybrid-world-generation.md), [ADR-0026](ADR-0026-geological-and-ecological-distribution.md), [product vision](../../product/PRODUCT-VISION.md).
 
@@ -12,7 +12,7 @@ Owner clarified ([issue #227](https://github.com/pjotrcasteel/Aetherion/issues/2
 
 ## Architectural constraints and proposed design
 
-WyrmForge owns Hunt progression rules, gate state and encounter prerequisites under existing ownership boundaries. Aetherion supplies generic mechanisms for spatial realization, connectivity constraints, validation and region lifecycle via Kernel contracts. A graph of logical progression separated from physical traversability is a candidate: local spatial connectivity may include cycles, while irreversible progression transitions move forward. No mandatory graph type, UI, node taxonomy or graph generator approved yet. Authored landmarks, procedural connections and bounded repair/rejection await explicit P04.6.5 approval.
+WyrmForge owns Hunt progression rules, gate state and encounter prerequisites under existing ownership boundaries. Aetherion supplies generic mechanisms for spatial realization, connectivity constraints, validation and region lifecycle via Kernel contracts. A graph of logical progression separated from physical traversability was subsequently accepted in ADR-0028, with authored landmarks, procedural connectivity and bounded validation/repair direction. Local spatial connectivity may include cycles while irreversible progression transitions move forward. No mandatory concrete graph type, UI, node taxonomy or generation algorithm selected.
 
 A retired region may be eligible for unloading when no required dependencies or outstanding authoritative work remain; gate crossing alone does not guarantee every resource can be released. Preserve committed state, rewards and recovery semantics; exact region retention, persistence, transition atomicity and gate recovery remain open. No game-specific rules in the platform.
 
@@ -20,4 +20,4 @@ A retired region may be eligible for unloading when no required dependencies or 
 
 Verify every reachable main progression choice has a valid forward continuation through required encounters, no unreachable mandatory landmarks or destructive bypass, no return across committed one-way transitions, local exploration where allowed, no duplicate banking/card rewards, and correct recovery on interruption. Validate both logical topology and actual voxel traversal. Future-tier illustrative topology is not an implemented acceptance fixture. Exact algorithms, bounded repair strategy, performance and mobile evidence remain open.
 
-Next: finish P04.6.5 topology/landmark/validation architecture. Documentation self-review only; no runtime validation or independent review. No production implementation or ChatGPT Work before P10.
+See ADR-0028 for the accepted topology/landmark/validation direction and remaining implementation questions. Documentation self-review only; no runtime validation or independent review. No production implementation or ChatGPT Work before P10.
