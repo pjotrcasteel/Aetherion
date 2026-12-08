@@ -1,6 +1,6 @@
 # Current state
 
-P00/P01 delivered. P02 accepted explicitly on 2026-12-07; P03 Identity & Branding accepted on 2026-12-08; P04 Architecture & Engine Design authorized. [Issue #151](https://github.com/pjotrcasteel/Aetherion/issues/151) records acceptance of the consolidated [product vision](../product/PRODUCT-VISION.md), audience, single-player Fire Tier I, exclusions and A01–A10. Previous verified main 612a8eebf78b3cf7f916909e8b9d0d768ae9804e (PR #230, issue #229 closed). No gameplay scope expansion.
+P00/P01 delivered. P02 accepted explicitly on 2026-12-07; P03 Identity & Branding accepted on 2026-12-08; P04 Architecture & Engine Design authorized. [Issue #151](https://github.com/pjotrcasteel/Aetherion/issues/151) records acceptance of the consolidated [product vision](../product/PRODUCT-VISION.md), audience, single-player Fire Tier I, exclusions and A01–A10. Previous verified main 14ec60c554df214efbf51b15039cf95026acc6db (PR #232, issue #231 closed). No gameplay scope expansion.
 
 P03.1 approved: independent platform and game brands, with subtle 'Powered by Aetherion' endorsement. See [identity register](../identity/BRAND-BIBLE.md) and [issue #153](https://github.com/pjotrcasteel/Aetherion/issues/153). No ChatGPT Work delegation before completion and explicit approval of P10; P05 experiments handled jointly.
 
@@ -76,4 +76,6 @@ P04.6.5 accepted: [ADR-0028](../architecture/decisions/ADR-0028-graph-based-worl
 
 P04.6.6 accepted: [ADR-0029](../architecture/decisions/ADR-0029-deterministic-world-generation.md), [issue #231](https://github.com/pjotrcasteel/Aetherion/issues/231). Hierarchical independent random streams, versioned initial generation and independence from chunk/job order; owner emphasizes easier, better and faster development. Reproducible defects and regression fixtures; seed-plus-changes/snapshots remain persistence candidates. Exact algorithms, platform equivalence, compatibility and budgets remain open.
 
-Next authorized action: P04.6.7 world streaming and region residency. Record proposals separately; no final stack selection, scope expansion or production implementation before P10. Legacy P00 branch remains; CI and independent review not yet configured; documentation self-review only. No runtime tests applicable.
+P04.6.7 accepted: [ADR-0030](../architecture/decisions/ADR-0030-seamless-adaptive-world-streaming.md), [issue #233](https://github.com/pjotrcasteel/Aetherion/issues/233). Adaptive dependency-aware streaming, predictive prefetch, independent workload activation and imperceptible streaming during normal play. Preserve required simulation, committed changes and safe region readiness; safe fallback under overload. Exact residency policies, budgets and protocols remain open.
+
+Next authorized action: P04.6.8 chunk boundaries and cross-region consistency. Record proposals separately; no final stack selection, scope expansion or production implementation before P10. Legacy P00 branch remains; CI and independent review not yet configured; documentation self-review only. No runtime tests applicable.

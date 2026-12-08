@@ -64,4 +64,6 @@ P04.6.5 approved: [ADR-0028](decisions/ADR-0028-graph-based-world-generation.md)
 
 P04.6.6 approved: [ADR-0029](decisions/ADR-0029-deterministic-world-generation.md) records versioned reproducible initial generation, hierarchical independent random streams and order-independent results. Reproducible defect fixtures support simpler, faster development. Seed-plus-changes and snapshots remain persistence candidates; exact algorithms, platform equivalence and compatibility policies remain open.
 
+P04.6.7 approved: [ADR-0030](decisions/ADR-0030-seamless-adaptive-world-streaming.md) records adaptive dependency-aware streaming, predictive prefetch and independent workload activation. Owner requires streaming to be imperceptible during normal play; prioritize readiness and continuity, preserve authoritative state and required simulation, and use safe fallback under overload. Exact residency policies, chunk dimensions, budgets and recovery protocols remain open.
+
 See [decisions](decisions/README.md) and [non-negotiables](../memory/NON_NEGOTIABLES.md).
