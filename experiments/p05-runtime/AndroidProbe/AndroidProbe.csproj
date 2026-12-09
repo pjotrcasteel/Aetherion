@@ -10,6 +10,9 @@
     <ApplicationDisplayVersion>0.1</ApplicationDisplayVersion>
     <SupportedOSPlatformVersion>24</SupportedOSPlatformVersion>
     <RuntimeIdentifiers>android-x64;android-arm64</RuntimeIdentifiers>
+    <!-- Android packages target the declared device ABIs, never the build host. -->
+    <UseCurrentRuntimeIdentifier>false</UseCurrentRuntimeIdentifier>
+    <UseDefaultPublishRuntimeIdentifier>false</UseDefaultPublishRuntimeIdentifier>
     <AndroidPackageFormats>apk</AndroidPackageFormats>
     <AndroidKeyStore>false</AndroidKeyStore>
   </PropertyGroup>

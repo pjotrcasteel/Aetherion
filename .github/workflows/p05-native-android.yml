@@ -41,6 +41,8 @@ jobs:
       - name: Build signed experimental APK
         run: |
           dotnet build AndroidProbe -t:InstallAndroidDependencies -f net10.0-android -p:AndroidSdkDirectory="$ANDROID_HOME" -p:JavaSdkDirectory="$JAVA_HOME" -p:AcceptAndroidSDKLicenses=true
+          dotnet msbuild AndroidProbe/AndroidProbe.csproj -p:Configuration=Release -getProperty:RuntimeIdentifier,RuntimeIdentifiers,PublishRuntimeIdentifier,UseCurrentRuntimeIdentifier,UseDefaultPublishRuntimeIdentifier,SelfContained,PublishTrimmed,PublishAot | tee evidence/android/runtime-properties.json
+          python -c 'import json; p=json.load(open("evidence/android/runtime-properties.json"))["Properties"]; assert set(p["RuntimeIdentifiers"].split(";")) == {"android-x64","android-arm64"}; assert p["RuntimeIdentifier"] in ("","android-x64","android-arm64"); assert p["PublishRuntimeIdentifier"] in ("","android-x64","android-arm64")'
           dotnet build AndroidProbe/AndroidProbe.csproj -c Release -f net10.0-android -t:SignAndroidPackage -p:AndroidSdkDirectory="$ANDROID_HOME" -p:JavaSdkDirectory="$JAVA_HOME" | tee evidence/android/package.log
           find AndroidProbe/bin -name '*-Signed.apk' -type f -exec sha256sum {} + | tee evidence/android/apk-sha256.txt
           test -s evidence/android/apk-sha256.txt
