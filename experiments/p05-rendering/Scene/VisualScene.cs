@@ -17,8 +17,6 @@ public sealed partial class VoxelScene
         int Pick(int[] colors, int x, int y, int z = 0) => colors[Noise(x,y,z) % (uint)colors.Length];
         int[] grass = [0x386C4B, 0x3E7953, 0x467F53, 0x4B875B, 0x39734E, 0x588C57];
         int[] path = [0x9E8657, 0xB49A67, 0xA89161, 0x8D7955, 0xC0A772];
-        int[] bark = [0x634435, 0x735139, 0x896142, 0x503E32];
-        int[] leaves = [0x23704F, 0x338C59, 0x3B9963, 0x3E8966, 0x5EAF67, 0x7FC578, 0x316C59];
         int[] stone = [0x758986, 0x8F9D91, 0x617675, 0xA5AB96, 0x556A69];
 
         for (var x = 0; x < size; x++)
@@ -46,35 +44,8 @@ public sealed partial class VoxelScene
             (21,68,24,8),(68,21,23,8),(53,92,21,8),(92,53,21,8),
             (101,122,18,6),(122,101,19,6)
         ];
-        foreach (var (cx,cy,height,radius) in trees)
-        {
-            for (var z=1; z<=height; z++)
-            {
-                var trunk = z < 5 ? 2 : 1;
-                for (var dx=-trunk; dx<=trunk; dx++)
-                for (var dy=-trunk; dy<=trunk; dy++)
-                {
-                    if (Math.Abs(dx)+Math.Abs(dy)>trunk+1) continue;
-                    occupied[new(cx+dx,cy+dy,z)] = Pick(bark,cx+dx,cy+dy,z);
-                }
-            }
-            // Irregular layered canopy composed of actual individual voxels.
-            for (var layer=0; layer<3; layer++)
-            {
-                var cr = radius - layer*2;
-                var cz = height - 3 + layer*3;
-                for (var dx=-cr;dx<=cr;dx++)
-                for (var dy=-cr;dy<=cr;dy++)
-                for (var dz=-3;dz<=3;dz++)
-                {
-                    var boundary = (dx*dx+dy*dy)/(float)(cr*cr) + dz*dz/12f;
-                    if (boundary > 1.04f || (boundary > .78f && Noise(cx+dx,cy+dy,cz+dz)%5==0)) continue;
-                    var color = Pick(leaves,cx+dx,cy+dy,cz+dz);
-                    if (dz>=2 && Noise(cx+dx,cy+dy,cz+dz)%3==0) color=0x8DBF71;
-                    occupied[new(cx+dx,cy+dy,cz+dz)] = color;
-                }
-            }
-        }
+        // Objects have explicit independent fixture descriptors, not baked tree canopy terrain voxels.
+        var entities = trees.Select((t,i) => new GroveObject(t.X,t.Y,i%2,2,t.H)).ToList();
 
         foreach (var (cx,cy,radius) in new (int,int,int)[] {(50,58,4),(73,83,3),(81,73,4),(44,35,3)})
         {
@@ -95,21 +66,10 @@ public sealed partial class VoxelScene
             if (keep && !(x>=88 && z>8))
                 occupied[new(x,y,z)] = Pick(stone,x,y,z);
         }
-        // Small mage: robe, belt, face, pointed hood and staff; all fixture occupancy.
-        for (var z=1;z<=8;z++)
-        {
-            var r=z<=2?2:z<=5?1:z<=7?1:0;
-            for (var dx=-r;dx<=r;dx++)
-            for (var dy=-r;dy<=r;dy++)
-            {
-                var color=z<=3?0x55417A:z==4?0xD2A85D:z==6?0xE2B98C:0x7964A8;
-                if(z==6 && dy<1) color=0x4F3B78;
-                occupied[new(64+dx,64+dy,z)] = color;
-            }
-        }
-        for(var z=1;z<=7;z++) occupied[new(67,64,z)] = 0x9F7947;
-        occupied[new(67,64,8)] = 0xE6B76A;
-        return new(size,occupied);
+        // Mage is a sprite-backed entity as well. Radius/height are illustrative physical descriptors;
+        // this isolated presentation experiment does not implement collision or felling.
+        entities.Add(new GroveObject(64,64,2,1,8));
+        return new(size,occupied,entities.ToArray());
     }
 
     public Camera VisualCamera(float width,float height)
@@ -130,7 +90,7 @@ public sealed partial class VoxelScene
         var watch=Stopwatch.StartNew();
         var original=Build(camera);
         var source=MemoryMarshal.Cast<byte,float>(original.Bytes.AsSpan());
-        var values=new float[faces.Length*48];
+        var values=new float[(faces.Length+objects.Length)*48];
         for(var i=0;i<faces.Length;i++)
         {
             var f=faces[i];
@@ -145,6 +105,7 @@ public sealed partial class VoxelScene
                 values[index+7]=v/4;
             }
         }
+        WriteSprites(camera,values.AsSpan(faces.Length*48));
         var bytes=MemoryMarshal.AsBytes(values.AsSpan()).ToArray();
         return new(bytes,faces.Length,cells.Count,digest,
             Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant(),watch.Elapsed.TotalMilliseconds);

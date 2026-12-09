@@ -17,3 +17,9 @@ One beautiful, inviting but mysterious forest clearing, not a complete Hunt. Por
 ## Scope gate
 
 Owner approved this bounded experiment. One issue/PR; actual screenshots and motion require separate simple owner visual review. P05.2c–e remain proposals; exact native device capabilities, long-running performance and final technology choices remain open. No production implementation or ChatGPT Work before P10. Documentation self-review only; no P05.2b rendering or performance results yet.
+
+## Owner visual correction (2026-12-09)
+
+2026-12-09 owner visual feedback: initial actual forest is a good technical start but full voxel trees/objects look too Minecraft-like. Restore hybrid representation: real fine-grained destructible terrain and applicable structures, separate sprite/model-backed objects (especially trees and mage) with independent gameplay identity and physical representation where required, optional cosmetic detail. Never use an AI-generated scene or edited screenshot as game-render evidence or substitute it for code. Owner visual review must use actual experiment output, plain and simple. Existing architecture ADR-0004/0006/0033/0034 remains binding; no physics implementation or final artwork approval implied.
+
+First actual all-voxel output passed technical tests but visual direction was not accepted. The revised isolated fixture must retain 1:1 terrain voxels and distinguish sprite-backed entities with illustrative physical descriptors from terrain occupancy. Test independent object representation, transparent nearest-sampled art, depth, camera, effects and a diagnostic sprite visibility toggle without mutating fixture state. No synthetic full-scene image substitutes. Review actual rendered output after CI.

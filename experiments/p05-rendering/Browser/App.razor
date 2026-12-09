@@ -39,6 +39,7 @@
             104, 68, 168, 255, 226, 185, 140, 255
         });
         await module.InvokeVoidAsync("setMaterialTexture", VoxelScene.MaterialTexture());
+        await module.InvokeVoidAsync("setSpriteTexture", VoxelScene.SpriteTexture());
         await Resize(size[0], size[1]);
     }
 
@@ -100,6 +101,7 @@
         await module!.InvokeVoidAsync("upload", geometry.Bytes, new
         {
             width, height, faceCount = geometry.FaceCount, voxelCount = geometry.VoxelCount,
+            spriteCount = visual ? scene.SpriteCount : 0,
             worldDigest = geometry.WorldDigest, geometryDigest = geometry.GeometryDigest,
             prepMs = geometry.PreparationMs, originX = camera.OriginX, originY = camera.OriginY,
             scale = camera.Scale, revision = ++revision, canonical, reverseFaces, visual, effects,

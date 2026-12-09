@@ -37,7 +37,7 @@ def summary(sample,enabled):
     assert all(math.isfinite(x) and x>=0 for x in intervals+sample["submission"])
     assert sample["endRevision"]==sample["metadata"]["revision"]
     assert sample["endUploads"]==sample["metadata"]["uploads"]
-    assert sample["drawCallsPerFrame"]==(2 if enabled else 1)
+    assert sample["drawCallsPerFrame"]==(3 if enabled else 2)
     return {"effects":enabled,"faces":sample["metadata"]["faceCount"],"frames":len(intervals),
             "p50":percentile(intervals,.5),"p95":percentile(intervals,.95),"p99":percentile(intervals,.99),
             "long":sum(x>33.333 for x in intervals),"submission_median":statistics.median(sample["submission"]),
@@ -72,8 +72,13 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
                 page.evaluate("window.probe.setScene(-1)")
                 page.evaluate("window.probe.setEffects(false)")
                 off=info(page)
-                assert off["voxelCount"]>128*128 and off["visual"] and len(off["fireFrames"])==8
+                assert 128*128<off["voxelCount"]<19000 and off["spriteCount"]==19 and off["visual"] and len(off["fireFrames"])==8
+                page.evaluate("window.probe.setSpritesVisible(false)")
+                terrain_only=capture(page,f"terrain-only-{w}")
+                same_world(off,info(page))
+                page.evaluate("window.probe.setSpritesVisible(true)")
                 dark=capture(page,f"forest-{w}-base")
+                assert ImageChops.difference(terrain_only,dark).getbbox() is not None, "sprite pass must render actual pixels"
                 capture(page,f"portrait-{w}-base",True)
                 page.evaluate("window.probe.setEffects(true)")
                 on=info(page)
@@ -107,7 +112,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
                 stable=info(page)
                 assert stable["geometryDigest"]==on["geometryDigest"]
                 tests.append({"viewport":[w,h],"dpr":dpr,"world":on["worldDigest"],"geometry":on["geometryDigest"],
-                              "faces":on["faceCount"],"voxels":on["voxelCount"],"material_probes":3,"motion_frames":8})
+                              "faces":on["faceCount"],"voxels":on["voxelCount"],"sprites":on["spriteCount"],"material_probes":3,"motion_frames":8})
                 if w==390:
                     capabilities=stable["capabilities"]
                     for repeat in range(3):

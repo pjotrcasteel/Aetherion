@@ -6,7 +6,7 @@ let stage, canvas, glCanvas, context, gl, program, buffer, viewportUniform, dotn
 let vertices, metadata, active = "canvas", resizeObserver, pointer, pending = Promise.resolve();
 let uploadMs = 0, uploads = 0, uploadBytes = 0, interopCalls = 0;
 let capabilities, texels, visualRenderer;
-let phase = 0;
+let phase = 0, spritesVisible = true;
 function shader(type, source) {
     const s = gl.createShader(type);
     gl.shaderSource(s, source);
@@ -103,6 +103,7 @@ export function start(reference) {
         textureProbe,
         setEffects: enabled => enqueue(() => dotnet.invokeMethodAsync("SetEffects", enabled)),
         setPhase,
+        setSpritesVisible: visible => { spritesVisible = !!visible; draw(); },
         bench
     };
     return dimensions();
@@ -112,9 +113,10 @@ export function upload(bytes, info) {
     // One typed byte-array transfer per camera/fixture change, no interop per face or frame.
     vertices = new Float32Array(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength));
     metadata = info;
-    if (vertices.length !== info.faceCount * (info.visual ? 48 : floatsPerFace)) throw Error("Malformed face batch");
+    if (vertices.length !== (info.faceCount + info.spriteCount) * (info.visual ? 48 : floatsPerFace)) throw Error("Malformed face batch");
     sizeBuffers();
     phase = 0;
+    spritesVisible = true;
     if (info.visual) {
         visualRenderer.upload(vertices);
         active = "webgl";
@@ -154,7 +156,7 @@ export function choose(name) {
 function draw() {
     if (!vertices) return;
     if (metadata.visual) {
-        visualRenderer.draw(metadata, phase);
+        visualRenderer.draw(metadata, phase, spritesVisible);
         return;
     }
     if (active === "canvas") {
@@ -179,6 +181,9 @@ function draw() {
 }
 export function setMaterialTexture(bytes) {
     visualRenderer.setTexture(bytes);
+}
+export function setSpriteTexture(bytes) {
+    visualRenderer.setSpriteTexture(bytes);
 }
 export function setEffects(enabled) {
     if (!metadata?.visual) throw Error("Visual scene only");
@@ -273,6 +278,6 @@ async function bench(name, warmupMs, durationMs) {
         requestAnimationFrame(frame);
     });
     return { backend: name, intervals, submission, warmupMs, durationMs, metadata: before,
-        drawCallsPerFrame: name === "webgl" ? (metadata.visual && metadata.effects && metadata.fireFrames.length ? 2 : 1) : metadata.faceCount, gpuMs: null,
+        drawCallsPerFrame: name === "webgl" ? (1 + (metadata.visual && metadata.spriteCount && spritesVisible ? 1 : 0) + (metadata.visual && metadata.effects && metadata.fireFrames.length ? 1 : 0)) : metadata.faceCount, gpuMs: null,
         endRevision: metadata.revision, endUploads: uploads, heap: performance.memory ? performance.memory.usedJSHeapSize : null };
 }
