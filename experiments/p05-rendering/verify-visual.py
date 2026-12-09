@@ -130,6 +130,38 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
                             samples.append(sample)
                             (evidence/f"frames-{repeat}-{enabled}.json").write_text(json.dumps(raw,indent=2))
                             print(json.dumps(sample),flush=True)
+                # Bounded mutation baseline: compare real rendered pixels, not only digests.
+                page.evaluate("window.probe.setScene(-3)")
+                page.evaluate("window.probe.setEffects(false)")
+                before=info(page)
+                before_image=capture(page,f"impact-{w}-before")
+                reference_removed=page.evaluate("window.probe.impact(false)")
+                reference=info(page)
+                reference_image=capture(page,f"impact-{w}-reference")
+                assert reference_removed>0 and before["voxelCount"]-reference["voxelCount"]==reference_removed
+                assert before["worldDigest"]!=reference["worldDigest"] and before["geometryDigest"]!=reference["geometryDigest"]
+                assert ImageChops.difference(before_image,reference_image).getbbox() is not None
+                page.evaluate("window.probe.setScene(-3)")
+                page.evaluate("window.probe.setEffects(false)")
+                reset=info(page)
+                assert reset["worldDigest"]==before["worldDigest"] and reset["geometryDigest"]==before["geometryDigest"]
+                local_removed=page.evaluate("window.probe.impact(true)")
+                local=info(page)
+                local_image=capture(page,f"impact-{w}-after")
+                assert local_removed==reference_removed and local["worldDigest"]==reference["worldDigest"]
+                assert local["geometryDigest"]==reference["geometryDigest"]
+                assert ImageChops.difference(reference_image,local_image).getbbox() is None
+                assert local["impact"]["candidateCells"]<reference["impact"]["candidateCells"]
+                assert page.evaluate("window.probe.impact(true)")==0
+                same_world(local,info(page))
+                page.evaluate("window.probe.setEffects(true)")
+                capture(page,f"impact-{w}-lit")
+                same_world(local,info(page))
+                tests[-1]["mutation"]={"removed":local_removed,"before_world":before["worldDigest"],
+                    "after_world":local["worldDigest"],"geometry":local["geometryDigest"],
+                    "reference":reference["impact"],"localized":local["impact"],
+                    "reference_full_upload_bytes":reference["uploadBytes"]-before["uploadBytes"],
+                    "localized_full_upload_bytes":local["uploadBytes"]-reset["uploadBytes"]}
                 ctx.close()
             assert not errors,errors
             report={"result":"pass","browser":browser.version,"environment":"desktop Chromium SwiftShader software, not physical hardware",

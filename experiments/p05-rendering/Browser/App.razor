@@ -2,7 +2,7 @@
 @implements IAsyncDisposable
 <div class="shell">
     <header>
-        <div class="eyebrow">AETHERION / P05.2b</div>
+        <div class="eyebrow">AETHERION / P05.2c</div>
         <h1>Isometric rendering probe</h1>
         <div class="controls">
             <button id="canvas-choice" disabled="@visual" @onclick='() => Backend("canvas")'>Canvas 2D</button>
@@ -11,6 +11,11 @@
             <button id="visual-choice" @onclick='() => SetScene(-1)'>Enchanted grove</button>
             <button id="effects-choice" disabled="@(!visual)" @onclick='() => SetEffects(!effects)'>@(effects ? "Light off" : "Light on")</button>
             <button id="cube-choice" @onclick='() => SetScene(0)'>Depth fixture</button>
+            <button id="damage-choice" @onclick='() => SetScene(-3)'>Damage lab</button>
+            @if (damage)
+            {
+                <button id="impact-choice" @onclick="ApplyDemoImpact">Impact</button>
+            }
         </div>
     </header>
     <div id="stage" data-ready="false"><canvas id="canvas2d"></canvas><canvas id="canvasgl" hidden></canvas></div>
@@ -25,6 +30,8 @@
     private float width, height;
     private bool canonical, reverseFaces, visual, effects;
     private int revision;
+    private bool damage;
+    private ImpactMetrics? lastImpact;
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
@@ -50,12 +57,31 @@
         visual = size < 0;
         canonical = size is 0 or -2;
         effects = visual && !canonical;
-        scene = canonical ? VoxelScene.Canonical() : visual ? VoxelScene.Clearing() : VoxelScene.Forest(size);
+        damage = size == -3;
+        lastImpact = null;
+        scene = canonical ? VoxelScene.Canonical() : damage ? VoxelScene.DamageFixture() : visual ? VoxelScene.Clearing() : VoxelScene.Forest(size);
         if (visual && !canonical)
         {
             await module!.InvokeVoidAsync("setGroundShade", scene.GroundShadeTexture(), scene.Size);
         }
         await Resize(width, height);
+    }
+
+    private async Task ApplyDemoImpact()
+    {
+        await Impact(true);
+    }
+
+    [JSInvokable]
+    public async Task<int> Impact(bool localized)
+    {
+        if (!damage) throw new InvalidOperationException("Damage fixture only");
+        var result = scene.ApplyDemoImpact(localized);
+        if (result.Metrics.Removed == 0) return 0;
+        scene = result.Scene;
+        lastImpact = result.Metrics;
+        await Upload();
+        return result.Metrics.Removed;
     }
 
     [JSInvokable]
@@ -110,7 +136,7 @@
             worldSize = scene.Size, depthRange = camera.DepthRange,
             worldDigest = geometry.WorldDigest, geometryDigest = geometry.GeometryDigest,
             prepMs = geometry.PreparationMs, originX = camera.OriginX, originY = camera.OriginY,
-            scale = camera.Scale, revision = ++revision, canonical, reverseFaces, visual, effects,
+            scale = camera.Scale, revision = ++revision, canonical, reverseFaces, visual, effects, damage, impact = lastImpact,
             fireFrames = visual && !canonical ? VoxelScene.FireFrames(camera) : Array.Empty<FireFrame>(),
             ambient = 0.91f, sunlight = 0.31f, fireLight = 0.67f
         });

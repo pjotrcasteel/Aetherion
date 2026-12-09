@@ -41,28 +41,12 @@ public sealed partial class VoxelScene
     public int FaceCount => faces.Length;
     public string WorldDigest => digest;
 
-    private VoxelScene(int size, Dictionary<Cell, int> occupied, GroveObject[]? objectDefinitions = null)
+    private VoxelScene(int size, Dictionary<Cell, int> occupied, GroveObject[]? objectDefinitions = null, IEnumerable<Face>? preparedFaces = null)
     {
         Size = size;
         cells = new(occupied);
         objects = objectDefinitions is null ? [] : (GroveObject[])objectDefinitions.Clone();
-        var visible = new List<Face>();
-        foreach (var (cell, color) in cells)
-        {
-            for (var axis = 0; axis < 3; axis++)
-            {
-                var neighbor = axis switch
-                {
-                    0 => cell with { X = cell.X + 1 },
-                    1 => cell with { Y = cell.Y + 1 },
-                    _ => cell with { Z = cell.Z + 1 }
-                };
-                if (!cells.ContainsKey(neighbor))
-                {
-                    visible.Add(new(cell, axis, Shade(color, axis)));
-                }
-            }
-        }
+        var visible = preparedFaces ?? cells.Keys.SelectMany(cell => ExtractFaces(cells, cell));
         faces = visible.OrderBy(f => f.Depth).ThenBy(f => f.Cell.X).ThenBy(f => f.Cell.Y)
             .ThenBy(f => f.Cell.Z).ThenBy(f => f.Axis).ToArray();
         // Stable ordered occupied cells, independent of camera or presentation.
@@ -74,6 +58,27 @@ public sealed partial class VoxelScene
             state = state.Concat(objects.SelectMany(o => new[] { o.X, o.Y, o.Kind, o.Radius, o.Height })).ToArray();
         }
         digest = Convert.ToHexString(SHA256.HashData(MemoryMarshal.AsBytes(state.AsSpan()))).ToLowerInvariant();
+    }
+
+    private static IEnumerable<Face> ExtractFaces(Dictionary<Cell,int> occupied, Cell cell)
+    {
+        if (!occupied.TryGetValue(cell,out var color))
+        {
+            yield break;
+        }
+        for (var axis=0;axis<3;axis++)
+        {
+            var neighbor=axis switch
+            {
+                0 => cell with { X=cell.X+1 },
+                1 => cell with { Y=cell.Y+1 },
+                _ => cell with { Z=cell.Z+1 }
+            };
+            if (!occupied.ContainsKey(neighbor))
+            {
+                yield return new Face(cell,axis,Shade(color,axis));
+            }
+        }
     }
 
     public static VoxelScene Canonical(bool overlap = true)
