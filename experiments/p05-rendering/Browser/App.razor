@@ -30,7 +30,7 @@
     private float width, height;
     private bool canonical, reverseFaces, visual, effects;
     private int revision;
-    private bool damage, impactFocus;
+    private bool damage, impactFocus, culling;
     private ImpactMetrics? lastImpact;
     private Geometry? previousDamageGeometry;
     private int damageCapacityBytes;
@@ -61,6 +61,7 @@
         effects = visual && !canonical;
         damage = size == -3;
         impactFocus = false;
+        culling = false;
         lastImpact = null;
         previousDamageGeometry = null;
         damageCapacityBytes = 0;
@@ -87,6 +88,14 @@
         lastImpact = result.Metrics;
         await Upload(localized);
         return result.Metrics.Removed;
+    }
+
+    [JSInvokable]
+    public async Task SetCulling(bool enabled)
+    {
+        if (!damage) throw new InvalidOperationException("Damage fixture only");
+        culling = enabled;
+        await Upload();
     }
 
     [JSInvokable]
@@ -140,7 +149,8 @@
 
     private async Task Upload(bool allowPatch = false)
     {
-        var geometry = visual ? scene.BuildVisual(camera) : scene.Build(camera, reverseFaces);
+        var culled = damage && culling ? scene.BuildCulledVisual(camera,width,height) : null;
+        var geometry = culled?.Geometry ?? (visual ? scene.BuildVisual(camera) : scene.Build(camera, reverseFaces));
         var previous = previousDamageGeometry;
         var canPatch = damage && allowPatch && previous is not null && geometry.Bytes.Length <= damageCapacityBytes;
         var capacity = canPatch ? damageCapacityBytes : damage ? GeometryPatch.ReserveCapacity(geometry.Bytes.Length) : geometry.Bytes.Length;
@@ -149,7 +159,7 @@
             width, height, faceCount = geometry.FaceCount, voxelCount = geometry.VoxelCount, bufferCapacityBytes = capacity,
             spriteCount = visual ? scene.SpriteCount : 0,
             treeCount = visual ? scene.TreeCount : 0, vegetationCount = visual ? scene.VegetationCount : 0,
-            worldSize = scene.Size, depthRange = camera.DepthRange,
+            worldSize = scene.Size, depthRange = camera.DepthRange, culling, cullingMetrics = culled?.Metrics, totalFaceCount = scene.FaceCount,
             worldDigest = geometry.WorldDigest, geometryDigest = geometry.GeometryDigest,
             prepMs = geometry.PreparationMs, originX = camera.OriginX, originY = camera.OriginY,
             scale = camera.Scale, revision = ++revision, canonical, reverseFaces, visual, effects, damage, impactFocus, elevatedVoxelCount = damage ? scene.ElevatedVoxelCount : 0, impact = lastImpact,

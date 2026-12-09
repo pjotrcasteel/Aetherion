@@ -198,6 +198,59 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
                 page.evaluate("window.probe.setEffects(true)")
                 capture(page,f"impact-{w}-close-lit")
                 same_world(close_after,info(page))
+                # Compare the same committed scene and camera with culling disabled/enabled.
+                # All sprites remain in the batch; terrain remains one draw.
+                culling_results=[]
+                for focused in [False,True]:
+                    page.evaluate("window.probe.setCulling(false)")
+                    page.evaluate("(f)=>window.probe.focusImpact(f)",focused)
+                    for enabled in [False,True]:
+                        page.evaluate("(e)=>window.probe.setEffects(e)",enabled)
+                        page.evaluate("window.probe.setCulling(false)")
+                        full=info(page)
+                        full_img=capture(page,f"culling-{w}-{focused}-{enabled}-full")
+                        page.evaluate("window.probe.setCulling(true)")
+                        reduced=info(page)
+                        reduced_img=capture(page,f"culling-{w}-{focused}-{enabled}-reduced")
+                        assert full["worldDigest"]==reduced["worldDigest"]
+                        assert full["voxelCount"]==reduced["voxelCount"] and full["spriteCount"]==reduced["spriteCount"]
+                        assert 0<reduced["faceCount"]<full["faceCount"]
+                        assert reduced["cullingMetrics"]["submittedFaces"]==reduced["faceCount"]
+                        assert reduced["cullingMetrics"]["totalFaces"]==full["faceCount"]
+                        assert ImageChops.difference(full_img,reduced_img).getbbox() is None
+                        culling_results.append({"focused":focused,"effects":enabled,"full_faces":full["faceCount"],
+                            "submitted_faces":reduced["faceCount"],"full_prep_ms":full["prepMs"],"culled_prep_ms":reduced["prepMs"],
+                            "metrics":reduced["cullingMetrics"],"culled_upload_bytes":reduced["uploadBytes"]-full["uploadBytes"]})
+                # Pan near a region boundary and verify again at exactly the same camera.
+                page.evaluate("window.probe.setEffects(false)")
+                stage=page.locator("#stage").bounding_box()
+                page.mouse.move(stage["x"]+stage["width"]/2,stage["y"]+stage["height"]/2)
+                page.mouse.down()
+                page.mouse.move(stage["x"]+stage["width"]/2+37,stage["y"]+stage["height"]/2-21)
+                page.mouse.up()
+                page.wait_for_function("(r)=>window.probe.info().revision>r",arg=reduced["revision"])
+                panned=info(page)
+                panned_img=capture(page,f"culling-{w}-panned-reduced")
+                page.evaluate("window.probe.setCulling(false)")
+                panned_full=info(page)
+                assert panned["originX"]==panned_full["originX"] and panned["originY"]==panned_full["originY"]
+                assert panned["worldDigest"]==panned_full["worldDigest"]
+                assert ImageChops.difference(panned_img,capture(page,f"culling-{w}-panned-full")).getbbox() is None
+                # Combined mutation path from an already culled baseline.
+                page.evaluate("window.probe.setScene(-3)")
+                page.evaluate("window.probe.setEffects(false)")
+                page.evaluate("window.probe.setCulling(true)")
+                combined_before=info(page)
+                assert page.evaluate("window.probe.impact(true)")==local_removed
+                combined=info(page)
+                assert combined["worldDigest"]==local["worldDigest"]
+                assert combined["faceCount"]<local["faceCount"] and combined["culling"]
+                combined_img=capture(page,f"culling-{w}-combined-impact")
+                assert ImageChops.difference(combined_img,local_image).getbbox() is None
+                tests[-1]["culling"]=culling_results
+                tests[-1]["combined"]={"before_faces":combined_before["faceCount"],"after_faces":combined["faceCount"],
+                    "mode":combined["lastUploadMode"],"transferred_bytes":combined["uploadBytes"]-combined_before["uploadBytes"]}
+                print(json.dumps({"viewport":w,"culling":culling_results,"combined":tests[-1]["combined"]}),flush=True)
                 ctx.close()
             assert not errors,errors
             report={"result":"pass","browser":browser.version,"environment":"desktop Chromium SwiftShader software, not physical hardware",

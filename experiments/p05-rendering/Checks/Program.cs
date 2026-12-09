@@ -138,4 +138,17 @@ Require(patch.NewLength>patch.OldLength && patch.NewLength<=reservedCapacity, "d
 Require(reservedCapacity-patch.OldLength>0 && reservedCapacity-patch.OldLength<=1024*1024, "buffer headroom stays bounded");
 Require(GeometryPatch.ReserveCapacity(0)==1024*1024, "empty visual batch has bounded growth capacity");
 Console.WriteLine("PATCH " + JsonSerializer.Serialize(new { patch.OldLength,patch.NewLength,patch.PrefixBytes,patch.SuffixBytes,Changed=patch.Changed.Length,ReservedCapacity=reservedCapacity }));
+var culled=localImpact.Scene.BuildCulledVisual(damageView,390,740);
+Require(culled.Geometry.WorldDigest==localGeometry.WorldDigest && culled.Geometry.VoxelCount==localGeometry.VoxelCount, "culling preserves authoritative snapshot");
+Require(culled.Geometry.FaceCount<localGeometry.FaceCount && culled.Metrics.VisibleRegions<culled.Metrics.TotalRegions, "offscreen terrain regions omitted");
+Require(culled.Geometry.Bytes.Length==(culled.Geometry.FaceCount+localImpact.Scene.SpriteCount)*GeometryPatch.RecordBytes, "culled batch retains all sprites");
+var closeCamera=localImpact.Scene.ImpactCamera(390,740);
+var closeCulled=localImpact.Scene.BuildCulledVisual(closeCamera,390,740);
+Require(closeCulled.Geometry.FaceCount<culled.Geometry.FaceCount, "close-up culls additional terrain");
+Require(closeCulled.Geometry.GeometryDigest==localImpact.Scene.BuildCulledVisual(closeCamera,390,740).Geometry.GeometryDigest, "culling deterministic");
+var farCulled=localImpact.Scene.BuildCulledVisual(closeCamera.Pan(100000,100000),390,740);
+Require(farCulled.Geometry.FaceCount==0 && farCulled.Geometry.WorldDigest==localGeometry.WorldDigest, "fully offscreen terrain omitted without world changes");
+var fullView=localImpact.Scene.Fit(390,740,false);
+Require(localImpact.Scene.BuildCulledVisual(fullView,390,740).Geometry.Bytes.SequenceEqual(localImpact.Scene.BuildVisual(fullView).Bytes), "all-visible culling retains exact original bytes");
+Console.WriteLine("CULLING " + JsonSerializer.Serialize(new { Overview=culled.Metrics,CloseUp=closeCulled.Metrics }));
 Console.WriteLine("PASS ALL");

@@ -99,6 +99,7 @@ export function start(reference) {
         setScene: size => enqueue(() => dotnet.invokeMethodAsync("SetScene", size)),
         impact: localized => enqueue(() => dotnet.invokeMethodAsync("Impact", localized)),
         focusImpact: focused => enqueue(() => dotnet.invokeMethodAsync("FocusImpact", focused)),
+        setCulling: enabled => enqueue(() => dotnet.invokeMethodAsync("SetCulling", enabled)),
         choose,
         info: () => ({ ...metadata, active, dpr: devicePixelRatio, bufferWidth: canvas.width, bufferHeight: canvas.height,
             uploadMs, uploads, uploadBytes, interopCalls, capabilities, phase, spriteAtlasInfo, lastUploadMode, lastPatch }),

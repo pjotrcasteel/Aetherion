@@ -205,15 +205,17 @@ public sealed partial class VoxelScene
         return tones.SelectMany(v=>new byte[]{v,v,v,255}).ToArray();
     }
 
-    public Geometry BuildVisual(Camera camera)
+    public Geometry BuildVisual(Camera camera) => BuildVisualFaces(camera,faces);
+
+    private Geometry BuildVisualFaces(Camera camera, Face[] selected)
     {
         var watch=Stopwatch.StartNew();
-        var original=Build(camera);
+        var original=BuildFaces(camera,selected);
         var source=MemoryMarshal.Cast<byte,float>(original.Bytes.AsSpan());
-        var values=new float[(faces.Length+objects.Length)*48];
-        for(var i=0;i<faces.Length;i++)
+        var values=new float[(selected.Length+objects.Length)*48];
+        for(var i=0;i<selected.Length;i++)
         {
-            var f=faces[i];
+            var f=selected[i];
             var (x,y,z)=f.Cell;
             var u=((x+z+f.Axis)&3)+.5f;
             var v=((y+z)&3)+.5f;
@@ -231,9 +233,9 @@ public sealed partial class VoxelScene
                 values[index+7]=v/4;
             }
         }
-        WriteSprites(camera,values.AsSpan(faces.Length*48));
+        WriteSprites(camera,values.AsSpan(selected.Length*48));
         var bytes=MemoryMarshal.AsBytes(values.AsSpan()).ToArray();
-        return new(bytes,faces.Length,cells.Count,digest,
+        return new(bytes,selected.Length,cells.Count,digest,
             Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant(),watch.Elapsed.TotalMilliseconds);
     }
 
