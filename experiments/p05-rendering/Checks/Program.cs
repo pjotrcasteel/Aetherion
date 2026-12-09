@@ -58,6 +58,15 @@ Require(clearing.Size == 224 && clearing.VoxelCount > 224 * 224, "larger visual 
 Require(clearing.TreeCount == 18 && clearing.VegetationCount > 50 &&
     clearing.SpriteCount == clearing.TreeCount + clearing.VegetationCount + 1, "trees, vegetation and mage represented separately");
 Require(clearing.VoxelCount < 55000, "tree canopies, vegetation and mage are not terrain voxels");
+Require(clearing.DecorationStoneOverlapCount() == 0, "all vegetation clears stone footprints and projected silhouettes");
+var bush = VoxelScene.TreeRegions()[6];
+Require(!VoxelScene.DecorationClearsStone(20,20,bush,[new Cell(20,20,1)]), "decoration directly on stone rejected");
+Require(!VoxelScene.DecorationClearsStone(20,20,bush,[new Cell(10,10,1)]), "projected stone overlap rejected even beyond footprint clearance");
+Require(VoxelScene.DecorationClearsStone(20,20,bush,[new Cell(50,50,1),new Cell(20,20,0)]), "clear ground and distant stone permit decoration");
+var trailSamples = Enumerable.Range(0,200).Select(i=>VoxelScene.TrailGrassCoverage(4.5,5.4,i,.5,1)).ToArray();
+Require(trailSamples.Min()==0 && trailSamples.Max()>.8, "coherent grass intrusions break the nominal trail edge");
+Require(Enumerable.Range(0,200).All(i=>VoxelScene.TrailGrassCoverage(1.8,5.4,i,.5,1)==0), "trail core remains dirt");
+Require(Enumerable.Range(0,200).All(i=>VoxelScene.TrailGrassCoverage(10,5.4,i,.5,-1)==1), "outer forest remains grass");
 var shade = clearing.GroundShadeTexture();
 Require(shade.Length == clearing.Size*clearing.Size && shade.Min() < 200 && shade.Max() == 255, "optional ground shade includes lit and shaded texels");
 Require(shade.SequenceEqual(clearing.GroundShadeTexture()), "deterministic presentation shade");

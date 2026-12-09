@@ -23,3 +23,7 @@ The grove uses six nearest-resampled live tree crops from the V2 tree atlas (see
 ## Composition polish
 
 Smaller understory crops, coherent per-voxel grass/dirt blending with sparse grain, clustered planting and less symmetric tree positions. Optional ground shade now includes a contact component and reconstructs terrain sample position from projected depth; slight world-anchored haze remains cosmetic, not volumetric simulation. Same voxel resolution, sprite batch and optional effects boundary. No physical-device claim.
+
+## Final path and placement refinement
+
+Decorative sprites are selected after all elevated stone occupancy is available. The fixture rejects both size-aware footprint proximity and conservative projected artwork bounds intersecting stone, with existing tree clearance and mage clearance. Trail colors use deterministic coherent grass intrusions and a narrow edge transition while preserving the dirt core. This changes neither voxel occupancy resolution nor rendering passes. Headless checks cover overlap rejection, valid placement and edge/core/outer grass coverage. Actual portrait evidence still requires visual review.

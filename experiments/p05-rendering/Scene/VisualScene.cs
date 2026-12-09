@@ -22,11 +22,6 @@ public sealed partial class VoxelScene
             int Channel(int shift) => (int)Math.Round((a >> shift & 255) * (1-amount) + (b >> shift & 255)*amount);
             return Channel(16)<<16 | Channel(8)<<8 | Channel(0);
         }
-        static double Smooth(double t)
-        {
-            t = Math.Clamp(t,0,1);
-            return t*t*(3-2*t);
-        }
         static double Field(int x,int y) => .5 + .23*Math.Sin(x*.063+y*.032) +
             .16*Math.Cos(y*.091-x*.049) + .09*Math.Sin(x*.21+y*.17);
         static uint Scatter(int x,int y)
@@ -46,7 +41,8 @@ public sealed partial class VoxelScene
         for (var y = 0; y < size; y++)
         {
             var along = (x + y) * 4.0 / 7;
-            var distance = Math.Abs((x - y) * 4.0 / 7 - 5 * Math.Sin(along * 0.052) - 2 * Math.Sin(along * 0.12));
+            var offset = (x - y) * 4.0 / 7 - 5 * Math.Sin(along * 0.052) - 2 * Math.Sin(along * 0.12);
+            var distance = Math.Abs(offset);
             var pathWidth = 5.4 + 1.6 * Math.Sin(along * 0.035);
             var field = Field(x,y);
             var random = Scatter(x,y);
@@ -55,9 +51,9 @@ public sealed partial class VoxelScene
             grass = Blend(grass,grain < .5 ? 0x304F37 : 0x83A65C,.10);
             var dirt = Blend(0x92764C,0xB29A69,field);
             dirt = Blend(dirt,grain < .5 ? 0x796343 : 0xC4AB7C,.12);
-            // Smooth, irregular transition sampled per actual unit voxel. No coarser terrain grid.
-            var boundary = distance-pathWidth + (grain-.5)*.8;
-            occupied[new(x,y,0)] = Blend(dirt,grass,Smooth((boundary+1.1)/3.2));
+            // Let coherent fingers of grass reclaim the trail edge, preserving its readable center.
+            var coverage = TrailGrassCoverage(distance,pathWidth,along,grain,Math.Sign(offset));
+            occupied[new(x,y,0)] = Blend(dirt,grass,coverage);
             // Clustered understory: density follows a coherent field, with small gaps and clear path.
             if (distance > pathWidth + 3 && x > 8 && y > 8 && x < size - 8 && y < size - 8 &&
                 random % 1000 < (field > .57 ? 9 : 2))
@@ -78,8 +74,6 @@ public sealed partial class VoxelScene
         ];
         // Objects have explicit independent fixture descriptors, not baked tree canopy terrain voxels.
         var entities = trees.Select((t,i) => new GroveObject(At(t.X),At(t.Y),(i*5+i/3)%TreeVariantCount,3,At(t.H))).ToList();
-        var understory = vegetation.Where(v => entities.All(t => Math.Abs(t.X-v.X)+Math.Abs(t.Y-v.Y)>5)).ToArray();
-        entities.AddRange(understory);
 
         foreach (var (oldX,oldY,oldRadius) in new (int,int,int)[] {(50,58,4),(73,83,3),(81,73,4),(44,35,3)})
         {
@@ -101,10 +95,74 @@ public sealed partial class VoxelScene
             if (keep && !(x>=At(88) && z>At(8)))
                 occupied[new(x,y,z)] = Pick(stone,x,y,z);
         }
+        // Decide decoration placement only after all elevated stone voxels have been committed.
+        // Check both physical footprint clearance and the fixed isometric projected artwork bounds.
+        var elevatedStone = occupied.Keys.Where(cell => cell.Z > 0).ToArray();
+        var regions = TreeRegions();
+        var understory = vegetation.Where(v =>
+            entities.All(t => Math.Abs(t.X-v.X)+Math.Abs(t.Y-v.Y)>5) &&
+            Math.Abs(v.X-At(64))+Math.Abs(v.Y-At(64))>12 &&
+            DecorationClearsStone(v.X,v.Y,regions[v.Kind],elevatedStone)).ToArray();
+        entities.AddRange(understory);
         // Mage is a sprite-backed entity as well. Radius/height are illustrative physical descriptors;
         // this isolated presentation experiment does not implement collision or felling.
         entities.Add(new GroveObject(At(64),At(64),MageKind,1,8));
         return new(size,occupied,entities.ToArray());
+    }
+
+    // A coherent, asymmetric edge field rather than a uniform smooth fade or square patches.
+    public static double TrailGrassCoverage(double distance,double pathWidth,double along,double grain,int side)
+    {
+        if (distance <= 1.8)
+        {
+            return 0;
+        }
+        var intrusion = .45 + .85*Math.Sin(along*.33+side*1.6) +
+            .60*Math.Sin(along*.75+side*.9) + .35*Math.Sin(along*1.37);
+        var boundary = distance-pathWidth+intrusion+(grain-.5)*.9;
+        var t = Math.Clamp((boundary+.35)/1.15,0,1);
+        return t*t*(3-2*t);
+    }
+
+    // Conservative fixture-only rule: avoid even visible silhouette intersections with stone.
+    // The projected coordinates are in common artwork pixels, independent of camera pan/zoom.
+    // This is a placement rule, not a production collider or general occlusion solution.
+    public static bool DecorationClearsStone(int x,int y,SpriteRegion sprite,IReadOnlyList<Cell> stone)
+    {
+        var radius = (sprite.Width+1)/2+2;
+        var rootX = x-y;
+        var rootY = (x+y)*.5f-.5f;
+        var left = rootX-sprite.AnchorX;
+        var right = left+sprite.Width;
+        var top = rootY-sprite.AnchorY;
+        var bottom = top+sprite.Height;
+        foreach (var cell in stone)
+        {
+            if (cell.Z <= 0)
+            {
+                continue;
+            }
+            if (Math.Abs(cell.X-x)<=radius && Math.Abs(cell.Y-y)<=radius)
+            {
+                return false;
+            }
+            var sx = cell.X-cell.Y;
+            var sy = (cell.X+cell.Y)*.5f-cell.Z;
+            // Each occupied unit voxel projects within this conservative two-pixel box.
+            if (left<=sx+1.5f && right>=sx-1.5f && top<=sy+1.5f && bottom>=sy-1.5f)
+            {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public int DecorationStoneOverlapCount()
+    {
+        var stone = cells.Keys.Where(cell => cell.Z > 0).ToArray();
+        var regions = TreeRegions();
+        return objects.Count(o => o.Kind>=TreeVariantCount && o.Kind<MageKind &&
+            !DecorationClearsStone(o.X,o.Y,regions[o.Kind],stone));
     }
 
     public Camera VisualCamera(float width,float height)
