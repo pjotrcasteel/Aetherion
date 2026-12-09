@@ -38,8 +38,8 @@ def main():
     assert "IOSSIMULATOR" in platform.upper(), platform
     runtimes = json.loads(sim("list", "runtimes", "-j", log="runtimes.json"))["runtimes"]
     compatible = [r for r in runtimes if r.get("isAvailable") and
-                  r["identifier"].startswith("com.apple.CoreSimulator.SimRuntime.iOS-26-5")]
-    assert compatible, "Xcode 26.6-compatible iOS 26.5 simulator runtime missing"
+                  r["identifier"] == "com.apple.CoreSimulator.SimRuntime.iOS-27-2"]
+    assert compatible, "Xcode 27.2-compatible iOS 27.2 simulator runtime missing"
     runtime = sorted(compatible, key=lambda x: x["identifier"])[-1]
     devices = json.loads(sim("list", "devicetypes", "-j", log="devicetypes.json"))["devicetypes"]
     device_type = next((d for d in devices if d["identifier"] ==
