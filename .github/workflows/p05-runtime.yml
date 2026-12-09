@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'experiments/p05-runtime/**'
+      - 'experiments/p05-rendering/**'
+      - '.github/workflows/p05-rendering.yml'
       - '.github/workflows/p05-runtime.yml'
   workflow_dispatch:
 permissions:

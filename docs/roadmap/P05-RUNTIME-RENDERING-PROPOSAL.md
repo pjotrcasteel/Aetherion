@@ -1,6 +1,6 @@
 # P05.1 runtime assessment and P05.2 rendering proposal
 
-Status: PROPOSED — owner review required, 2026-12-09. [Issue #287](https://github.com/pjotrcasteel/Aetherion/issues/287). P05 remains active; no final stack, new product scope, production implementation or ChatGPT Work before P10. All native and browser evidence below concerns a small synthetic integer-state workload, not WyrmForge gameplay.
+Status: provisional experimental runtime direction and P05.2a approved by owner 2026-12-09 ([issue #289](https://github.com/pjotrcasteel/Aetherion/issues/289)); P05.2b–e remain proposals. [Issue #287](https://github.com/pjotrcasteel/Aetherion/issues/287). P05 remains active; no final stack, new product scope, production implementation or ChatGPT Work before P10. All native and browser evidence below concerns a small synthetic integer-state workload, not WyrmForge gameplay.
 
 ## Runtime evidence and recommended experimental foundation
 
@@ -46,4 +46,4 @@ Sequence can be shortened or adjusted with evidence and owner approval. Do not b
 
 ## Owner review gate
 
-Approve the provisional experimental runtime direction and P05.2a scope before writing rendering code. Approval is not final stack selection, physical mobile acceptance, public deployment or P05 exit. P05.2b–e remain proposals. No production implementation or Work before P10. Documentation self-review only; no renderer benchmarks executed.
+Owner approved the provisional experimental runtime direction and P05.2a scope on 2026-12-09. Execute that isolated experiment; subsequent slices remain proposals. Approval is not final stack selection, physical mobile acceptance, public deployment or P05 exit. P05.2b–e remain proposals. No production implementation or Work before P10. Documentation self-review only; no renderer benchmarks executed.

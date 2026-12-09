@@ -1,0 +1,54 @@
+using Aetherion.Experiments.Rendering;
+using System.Runtime.InteropServices;
+using System.Text.Json;
+
+static void Require(bool condition, string description)
+{
+    if (!condition)
+    {
+        throw new InvalidOperationException(description);
+    }
+    Console.WriteLine("PASS " + description);
+}
+
+var cube = VoxelScene.Canonical(false);
+var overlap = VoxelScene.Canonical();
+Require(cube.VoxelCount == 1 && cube.FaceCount == 3, "one cube: three camera-facing exposed faces");
+Require(VoxelScene.Adjacent().FaceCount == 5, "adjacent cells: hidden shared face omitted");
+Require(overlap.VoxelCount == 2 && overlap.FaceCount == 6, "occlusion fixture preserves both occupied cells");
+var camera = overlap.Fit(390, 740, true);
+var near = camera.Project(1, 1, 1);
+var far = camera.Project(0, 0, 0);
+Require(near.X == far.X && near.Y == far.Y && near.Depth < far.Depth, "coincident projection has distinct depth");
+var target = camera.Project(4, 7, 0);
+var intent = camera.Ground(target.X, target.Y);
+Require(intent.X == 4 && intent.Y == 7, "ground inverse mapping");
+var moved = camera.Pan(12, -9).Project(4, 7, 0);
+Require(moved.X == target.X + 12 && moved.Y == target.Y - 9, "camera pan changes presentation only");
+var original = overlap.Build(camera);
+Require(original.Bytes.Length == 6 * 6 * 6 * sizeof(float), "packed geometry length");
+Require(original.GeometryDigest == overlap.Build(camera).GeometryDigest, "deterministic geometry");
+var reversed = overlap.Build(camera, reverseFaces: true);
+Require(reversed.WorldDigest == original.WorldDigest && reversed.GeometryDigest != original.GeometryDigest, "reverse submission preserves world");
+for (var index = 0; index < original.FaceCount; index++)
+{
+    Require(original.Bytes.AsSpan(index * 144, 144).SequenceEqual(
+        reversed.Bytes.AsSpan((original.FaceCount - 1 - index) * 144, 144)), $"identical reversed face {index}");
+}
+var shifted = overlap.Build(camera.Pan(12, -9));
+Require(shifted.WorldDigest == original.WorldDigest && shifted.GeometryDigest != original.GeometryDigest, "immutable world during camera movement");
+var values = MemoryMarshal.Cast<byte, float>(original.Bytes.AsSpan());
+Require(values.ToArray().All(float.IsFinite), "finite vertex attributes");
+Require(values[3] == 171 && values[4] == 131 && values[5] == 64, "far face material shade");
+var reports = new List<object>();
+foreach (var size in new[] { 32, 100, 224 })
+{
+    var scene = VoxelScene.Forest(size);
+    var geometry = scene.Build(scene.Fit(390, 740, false));
+    Require(scene.VoxelCount >= size * size && geometry.FaceCount >= size * size, $"occupied floor and faces: {size}");
+    Require(geometry.Bytes.Length == geometry.FaceCount * 144, $"packed face count: {size}");
+    Require(scene.WorldDigest == VoxelScene.Forest(size).WorldDigest, $"reproducible world: {size}");
+    reports.Add(new { size, geometry.FaceCount, geometry.VoxelCount, geometry.WorldDigest, geometry.GeometryDigest, geometry.PreparationMs });
+}
+Console.WriteLine("REPORT " + JsonSerializer.Serialize(reports));
+Console.WriteLine("PASS ALL");
