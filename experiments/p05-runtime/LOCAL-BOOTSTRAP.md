@@ -1,6 +1,6 @@
 # P05.1b — Assistant-side offline bootstrap
 
-Status: active experiment, [issue #279](https://github.com/pjotrcasteel/Aetherion/issues/279). No final stack choice or production use.
+Status: accepted split execution model, [issue #279](https://github.com/pjotrcasteel/Aetherion/issues/279). No final stack choice or production use.
 
 Local preflight: Debian 13 Linux x64, system Chromium and Python Playwright present; SDK absent, DNS cannot resolve Microsoft SDK host. GitHub evidence ZIP successfully retrieved and inspected in local container. The export workflow retrieves the pinned official SDK from Microsoft release metadata and validates the SHA-512, restores only the isolated experiment dependency cache from the public NuGet source, exports checked-in experiment source and published static preview. No credentials, full home directories or unrelated repositories included. SDK/cache transfer uses 48 MiB parts for connector transfer and a SHA-256 manifest. The source and preview artifact is separate so browser execution can be verified even if SDK transfer is blocked.
 
@@ -9,3 +9,7 @@ Download the exact run artifacts using the connected GitHub artifact action, mat
 Success requires actual local SDK, source restore/build, and browser validation. Export success or browser-only execution is partial evidence. Document blockers honestly and retain exact artifact/run references in PR. No production code, public deployment or ChatGPT Work before P10.
 
 Export run [48231090980](https://github.com/pjotrcasteel/Aetherion/actions/runs/48231090980): official SDK 10.0.404 verified (243138887 bytes), isolated restore/build and browser publish succeeded; source archive failed because the Git pathspec was relative to the experiment directory. Corrected to repository-root invocation. Local Chromium can launch, but navigation to a local static HTTP preflight returned ERR_BLOCKED_BY_ADMINISTRATOR. Do not circumvent the environment restriction. Local headless SDK/build remains the immediate priority; browser execution can be independently verified by GitHub Actions if local policy prohibits it.
+
+Owner accepted assistant-side C# builds/tests and assistant-controlled GitHub browser verification on 2026-12-09; local Chromium navigation remains blocked by administrator policy. P05.1b acceptance is limited to this split. Fresh-container recovery actually repeated: all seven part hashes, SDK/cache hashes, SDK 10.0.404, offline restore of both hosts, zero-warning/error headless build, 20/20 expected digests, browser Release publish and independent Python oracle passed. Missing inherited XDG_RUNTIME_DIR (/run/oai) caused NuGet first-run mutex failure; using a private existing mode-0700 runtime directory for the local .NET process resolved it. No browser policy bypass. Next P05.1c: compare IL/Jiterpreter and WASM AOT on the same runner, using the same C# simulation; no final stack selection.
+
+For the accepted headless/local-build path set `P05_LOCAL_BROWSER=skip` (explicitly recorded skip; not a pass). GitHub Actions provides browser evidence. Set `P05_LOCAL_BROWSER=run` only in an environment permitting local HTTP browser navigation.
