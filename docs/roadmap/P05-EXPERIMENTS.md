@@ -31,3 +31,7 @@ Record exact SDK/runtime/compiler options, build commands, artifact size, startu
 ## Exit
 
 Record experiment evidence and limitations, select or reject candidate technologies with owner approval, preserve unresolved risks and define subsequent work. P05 exit requires separate owner approval; P06–P10 remain gated. See [architecture](../architecture/ARCHITECTURE.md), [ADR register](../architecture/decisions/README.md), [non-negotiables](../memory/NON_NEGOTIABLES.md) and [quality gates](../governance/QUALITY_GATES.md). Headless, desktop Chromium IL/AOT, Android x64 emulator and iOS ARM64 simulator runtime evidence is available; actual physical-device validation and final stack choice remain open. See [runtime evidence](P05-IOS-EVIDENCE.md), [Android evidence](P05-ANDROID-EVIDENCE.md), [AOT evidence](P05-AOT-EVIDENCE.md) and [local bootstrap evidence](P05-LOCAL-EVIDENCE.md).
+
+## P05.1 assessment / P05.2 proposed experiment detail
+
+See [runtime and rendering proposal](P05-RUNTIME-RENDERING-PROPOSAL.md). This records completed runtime feasibility evidence and proposed bounded rendering experiments, pending owner review. No final technology commitment or new implementation authorization.
