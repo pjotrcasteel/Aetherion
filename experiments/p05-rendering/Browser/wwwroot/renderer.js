@@ -7,6 +7,7 @@ let vertices, metadata, active = "canvas", resizeObserver, pointer, pending = Pr
 let uploadMs = 0, uploads = 0, uploadBytes = 0, interopCalls = 0;
 let capabilities, texels, visualRenderer, spriteAtlasInfo;
 let phase = 0, spritesVisible = true;
+let lastUploadMode = null, lastPatch = null;
 function shader(type, source) {
     const s = gl.createShader(type);
     gl.shaderSource(s, source);
@@ -100,7 +101,7 @@ export function start(reference) {
         focusImpact: focused => enqueue(() => dotnet.invokeMethodAsync("FocusImpact", focused)),
         choose,
         info: () => ({ ...metadata, active, dpr: devicePixelRatio, bufferWidth: canvas.width, bufferHeight: canvas.height,
-            uploadMs, uploads, uploadBytes, interopCalls, capabilities, phase, spriteAtlasInfo }),
+            uploadMs, uploads, uploadBytes, interopCalls, capabilities, phase, spriteAtlasInfo, lastUploadMode, lastPatch }),
         reverseFaces: reverse => enqueue(() => dotnet.invokeMethodAsync("ReverseFaces", reverse)),
         textureProbe,
         setEffects: enabled => enqueue(() => dotnet.invokeMethodAsync("SetEffects", enabled)),
@@ -115,6 +116,8 @@ export function upload(bytes, info) {
     // One typed byte-array transfer per camera/fixture change, no interop per face or frame.
     vertices = new Float32Array(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength));
     metadata = info;
+    lastUploadMode = "full";
+    lastPatch = null;
     if (vertices.length !== (info.faceCount + info.spriteCount) * (info.visual ? 48 : floatsPerFace)) throw Error("Malformed face batch");
     sizeBuffers();
     phase = 0;
@@ -137,6 +140,27 @@ export function upload(bytes, info) {
     draw();
     stage.dataset.ready = "true";
     document.querySelector("#status").textContent = info.voxelCount + " voxels · " + info.faceCount + " faces · " + active;
+}
+export function uploadPatch(bytes,info,patch) {
+    const start=performance.now();
+    if(!metadata?.visual || !metadata.damage || !info.visual || !info.damage ||
+        metadata.geometryDigest!==patch.baseGeometryDigest ||
+        patch.newLength!==(info.faceCount+info.spriteCount)*192 ||
+        metadata.width!==info.width || metadata.height!==info.height ||
+        metadata.scale!==info.scale || metadata.originX!==info.originX || metadata.originY!==info.originY)
+        throw Error("Visual patch baseline mismatch");
+    const result=visualRenderer.patch(bytes,patch);
+    metadata=info;
+    // Visual draws use GPU state only, not the old CPU-side transport copy.
+    vertices=new Float32Array(0);
+    phase=0;
+    spritesVisible=true;
+    lastUploadMode="patch";
+    lastPatch={...patch,...result,transferredBytes:bytes.byteLength};
+    uploads++;interopCalls++;uploadBytes+=bytes.byteLength;
+    uploadMs=performance.now()-start;
+    draw();
+    document.querySelector("#status").textContent=info.voxelCount+" voxels · "+info.faceCount+" faces · "+active;
 }
 export function intent(x,y) {
     const label = document.querySelector("#intent");

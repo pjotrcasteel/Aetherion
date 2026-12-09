@@ -163,6 +163,14 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
                 assert local["impact"]["candidateCells"]<reference["impact"]["candidateCells"]
                 assert local["impact"]["stoneRemoved"]==reference["impact"]["stoneRemoved"]
                 assert local["impact"]["groundRemoved"]==reference["impact"]["groundRemoved"]
+                assert reference["lastUploadMode"]=="full" and local["lastUploadMode"]=="patch"
+                transfer=local["uploadBytes"]-reset["uploadBytes"]
+                reference_transfer=reference["uploadBytes"]-before["uploadBytes"]
+                assert 0<transfer<reference_transfer
+                assert transfer==local["lastPatch"]["transferredBytes"]
+                assert local["lastPatch"]["newLength"]==reference_transfer
+                assert local["lastPatch"]["capacityBytes"]>=reference_transfer
+                assert local["lastPatch"]["prefixBytes"]+transfer+local["lastPatch"]["suffixBytes"]==reference_transfer
                 assert page.evaluate("window.probe.impact(true)")==0
                 same_world(local,info(page))
                 page.evaluate("window.probe.setEffects(true)")
@@ -172,7 +180,8 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
                     "after_world":local["worldDigest"],"geometry":local["geometryDigest"],
                     "reference":reference["impact"],"localized":local["impact"],
                     "reference_full_upload_bytes":reference["uploadBytes"]-before["uploadBytes"],
-                    "localized_full_upload_bytes":local["uploadBytes"]-reset["uploadBytes"]}
+                    "localized_patch_upload_bytes":transfer,"patch":local["lastPatch"],
+                    "reference_upload_ms":reference["uploadMs"],"localized_upload_ms":local["uploadMs"]}
                 page.evaluate("window.probe.setEffects(false)")
                 page.evaluate("window.probe.focusImpact(true)")
                 close_after=info(page)

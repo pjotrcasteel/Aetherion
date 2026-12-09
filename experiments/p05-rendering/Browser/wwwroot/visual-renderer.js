@@ -41,7 +41,8 @@ export function createVisualRenderer(gl) {
         ground:uniform(material,"ground"),terrain:uniform(material,"terrain"),depthRange:uniform(material,"depthRange")};
     const f={depth:uniform(flame,"depth"),viewport:uniform(flame,"viewport"),bufferSize:uniform(flame,"bufferSize"),
         fire:uniform(flame,"fire"),spark:uniform(flame,"spark"),cell:uniform(flame,"cell")};
-    let count=0;
+    let count=0, capacityBytes=0, scratchBytes=0;
+    const scratch=gl.createBuffer();
     return {
         setTexture(bytes) {
             if(bytes.byteLength!==64)throw Error("Expected C# 4x4 RGBA material texture");
@@ -74,8 +75,38 @@ export function createVisualRenderer(gl) {
         },
         upload(data) {
             gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,vbo);
-            gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);count=data.length/8;
+            gl.bufferData(gl.ARRAY_BUFFER,data,gl.DYNAMIC_DRAW);count=data.length/8;
+            capacityBytes=data.byteLength;
             gl.bindVertexArray(null);
+        },
+        patch(bytes,p) {
+            if(p.oldLength!==count*32 || p.newLength>capacityBytes ||
+                p.prefixBytes+bytes.byteLength+p.suffixBytes!==p.newLength ||
+                p.prefixBytes+p.suffixBytes>p.oldLength ||
+                [p.oldLength,p.newLength,p.prefixBytes,p.suffixBytes,bytes.byteLength].some(v=>!Number.isInteger(v)||v<0||v%192))
+                throw Error("Invalid visual buffer patch");
+            const oldSuffix=p.oldLength-p.suffixBytes, newSuffix=p.newLength-p.suffixBytes;
+            let copied=0;
+            if(p.suffixBytes && oldSuffix!==newSuffix) {
+                // Use a distinct scratch buffer to avoid overlapping self-copy.
+                gl.bindBuffer(gl.COPY_READ_BUFFER,vbo);
+                gl.bindBuffer(gl.COPY_WRITE_BUFFER,scratch);
+                if(scratchBytes<p.suffixBytes) {
+                    gl.bufferData(gl.COPY_WRITE_BUFFER,p.suffixBytes,gl.DYNAMIC_COPY);
+                    scratchBytes=p.suffixBytes;
+                }
+                gl.copyBufferSubData(gl.COPY_READ_BUFFER,gl.COPY_WRITE_BUFFER,oldSuffix,0,p.suffixBytes);
+                gl.bindBuffer(gl.COPY_READ_BUFFER,scratch);
+                gl.bindBuffer(gl.COPY_WRITE_BUFFER,vbo);
+                gl.copyBufferSubData(gl.COPY_READ_BUFFER,gl.COPY_WRITE_BUFFER,0,newSuffix,p.suffixBytes);
+                copied=2*p.suffixBytes;
+                gl.bindBuffer(gl.COPY_READ_BUFFER,null);gl.bindBuffer(gl.COPY_WRITE_BUFFER,null);
+            }
+            gl.bindBuffer(gl.ARRAY_BUFFER,vbo);
+            if(bytes.byteLength)gl.bufferSubData(gl.ARRAY_BUFFER,p.prefixBytes,bytes);
+            count=p.newLength/32;
+            if(gl.getError()!==gl.NO_ERROR)throw Error("Visual buffer patch failed");
+            return {copiedBytes:copied,capacityBytes,scratchBytes};
         },
         draw(info,phase,spritesVisible) {
             const frame=info.fireFrames[phase];
