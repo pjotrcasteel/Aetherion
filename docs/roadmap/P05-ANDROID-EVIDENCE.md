@@ -1,0 +1,10 @@
+# P05.1d — Verified native Android runtime (2026-12-09)
+
+[PR #284](https://github.com/pjotrcasteel/Aetherion/pull/284), [issue #283](https://github.com/pjotrcasteel/Aetherion/issues/283). Exact tested source `b675906cd2aa542fbc3e8ff8e1b5e6bc39f3d037`. [Native run 48269755349](https://github.com/pjotrcasteel/Aetherion/actions/runs/48269755349) and [shared runtime run 48269755317](https://github.com/pjotrcasteel/Aetherion/actions/runs/48269755317) passed. Downloaded [artifact 16266488588](https://github.com/pjotrcasteel/Aetherion/actions/runs/48269755349/artifacts/16266488588); actual SHA-256 6079c3c0818691f78dd86db438be1c6f6e9c2839b1e1d6bdff91cda828bfc86a matched. Inspected source-sha.txt, runtime.txt, summary.json, ABI, install, launch and acceleration evidence.
+
+- SDK 10.0.404; Android workload 36.1.2; API 35 x64 emulator, KVM usable; emulator version 37.3.10.0.
+- Signed Release APK built with zero warnings/errors; SHA-256 719de7d8b319410430e968fea3ed716bbdef60973e8b36585de9d5e1358bcbcb; 22 native libraries per x86_64 and arm64-v8a.
+- Emulator boot completed; APK installation Success, native Activity launch Status: ok; 20 actual logcat samples match independent expected digests, one PASS marker.
+- Median synthetic workload times: minimal 0 ms (timer resolution), small 0.1833 ms, large 46.5805 ms, alternate 0.3571 ms. Large samples range 15.3396–52.6223 ms, 32800 allocated bytes per sample. Emulator timing varies substantially and is not a physical-device, native ARM64, game FPS or cross-host performance comparison.
+
+Earlier six failures and corrections are recorded in [experiment history](../../experiments/p05-runtime/ANDROID-EXPERIMENT.md). Explicit shared AVD home, registration validation, bounded commands/cleanup resolved the final infrastructure blocker. Shared C# Simulation unchanged. ARM64 packaging is not ARM64 runtime evidence. Self-review only; no independent review, production signing, actual physical devices, final runtime selection or production implementation. Next P05.1e iOS simulator probe after merge. Documentation-only evidence commit follows tested head; it does not change test or build source.
