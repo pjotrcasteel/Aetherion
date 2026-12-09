@@ -1,0 +1,42 @@
+name: P05 WASM AOT comparison
+on:
+  pull_request:
+    paths:
+      - 'experiments/p05-runtime/compare-modes.*'
+      - '.github/workflows/p05-wasm-aot.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+        working-directory: experiments/p05-runtime
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.404'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install WASM build tools
+        run: dotnet workload install wasm-tools --skip-manifest-update
+      - name: Install pinned browser test tooling
+        run: |
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium
+      - name: Compare both modes
+        run: bash compare-modes.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p05-wasm-aot-evidence
+          path: experiments/p05-runtime/evidence/modes/
+          if-no-files-found: warn
