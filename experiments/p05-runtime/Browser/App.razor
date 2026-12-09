@@ -1,0 +1,18 @@
+@using Aetherion.Experiments.Runtime
+@using Microsoft.AspNetCore.Components
+@namespace Browser
+
+<h1>Aetherion runtime probe</h1>
+<p>Experimental C# simulation — not a game or performance target.</p>
+<pre id="result" data-ready="@Ready">@Result</pre>
+
+@code {
+    private string Ready = "false";
+    private string Result = "Running…";
+
+    protected override void OnInitialized()
+    {
+        Result = RuntimeProbe.Run();
+        Ready = "true";
+    }
+}

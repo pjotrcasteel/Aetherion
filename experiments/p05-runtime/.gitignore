@@ -1,0 +1,6 @@
+**/bin/
+**/obj/
+/evidence/
+/site/
+/.venv/
+/site-build/
