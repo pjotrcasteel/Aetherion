@@ -1,0 +1,87 @@
+@inject IJSRuntime JS
+@implements IAsyncDisposable
+<div class="shell">
+    <header>
+        <div class="eyebrow">AETHERION / P05.2a</div>
+        <h1>Isometric rendering probe</h1>
+        <div class="controls">
+            <button id="canvas-choice" @onclick='() => Backend("canvas")'>Canvas 2D</button>
+            <button id="webgl-choice" @onclick='() => Backend("webgl")'>WebGL 2</button>
+            <button id="forest-choice" @onclick='() => SetScene(32)'>Forest</button>
+            <button id="cube-choice" @onclick='() => SetScene(0)'>Depth fixture</button>
+        </div>
+    </header>
+    <div id="stage" data-ready="false"><canvas id="canvas2d"></canvas><canvas id="canvasgl" hidden></canvas></div>
+    <footer><span id="status">Loading C#…</span><span id="intent">Tap ground or drag camera</span></footer>
+</div>
+
+@code {
+    private IJSObjectReference? module;
+    private DotNetObjectReference<App>? self;
+    private VoxelScene scene = VoxelScene.Forest(32);
+    private Camera camera;
+    private float width, height;
+    private bool canonical;
+    private int revision;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+        module = await JS.InvokeAsync<IJSObjectReference>("import", "./renderer.js");
+        self = DotNetObjectReference.Create(this);
+        var size = await module.InvokeAsync<float[]>("start", self);
+        await Resize(size[0], size[1]);
+    }
+
+    [JSInvokable]
+    public async Task SetScene(int size)
+    {
+        canonical = size == 0;
+        scene = canonical ? VoxelScene.Canonical() : VoxelScene.Forest(size);
+        await Resize(width, height);
+    }
+
+    [JSInvokable]
+    public async Task Resize(float newWidth, float newHeight)
+    {
+        if (newWidth <= 0 || newHeight <= 0) return;
+        width = newWidth;
+        height = newHeight;
+        camera = scene.Fit(width, height, canonical);
+        await Upload();
+    }
+
+    [JSInvokable]
+    public async Task Pointer(float x, float y, float dx, float dy)
+    {
+        if (Math.Abs(dx) + Math.Abs(dy) > 4)
+        {
+            camera = camera.Pan(dx, dy);
+            await Upload();
+        }
+        else
+        {
+            var intent = camera.Ground(x, y);
+            await module!.InvokeVoidAsync("intent", intent.X, intent.Y);
+        }
+    }
+
+    private async Task Upload()
+    {
+        var geometry = scene.Build(camera);
+        await module!.InvokeVoidAsync("upload", geometry.Bytes, new
+        {
+            width, height, faceCount = geometry.FaceCount, voxelCount = geometry.VoxelCount,
+            worldDigest = geometry.WorldDigest, geometryDigest = geometry.GeometryDigest,
+            prepMs = geometry.PreparationMs, originX = camera.OriginX, originY = camera.OriginY,
+            scale = camera.Scale, revision = ++revision, canonical
+        });
+    }
+
+    private async Task Backend(string name) => await module!.InvokeVoidAsync("choose", name);
+    public async ValueTask DisposeAsync()
+    {
+        if (module is not null) await module.DisposeAsync();
+        self?.Dispose();
+    }
+}
