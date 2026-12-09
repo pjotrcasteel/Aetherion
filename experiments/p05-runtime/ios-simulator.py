@@ -1,0 +1,83 @@
+"""Run a fresh real Apple simulator with explicit command deadlines and evidence."""
+import json
+import pathlib
+import plistlib
+import subprocess
+import sys
+import time
+
+root = pathlib.Path(__file__).resolve().parent
+evidence = root / "evidence" / "ios"
+evidence.mkdir(parents=True, exist_ok=True)
+bundle = "org.aetherion.iosruntimeprobe"
+
+def run(args, seconds=30, log=None):
+    print("+", *args, flush=True)
+    completed = subprocess.run(args, text=True, stdout=subprocess.PIPE,
+                               stderr=subprocess.PIPE, timeout=seconds)
+    if log:
+        (evidence / log).write_text(completed.stdout + completed.stderr)
+    if completed.returncode:
+        raise RuntimeError(f"Command failed {completed.returncode}: {completed.stderr}\n{completed.stdout}")
+    return completed.stdout
+
+def sim(*args, seconds=30, log=None):
+    return run(["xcrun", "simctl", *args], seconds, log)
+
+def main():
+    apps = list((root / "IosProbe" / "bin" / "Release").glob("*/iossimulator-arm64/*.app"))
+    assert len(apps) == 1, apps
+    app = apps[0]
+    with (app / "Info.plist").open("rb") as stream:
+        info = plistlib.load(stream)
+    assert info["CFBundleIdentifier"] == bundle
+    executable = app / info["CFBundleExecutable"]
+    arch = run(["lipo", "-archs", str(executable)], log="binary-arch.txt")
+    assert arch.strip() == "arm64", arch
+    platform = run(["xcrun", "vtool", "-show-build", str(executable)], log="binary-platform.txt")
+    assert "IOSSIMULATOR" in platform.upper(), platform
+    runtimes = json.loads(sim("list", "runtimes", "-j", log="runtimes.json"))["runtimes"]
+    compatible = [r for r in runtimes if r.get("isAvailable") and
+                  r["identifier"].startswith("com.apple.CoreSimulator.SimRuntime.iOS-26-5")]
+    assert compatible, "Xcode 26.6-compatible iOS 26.5 simulator runtime missing"
+    runtime = sorted(compatible, key=lambda x: x["identifier"])[-1]
+    devices = json.loads(sim("list", "devicetypes", "-j", log="devicetypes.json"))["devicetypes"]
+    device_type = next((d for d in devices if d["identifier"] ==
+                        "com.apple.CoreSimulator.SimDeviceType.iPhone-17"), None)
+    assert device_type is not None, "iPhone 17 simulator profile unavailable"
+    udid = sim("create", "Aetherion P05 Runtime", device_type["identifier"], runtime["identifier"],
+               seconds=90, log="create.txt").strip()
+    assert udid
+    (evidence / "selected-device.json").write_text(json.dumps(
+        {"udid": udid, "device_type": device_type, "runtime": runtime}, indent=2))
+    try:
+        sim("boot", udid, seconds=90, log="boot.txt")
+        sim("bootstatus", udid, "-b", seconds=300, log="bootstatus.txt")
+        sim("install", udid, str(app), seconds=120, log="install.txt")
+        data = pathlib.Path(sim("get_app_container", udid, bundle, "data", log="container.txt").strip())
+        result = data / "Documents" / "runtime-result.txt"
+        assert not result.exists(), "Stale app result"
+        sim("launch", udid, bundle, seconds=90, log="launch.txt")
+        deadline = time.monotonic() + 120
+        while not result.is_file() and time.monotonic() < deadline:
+            time.sleep(1)
+        assert result.is_file(), "No result published by the launched native app"
+        target = evidence / "runtime.txt"
+        target.write_bytes(result.read_bytes())
+        summary = run([sys.executable, str(root / "verify-ios.py"), str(target)],
+                      seconds=30, log="summary.json")
+        print(summary)
+    finally:
+        for args, limit, log in [
+            (["spawn", udid, "log", "show", "--last", "5m", "--predicate",
+              'process == "IosProbe"'], 30, "app-log.txt"),
+            (["shutdown", udid], 30, "shutdown.txt"),
+            (["delete", udid], 30, "delete.txt"),
+        ]:
+            try:
+                sim(*args, seconds=limit, log=log)
+            except Exception as exc:
+                print(f"Cleanup/diagnostic warning: {exc}", flush=True)
+
+if __name__ == "__main__":
+    main()

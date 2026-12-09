@@ -1,0 +1,59 @@
+name: P05 native iOS runtime
+on:
+  pull_request:
+    paths:
+      - 'experiments/p05-runtime/IosProbe/**'
+      - 'experiments/p05-runtime/ios-simulator.py'
+      - 'experiments/p05-runtime/verify-ios.py'
+      - '.github/workflows/p05-native-ios.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: macos-26
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+        working-directory: experiments/p05-runtime
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.404'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Record environment and install iOS workload
+        timeout-minutes: 10
+        run: |
+          mkdir -p evidence/ios
+          git rev-parse HEAD > evidence/ios/source-sha.txt
+          uname -m | tee evidence/ios/arch.txt
+          test "$(uname -m)" = arm64
+          export DEVELOPER_DIR=/Applications/Xcode_26.6.app/Contents/Developer
+          test -d "$DEVELOPER_DIR"
+          echo "DEVELOPER_DIR=$DEVELOPER_DIR" >> "$GITHUB_ENV"
+          xcodebuild -version | tee evidence/ios/xcode.txt
+          grep -Fx 'Xcode 26.6' evidence/ios/xcode.txt
+          dotnet --info > evidence/ios/dotnet-info.txt
+          dotnet workload install ios --version 10.0.404
+          dotnet workload list > evidence/ios/workloads.txt
+          python oracle.py | tee evidence/ios/oracle.txt
+      - name: Build ARM64 simulator application
+        timeout-minutes: 10
+        run: |
+          dotnet build IosProbe/IosProbe.csproj -c Release -f net10.0-ios -r iossimulator-arm64 | tee evidence/ios/build.log
+      - name: Execute native iOS simulator
+        timeout-minutes: 12
+        run: python ios-simulator.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p05-native-ios-evidence
+          path: experiments/p05-runtime/evidence/ios/
+          if-no-files-found: warn
