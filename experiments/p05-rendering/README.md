@@ -19,3 +19,7 @@ The grove uses six nearest-resampled live tree crops from the V2 tree atlas (see
 ## Wider, finer forest experiment
 
 224×224 occupied unit floor; larger scene, finer tree artwork crops at common voxel scale and wider camera framing. Four vegetation crop families from V1 replace decorative voxel grass/flowers. C# derives a deterministic single-channel approximate tree ground shade map from tree anchors; the optional material shader samples it and applies world-anchored dappled lighting. No extra draw per tree, no physical shadows or gameplay effects. Off/on uses identical world and geometry. No physical-device performance claim.
+
+## Composition polish
+
+Smaller understory crops, coherent per-voxel grass/dirt blending with sparse grain, clustered planting and less symmetric tree positions. Optional ground shade now includes a contact component and reconstructs terrain sample position from projected depth; slight world-anchored haze remains cosmetic, not volumetric simulation. Same voxel resolution, sprite batch and optional effects boundary. No physical-device claim.

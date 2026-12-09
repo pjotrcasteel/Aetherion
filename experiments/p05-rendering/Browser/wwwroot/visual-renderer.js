@@ -15,8 +15,8 @@ export function createVisualRenderer(gl) {
         return p;
     }
     const material=make(
-        '#version 300 es\nprecision highp float;\nlayout(location=0) in vec3 point;\nlayout(location=1) in vec3 color;\nlayout(location=2) in vec2 uv;\nuniform vec2 viewport;\nout vec3 rgb;\nout vec2 tex;\nout vec2 pos;\nvoid main(){gl_Position=vec4(point.x/viewport.x*2.0-1.0,1.0-point.y/viewport.y*2.0,point.z,1.0);rgb=color/255.0;tex=uv;pos=point.xy;}',
-        '#version 300 es\nprecision highp float;\nin vec3 rgb;\nin vec2 tex;\nin vec2 pos;\nuniform sampler2D atlas;\nuniform vec2 viewport;\nuniform bool effects;\nuniform vec4 fire;\nuniform vec3 light;\nuniform sampler2D shadeMap;\nuniform vec4 ground;\nuniform bool terrain;\nout vec4 pixel;\nvoid main(){vec4 sampleColor=texture(atlas,tex);if(sampleColor.a<.5)discard;vec3 base=rgb*sampleColor.rgb;if(effects){vec2 local=(pos-ground.xy)/ground.z;vec2 world=vec2(local.y+1.0+local.x*.5,local.y+1.0-local.x*.5);float sun=.5+.5*sin(world.x*.055+world.y*.037)*cos(world.y*.043-world.x*.028);vec3 tint=vec3(light.x-0.03,light.x,light.x+0.06)+vec3(1.0,.86,.54)*sun*light.y;if(terrain)tint*=texture(shadeMap,clamp(world/ground.w,0.0,1.0)).r;float glow=max(0.0,1.0-length(pos-fire.xy)/max(1.0,fire.z*5.0));base=base*tint+vec3(1.0,.38,.07)*glow*glow*light.z*fire.w;}pixel=vec4(clamp(base,0.0,1.0),1.0);}'
+        '#version 300 es\nprecision highp float;\nlayout(location=0) in vec3 point;\nlayout(location=1) in vec3 color;\nlayout(location=2) in vec2 uv;\nuniform vec2 viewport;\nout vec3 rgb;\nout vec2 tex;\nout vec2 pos;\nout float projectedDepth;\nvoid main(){gl_Position=vec4(point.x/viewport.x*2.0-1.0,1.0-point.y/viewport.y*2.0,point.z,1.0);rgb=color/255.0;tex=uv;pos=point.xy;projectedDepth=point.z;}',
+        '#version 300 es\nprecision highp float;\nin vec3 rgb;\nin vec2 tex;\nin vec2 pos;\nin float projectedDepth;\nuniform float depthRange;\nuniform sampler2D atlas;\nuniform vec2 viewport;\nuniform bool effects;\nuniform vec4 fire;\nuniform vec3 light;\nuniform sampler2D shadeMap;\nuniform vec4 ground;\nuniform bool terrain;\nout vec4 pixel;\nvoid main(){vec4 sampleColor=texture(atlas,tex);if(sampleColor.a<.5)discard;vec3 base=rgb*sampleColor.rgb;if(effects){vec2 local=(pos-ground.xy)/ground.z;float total=-projectedDepth*depthRange;float z=(total-2.0*local.y)/3.0;float sum=total-z;vec2 world=terrain?vec2((sum+local.x)*.5,(sum-local.x)*.5):vec2(local.y+1.0+local.x*.5,local.y+1.0-local.x*.5);float sun=.5+.5*sin(world.x*.055+world.y*.037)*cos(world.y*.043-world.x*.028);vec3 tint=vec3(light.x-0.03,light.x,light.x+0.06)+vec3(1.0,.86,.54)*sun*light.y;if(terrain)tint*=texture(shadeMap,clamp(world/ground.w,0.0,1.0)).r;float glow=max(0.0,1.0-length(pos-fire.xy)/max(1.0,fire.z*5.0));float haze=.085*(1.0-smoothstep(35.0,160.0,world.x+world.y));base=mix(base*tint,vec3(.18,.29,.26),haze)+vec3(1.0,.38,.07)*glow*glow*light.z*fire.w;}pixel=vec4(clamp(base,0.0,1.0),1.0);}'
     );
     const flame=make(
         '#version 300 es\nprecision highp float;\nuniform float depth;\nvoid main(){vec2 xy=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));gl_Position=vec4(xy*2.0-1.0,depth,1.0);}',
@@ -38,7 +38,7 @@ export function createVisualRenderer(gl) {
     const uniform=(p,n)=>gl.getUniformLocation(p,n);
     const m={viewport:uniform(material,"viewport"),atlas:uniform(material,"atlas"),effects:uniform(material,"effects"),
         fire:uniform(material,"fire"),light:uniform(material,"light"),shade:uniform(material,"shadeMap"),
-        ground:uniform(material,"ground"),terrain:uniform(material,"terrain")};
+        ground:uniform(material,"ground"),terrain:uniform(material,"terrain"),depthRange:uniform(material,"depthRange")};
     const f={depth:uniform(flame,"depth"),viewport:uniform(flame,"viewport"),bufferSize:uniform(flame,"bufferSize"),
         fire:uniform(flame,"fire"),spark:uniform(flame,"spark"),cell:uniform(flame,"cell")};
     let count=0;
@@ -87,6 +87,7 @@ export function createVisualRenderer(gl) {
             gl.uniform1i(m.effects,enabled?1:0);
             gl.uniform1i(m.shade,1);gl.uniform1i(m.terrain,1);
             gl.uniform4f(m.ground,info.originX,info.originY,info.scale,info.worldSize);
+            gl.uniform1f(m.depthRange,info.depthRange);
             gl.uniform3f(m.light,info.ambient,info.sunlight,info.fireLight);
             gl.uniform4f(m.fire,frame?.x??0,frame?.y??0,frame?.radius??1,frame?.pulse??0);
             const terrainVertices=info.faceCount*6;

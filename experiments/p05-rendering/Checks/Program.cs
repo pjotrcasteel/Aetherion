@@ -68,6 +68,8 @@ Require(atlas.Length == VoxelScene.SpriteAtlasWidth * VoxelScene.SpriteAtlasHeig
 Require(atlas.Where((_,i)=>i%4==3).All(a=>a is 0 or 255), "temporary mage sprite alpha is a binary mask");
 var regions = VoxelScene.TreeRegions();
 Require(regions.Length == 10 && regions.Distinct().Count() == 10, "six historical trees and four vegetation artwork variants");
+Require(regions.Skip(6).All(r=>r.Width<=12 && r.Height<=11) && regions.Skip(7).All(r=>r.Width<=6 && r.Height<=8), "understory proportions remain smaller than mage and trees");
+Require(MemoryMarshal.Cast<byte,float>(visual.Bytes.AsSpan()).ToArray().All(float.IsFinite), "finite visual geometry");
 Require(regions.All(r => r.SourceX >= 0 && r.SourceY >= 0 && r.SourceX+r.SourceWidth <= (r.SourceAtlas == 0 ? 768 : 1024) &&
     r.SourceY+r.SourceHeight <= (r.SourceAtlas == 0 ? 448 : 833) && r.X >= 0 && r.Y >= 0 && r.X+r.Width <= VoxelScene.SpriteAtlasWidth &&
     r.Y+r.Height <= VoxelScene.SpriteAtlasHeight && r.AnchorX >= 0 && r.AnchorX < r.Width &&

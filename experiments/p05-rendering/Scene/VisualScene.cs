@@ -16,8 +16,29 @@ public sealed partial class VoxelScene
         var occupied = new Dictionary<Cell, int>(size * size * 2);
         static uint Noise(int x, int y, int z = 0) => unchecked((uint)(x * 73856093 ^ y * 19349663 ^ z * 83492791));
         int Pick(int[] colors, int x, int y, int z = 0) => colors[Noise(x,y,z) % (uint)colors.Length];
-        int[] grass = [0x365D3F, 0x43734A, 0x4B7D51, 0x56834F, 0x3A6949, 0x648B50];
-        int[] path = [0x92764C, 0xA18758, 0xAD9363, 0x9A8055, 0xB49D6C];
+        static int Blend(int a, int b, double amount)
+        {
+            amount = Math.Clamp(amount, 0, 1);
+            int Channel(int shift) => (int)Math.Round((a >> shift & 255) * (1-amount) + (b >> shift & 255)*amount);
+            return Channel(16)<<16 | Channel(8)<<8 | Channel(0);
+        }
+        static double Smooth(double t)
+        {
+            t = Math.Clamp(t,0,1);
+            return t*t*(3-2*t);
+        }
+        static double Field(int x,int y) => .5 + .23*Math.Sin(x*.063+y*.032) +
+            .16*Math.Cos(y*.091-x*.049) + .09*Math.Sin(x*.21+y*.17);
+        static uint Scatter(int x,int y)
+        {
+            unchecked
+            {
+                var h=(uint)x*0x9E3779B9u ^ (uint)y*0x85EBCA6Bu;
+                h=(h^(h>>16))*0x7FEB352Du;
+                h=(h^(h>>15))*0x846CA68Bu;
+                return h^(h>>16);
+            }
+        }
         int[] stone = [0x758986, 0x8F9D91, 0x617675, 0xA5AB96, 0x556A69];
 
         var vegetation = new List<GroveObject>();
@@ -27,32 +48,38 @@ public sealed partial class VoxelScene
             var along = (x + y) * 4.0 / 7;
             var distance = Math.Abs((x - y) * 4.0 / 7 - 5 * Math.Sin(along * 0.052) - 2 * Math.Sin(along * 0.12));
             var pathWidth = 5.4 + 1.6 * Math.Sin(along * 0.035);
-            var isPath = distance < pathWidth;
-            // Coherent patches plus sparse grain rather than uniformly noisy checkerboard ground.
-            var edge = distance < pathWidth + 2 && Noise(x,y) % 3 == 0;
-            var detail = Noise(x,y) % 7 == 0;
-            var colors = isPath || edge ? path : grass;
-            occupied[new(x,y,0)] = detail ? Pick(colors,x,y) : Pick(colors,x/7,y/7);
-            // Sparse deterministic understory sprites; cosmetic, no terrain occupancy or collider.
+            var field = Field(x,y);
+            var random = Scatter(x,y);
+            var grain = (random & 255)/255.0;
+            var grass = Blend(0x365E40,0x64884E,field);
+            grass = Blend(grass,grain < .5 ? 0x304F37 : 0x83A65C,.10);
+            var dirt = Blend(0x92764C,0xB29A69,field);
+            dirt = Blend(dirt,grain < .5 ? 0x796343 : 0xC4AB7C,.12);
+            // Smooth, irregular transition sampled per actual unit voxel. No coarser terrain grid.
+            var boundary = distance-pathWidth + (grain-.5)*.8;
+            occupied[new(x,y,0)] = Blend(dirt,grass,Smooth((boundary+1.1)/3.2));
+            // Clustered understory: density follows a coherent field, with small gaps and clear path.
             if (distance > pathWidth + 3 && x > 8 && y > 8 && x < size - 8 && y < size - 8 &&
-                Noise(x,y) % 211 == 0)
+                random % 1000 < (field > .57 ? 9 : 2))
             {
-                vegetation.Add(new GroveObject(x,y,6+(int)(Noise(x,y,2)%4),0,0));
+                var kind = (random>>12)%10 switch { 0 or 1 => 6, 2 or 3 => 8, 4 or 5 => 9, _ => 7 };
+                vegetation.Add(new GroveObject(x,y,kind,0,0));
             }
         }
 
         // Hand-placed tree groupings flank the path rather than obscuring the entire clearing.
         (int X,int Y,int H,int R)[] trees =
         [
-            (21,42,20,7),(36,19,22,8),(35,52,18,7),(55,29,24,8),
-            (45,72,23,8),(70,46,21,7),(61,85,17,6),(87,58,20,7),
-            (75,99,23,8),(99,79,24,8),(92,111,18,7),(113,93,20,7),
-            (17,69,24,8),(69,22,23,8),(50,94,21,8),(94,48,21,8),
+            (21,42,20,7),(36,19,22,8),(29,48,18,7),(46,23,24,8),
+            (42,68,23,8),(72,45,21,7),(49,77,17,6),(83,52,20,7),
+            (79,104,23,8),(102,78,24,8),(88,110,18,7),(113,94,20,7),
+            (17,69,24,8),(63,21,23,8),(47,94,21,8),(94,48,21,8),
             (101,123,18,6),(123,99,19,6)
         ];
         // Objects have explicit independent fixture descriptors, not baked tree canopy terrain voxels.
         var entities = trees.Select((t,i) => new GroveObject(At(t.X),At(t.Y),(i*5+i/3)%TreeVariantCount,3,At(t.H))).ToList();
-        entities.AddRange(vegetation);
+        var understory = vegetation.Where(v => entities.All(t => Math.Abs(t.X-v.X)+Math.Abs(t.Y-v.Y)>5)).ToArray();
+        entities.AddRange(understory);
 
         foreach (var (oldX,oldY,oldRadius) in new (int,int,int)[] {(50,58,4),(73,83,3),(81,73,4),(44,35,3)})
         {
@@ -102,11 +129,12 @@ public sealed partial class VoxelScene
                 var dx=(x-tree.X-6)/14f;
                 var dy=(y-tree.Y-7)/15f;
                 var distance=dx*dx+dy*dy;
-                if (distance < 1)
-                {
-                    var value=(byte)(255-82*(1-distance));
-                    shade[y*Size+x]=Math.Min(shade[y*Size+x],value);
-                }
+                var contactX=(x-tree.X)/5f;
+                var contactY=(y-tree.Y)/5f;
+                var contact=Math.Max(0,1-contactX*contactX-contactY*contactY);
+                var canopy=Math.Max(0,1-distance);
+                var value=(byte)(255-83*canopy*canopy-46*contact);
+                shade[y*Size+x]=Math.Min(shade[y*Size+x],value);
             }
         }
         return shade;
@@ -132,7 +160,7 @@ public sealed partial class VoxelScene
             var u=((x+z+f.Axis)&3)+.5f;
             var v=((y+z)&3)+.5f;
             // Keep the canonical material probes unchanged; reduce high-frequency ground contrast in the grove.
-            if (objects.Length > 0 && z == 0 && (x+y)%5 != 0)
+            if (objects.Length > 0 && z == 0)
             {
                 u = .5f;
                 v = .5f;

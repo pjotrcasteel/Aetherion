@@ -107,7 +107,7 @@
             width, height, faceCount = geometry.FaceCount, voxelCount = geometry.VoxelCount,
             spriteCount = visual ? scene.SpriteCount : 0,
             treeCount = visual ? scene.TreeCount : 0, vegetationCount = visual ? scene.VegetationCount : 0,
-            worldSize = scene.Size,
+            worldSize = scene.Size, depthRange = camera.DepthRange,
             worldDigest = geometry.WorldDigest, geometryDigest = geometry.GeometryDigest,
             prepMs = geometry.PreparationMs, originX = camera.OriginX, originY = camera.OriginY,
             scale = camera.Scale, revision = ++revision, canonical, reverseFaces, visual, effects,

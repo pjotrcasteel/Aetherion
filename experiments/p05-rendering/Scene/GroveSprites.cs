@@ -26,10 +26,10 @@ public sealed partial class VoxelScene
         new(349, 255, 73, 126, 136, 0, 24, 42, 12, 41),
         new(530, 255, 54, 103, 176, 0, 20, 38, 10, 37),
         // V1 forest kit: bush, flower, foxglove and mushroom. Native or nearest-resampled art.
-        new(584, 754, 29, 27, 0, 64, 15, 14, 7, 13, 1),
-        new(763, 802, 8, 7, 24, 64, 8, 7, 4, 6, 1),
-        new(171, 802, 8, 16, 40, 64, 6, 12, 2, 11, 1),
-        new(226, 802, 14, 14, 56, 64, 9, 9, 4, 8, 1)
+        new(584, 754, 29, 27, 0, 64, 12, 11, 6, 10, 1),
+        new(763, 802, 8, 7, 24, 64, 6, 5, 3, 4, 1),
+        new(171, 802, 8, 16, 40, 64, 4, 8, 2, 7, 1),
+        new(226, 802, 14, 14, 56, 64, 6, 6, 3, 5, 1)
     ];
 
     private static readonly SpriteRegion MageRegion = new(0, 0, 0, 0, 80, 64, 16, 16, 8, 16);
