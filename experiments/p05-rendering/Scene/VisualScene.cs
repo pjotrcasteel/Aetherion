@@ -62,7 +62,7 @@ public sealed partial class VoxelScene
             if (distance > pathWidth + 3 && x > 8 && y > 8 && x < size - 8 && y < size - 8 &&
                 random % 1000 < (field > .57 ? 9 : 2))
             {
-                var kind = (random>>12)%10 switch { 0 or 1 => 6, 2 or 3 => 8, 4 or 5 => 9, _ => 7 };
+                var kind = ((random>>12)%10) switch { 0 or 1 => 6, 2 or 3 => 8, 4 or 5 => 9, _ => 7 };
                 vegetation.Add(new GroveObject(x,y,kind,0,0));
             }
         }
