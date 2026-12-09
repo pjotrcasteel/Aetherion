@@ -13,13 +13,32 @@ bundle = "org.aetherion.iosruntimeprobe"
 
 def run(args, seconds=30, log=None):
     print("+", *args, flush=True)
-    completed = subprocess.run(args, text=True, stdout=subprocess.PIPE,
-                               stderr=subprocess.PIPE, timeout=seconds)
-    if log:
-        (evidence / log).write_text(completed.stdout + completed.stderr)
-    if completed.returncode:
-        raise RuntimeError(f"Command failed {completed.returncode}: {completed.stderr}\n{completed.stdout}")
-    return completed.stdout
+    started = time.monotonic()
+    outcome = "error"
+    try:
+        completed = subprocess.run(args, text=True, stdout=subprocess.PIPE,
+                                   stderr=subprocess.PIPE, timeout=seconds)
+        if log:
+            (evidence / log).write_text(completed.stdout + completed.stderr)
+        outcome = str(completed.returncode)
+        if completed.returncode:
+            raise RuntimeError(f"Command failed {completed.returncode}: {completed.stderr}\n{completed.stdout}")
+        return completed.stdout
+    except subprocess.TimeoutExpired as exc:
+        outcome = "timeout"
+        def decoded(value):
+            return value.decode(errors="replace") if isinstance(value, bytes) else (value or "")
+        if log:
+            (evidence / log).write_text(decoded(exc.stdout) + decoded(exc.stderr)
+                                        + f"\nTimed out after {seconds}s\n")
+        raise
+    finally:
+        elapsed = round(time.monotonic() - started, 3)
+        with (evidence / "commands.jsonl").open("a") as stream:
+            stream.write(json.dumps({"args": args, "timeout_seconds": seconds,
+                                     "elapsed_seconds": elapsed, "outcome": outcome}) + "\n")
+        print(f"Command outcome: {outcome}, elapsed {elapsed}s", flush=True)
+
 
 def sim(*args, seconds=30, log=None):
     return run(["xcrun", "simctl", *args], seconds, log)
@@ -36,6 +55,7 @@ def main():
     assert arch.strip() == "arm64", arch
     platform = run(["xcrun", "vtool", "-show-build", str(executable)], log="binary-platform.txt")
     assert "IOSSIMULATOR" in platform.upper(), platform
+    run(["du", "-sk", str(app)], log="app-size-kib.txt")
     runtimes = json.loads(sim("list", "runtimes", "-j", log="runtimes.json"))["runtimes"]
     compatible = [r for r in runtimes if r.get("isAvailable") and
                   r["identifier"] == "com.apple.CoreSimulator.SimRuntime.iOS-27-2"]
@@ -53,7 +73,11 @@ def main():
     try:
         sim("boot", udid, seconds=90, log="boot.txt")
         sim("bootstatus", udid, "-b", seconds=300, log="bootstatus.txt")
-        sim("install", udid, str(app), seconds=120, log="install.txt")
+        # Confirm responsiveness and retain runtime/device state after boot.
+        sim("list", "devices", "-j", log="devices-after-boot.json")
+        sim("list", "runtimes", "-j", log="runtimes-after-boot.json")
+        sim("spawn", udid, "launchctl", "list", seconds=60, log="services-before-install.txt")
+        sim("install", udid, str(app), seconds=300, log="install.txt")
         data = pathlib.Path(sim("get_app_container", udid, bundle, "data", log="container.txt").strip())
         result = data / "Documents" / "runtime-result.txt"
         assert not result.exists(), "Stale app result"
@@ -69,6 +93,10 @@ def main():
         print(summary)
     finally:
         for args, limit, log in [
+            (["list", "devices", "-j"], 30, "devices-final.json"),
+            (["list", "runtimes", "-j"], 30, "runtimes-final.json"),
+            (["spawn", udid, "log", "show", "--last", "10m", "--style", "compact", "--predicate",
+              'process == "installd" OR process == "mobile_installation_proxy" OR subsystem == "com.apple.MobileInstallation"'], 45, "installation-log.txt"),
             (["spawn", udid, "log", "show", "--last", "5m", "--predicate",
               'process == "IosProbe"'], 30, "app-log.txt"),
             (["shutdown", udid], 30, "shutdown.txt"),
