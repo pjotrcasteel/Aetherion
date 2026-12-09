@@ -7,3 +7,7 @@ Run `dotnet run --project Checks -c Release` from this folder; `dotnet publish B
 ## Strengthened acceptance
 
 Canonical face submission can be reversed by C# without changing world identity; Canvas negative control must show the farther amber cube, WebGL depth must still show green. Separate 2x2 opaque C# texture on diagnostic Canvas/WebGL surfaces checks every upscaled output pixel at DPR 1 and 2, not textured forest rendering. No final art or shader material pipeline approved.
+
+## P05.2b visual experiment
+
+Use Enchanted grove for a fixed portrait C# clearing with volumetric terrain, trees, rocks, ruin and mage. WebGL visual path adds one nearest-filtered 4x4 RGBA material multiplier texture with C# per-face texel-center UV; optional directional/ambient presentation shading and approximate local Fire lighting plus depth-tested cosmetic flame (eight C# frames). No actual shadow map, volumetric rays, fluid or reflection yet. The optional effect pass does not alter world/geometry or rebuild/upload the mesh. The visual verification preserves P05.2a checks, captures actual off/on screenshots, eight-frame GIF and controlled motion, validates canonical texture colors and compares raw frame windows. Software renderer only, no physical-device claim. Owner reviews actual look before merge.

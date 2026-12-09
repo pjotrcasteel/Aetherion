@@ -1,10 +1,12 @@
 // Browser transport and graphics API adapter only. C# owns fixture, projection and intents.
+import { createVisualRenderer } from "./visual-renderer.js";
 const background = [20, 36, 31];
 const floatsPerFace = 36;
 let stage, canvas, glCanvas, context, gl, program, buffer, viewportUniform, dotnet;
 let vertices, metadata, active = "canvas", resizeObserver, pointer, pending = Promise.resolve();
 let uploadMs = 0, uploads = 0, uploadBytes = 0, interopCalls = 0;
-let capabilities, texels;
+let capabilities, texels, visualRenderer;
+let phase = 0;
 function shader(type, source) {
     const s = gl.createShader(type);
     gl.shaderSource(s, source);
@@ -37,6 +39,7 @@ function setupGl() {
     gl.disable(gl.DITHER);
     gl.clearColor(background[0] / 255, background[1] / 255, background[2] / 255, 1);
     gl.clearDepth(1);
+    visualRenderer = createVisualRenderer(gl);
     const debug = gl.getExtension("WEBGL_debug_renderer_info");
     capabilities = { version: gl.getParameter(gl.VERSION), renderer: debug ? gl.getParameter(debug.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER),
         vendor: debug ? gl.getParameter(debug.UNMASKED_VENDOR_WEBGL) : gl.getParameter(gl.VENDOR),
@@ -95,9 +98,11 @@ export function start(reference) {
         setScene: size => enqueue(() => dotnet.invokeMethodAsync("SetScene", size)),
         choose,
         info: () => ({ ...metadata, active, dpr: devicePixelRatio, bufferWidth: canvas.width, bufferHeight: canvas.height,
-            uploadMs, uploads, uploadBytes, interopCalls, capabilities }),
+            uploadMs, uploads, uploadBytes, interopCalls, capabilities, phase }),
         reverseFaces: reverse => enqueue(() => dotnet.invokeMethodAsync("ReverseFaces", reverse)),
         textureProbe,
+        setEffects: enabled => enqueue(() => dotnet.invokeMethodAsync("SetEffects", enabled)),
+        setPhase,
         bench
     };
     return dimensions();
@@ -107,10 +112,19 @@ export function upload(bytes, info) {
     // One typed byte-array transfer per camera/fixture change, no interop per face or frame.
     vertices = new Float32Array(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength));
     metadata = info;
-    if (vertices.length !== info.faceCount * floatsPerFace) throw Error("Malformed face batch");
+    if (vertices.length !== info.faceCount * (info.visual ? 48 : floatsPerFace)) throw Error("Malformed face batch");
     sizeBuffers();
-    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-    gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.STATIC_DRAW);
+    phase = 0;
+    if (info.visual) {
+        visualRenderer.upload(vertices);
+        active = "webgl";
+        canvas.hidden = true;
+        glCanvas.hidden = false;
+    } else {
+        gl.bindVertexArray(null);
+        gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+        gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.STATIC_DRAW);
+    }
     if (gl.getError() !== gl.NO_ERROR) throw Error("WebGL upload failed");
     uploads++;
     interopCalls++;
@@ -128,6 +142,7 @@ export function intent(x,y) {
 }
 export function choose(name) {
     if (name !== "canvas" && name !== "webgl") throw Error("Unknown renderer");
+    if (metadata?.visual && name !== "webgl") throw Error("Visual materials require WebGL");
     active = name;
     canvas.hidden = active !== "canvas";
     glCanvas.hidden = active !== "webgl";
@@ -138,6 +153,10 @@ export function choose(name) {
 }
 function draw() {
     if (!vertices) return;
+    if (metadata.visual) {
+        visualRenderer.draw(metadata, phase);
+        return;
+    }
     if (active === "canvas") {
         context.fillStyle = "rgb(20,36,31)";
         context.fillRect(0, 0, metadata.width, metadata.height);
@@ -150,11 +169,27 @@ function draw() {
             context.fill();
         }
     } else {
+        gl.useProgram(program);
+        gl.bindVertexArray(null);
         gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
         gl.uniform2f(viewportUniform, metadata.width, metadata.height);
         gl.drawArrays(gl.TRIANGLES, 0, vertices.length / 6);
         if (gl.getError() !== gl.NO_ERROR) throw Error("WebGL draw failed");
     }
+}
+export function setMaterialTexture(bytes) {
+    visualRenderer.setTexture(bytes);
+}
+export function setEffects(enabled) {
+    if (!metadata?.visual) throw Error("Visual scene only");
+    metadata = { ...metadata, effects: enabled };
+    draw();
+}
+function setPhase(index) {
+    if (!metadata?.visual || !Number.isInteger(index) || index < 0 || index >= metadata.fireFrames.length)
+        throw Error("Invalid C# effect frame");
+    phase = index;
+    draw();
 }
 export function setTexture(bytes) {
     if (bytes.byteLength !== 16) throw Error("Invalid 2x2 RGBA texture");
@@ -212,6 +247,8 @@ async function bench(name, warmupMs, durationMs) {
     await new Promise(resolve => {
         const start = performance.now();
         function warm() {
+            if (metadata.visual && metadata.effects && metadata.fireFrames.length)
+                phase = Math.floor((performance.now() - start)/125) % metadata.fireFrames.length;
             draw();
             if (performance.now() - start >= warmupMs) resolve();
             else requestAnimationFrame(warm);
@@ -226,6 +263,8 @@ async function bench(name, warmupMs, durationMs) {
             if (last !== null) intervals.push(timestamp - last);
             last = timestamp;
             const begin = performance.now();
+            if (metadata.visual && metadata.effects && metadata.fireFrames.length)
+                phase = Math.floor((timestamp - start)/125) % metadata.fireFrames.length;
             draw();
             submission.push(performance.now() - begin);
             if (timestamp - start >= durationMs) resolve();
@@ -234,6 +273,6 @@ async function bench(name, warmupMs, durationMs) {
         requestAnimationFrame(frame);
     });
     return { backend: name, intervals, submission, warmupMs, durationMs, metadata: before,
-        drawCallsPerFrame: name === "webgl" ? 1 : metadata.faceCount, gpuMs: null,
+        drawCallsPerFrame: name === "webgl" ? (metadata.visual && metadata.effects && metadata.fireFrames.length ? 2 : 1) : metadata.faceCount, gpuMs: null,
         endRevision: metadata.revision, endUploads: uploads, heap: performance.memory ? performance.memory.usedJSHeapSize : null };
 }

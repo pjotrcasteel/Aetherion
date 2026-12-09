@@ -103,7 +103,8 @@
             worldDigest = geometry.WorldDigest, geometryDigest = geometry.GeometryDigest,
             prepMs = geometry.PreparationMs, originX = camera.OriginX, originY = camera.OriginY,
             scale = camera.Scale, revision = ++revision, canonical, reverseFaces, visual, effects,
-            fireFrames = visual && !canonical ? VoxelScene.FireFrames(camera) : Array.Empty<FireFrame>()
+            fireFrames = visual && !canonical ? VoxelScene.FireFrames(camera) : Array.Empty<FireFrame>(),
+            ambient = 0.82f, sunlight = 0.22f, fireLight = 0.65f
         });
     }
 

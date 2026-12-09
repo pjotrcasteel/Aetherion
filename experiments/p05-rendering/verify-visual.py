@@ -1,0 +1,131 @@
+"""Actual portrait captures and optional visual workload validation; no concept-art substitutes."""
+import functools
+import http.server
+import io
+import json
+import math
+import pathlib
+import statistics
+import threading
+from PIL import Image, ImageChops
+from playwright.sync_api import sync_playwright
+
+root = pathlib.Path(__file__).resolve().parent
+evidence = root / "evidence" / "visual"
+evidence.mkdir(parents=True, exist_ok=True)
+handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(root / "site"))
+
+def info(page):
+    return page.evaluate("window.probe.info()")
+
+def capture(page, name, full=False):
+    target = evidence / (name + ".png")
+    raw = page.screenshot(path=str(target)) if full else page.locator("#canvasgl").screenshot(path=str(target))
+    return Image.open(io.BytesIO(raw)).convert("RGB")
+
+def same_world(a,b):
+    assert a["worldDigest"] == b["worldDigest"]
+    assert a["geometryDigest"] == b["geometryDigest"]
+    assert a["revision"] == b["revision"] and a["uploads"] == b["uploads"]
+
+def percentile(values,p):
+    return sorted(values)[max(0,math.ceil(len(values)*p)-1)]
+
+def summary(sample,enabled):
+    intervals=sample["intervals"]
+    assert intervals and sum(intervals)>=9990
+    assert all(math.isfinite(x) and x>=0 for x in intervals+sample["submission"])
+    assert sample["endRevision"]==sample["metadata"]["revision"]
+    assert sample["endUploads"]==sample["metadata"]["uploads"]
+    assert sample["drawCallsPerFrame"]==(2 if enabled else 1)
+    return {"effects":enabled,"faces":sample["metadata"]["faceCount"],"frames":len(intervals),
+            "p50":percentile(intervals,.5),"p95":percentile(intervals,.95),"p99":percentile(intervals,.99),
+            "long":sum(x>33.333 for x in intervals),"submission_median":statistics.median(sample["submission"]),
+            "prep_ms":sample["metadata"]["prepMs"],"upload_ms":sample["metadata"]["uploadMs"],
+            "upload_bytes_total":sample["metadata"]["uploadBytes"],"draws":sample["drawCallsPerFrame"],
+            "heap":sample["heap"],"gpu_ms":None}
+
+with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
+    threading.Thread(target=server.serve_forever,daemon=True).start()
+    try:
+        with sync_playwright() as pw:
+            browser=pw.chromium.launch(args=["--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader"])
+            tests,samples,errors=[],[],[]
+            for w,h,dpr in [(390,844,1),(360,800,2)]:
+                ctx=browser.new_context(viewport={"width":w,"height":h},device_scale_factor=dpr,is_mobile=True,has_touch=True)
+                page=ctx.new_page()
+                page.on("pageerror",lambda e: errors.append(str(e)))
+                page.on("console",lambda msg:errors.append(msg.text) if msg.type=="error" else None)
+                page.on("requestfailed",lambda req:errors.append(str(req.failure)))
+                page.goto(f"http://127.0.0.1:{server.server_port}/Aetherion/")
+                page.locator('#stage[data-ready="true"]').wait_for(timeout=90000)
+                page.evaluate("window.probe.setScene(-2)")
+                m=info(page)
+                assert m["visual"] and not m["effects"] and m["faceCount"]==6
+                img=capture(page,f"material-{w}")
+                rx,ry=img.width/m["width"],img.height/m["height"]
+                # Near cube at (1,1,1), independent C# texture lookup: top 220, right 255, left 232.
+                for (dx,dy),color,tone in [((0,-12),(80,200,120),220),((12,6),(64,160,96),255),((-12,6),(48,120,72),232)]:
+                    actual=img.getpixel((round((m["originX"]+dx)*rx),round((m["originY"]+dy)*ry)))
+                    expected=tuple(round(v*tone/255) for v in color)
+                    assert max(abs(a-b) for a,b in zip(actual,expected))<=1,(actual,expected)
+                page.evaluate("window.probe.setScene(-1)")
+                page.evaluate("window.probe.setEffects(false)")
+                off=info(page)
+                assert off["voxelCount"]>128*128 and off["visual"] and len(off["fireFrames"])==8
+                dark=capture(page,f"forest-{w}-base")
+                capture(page,f"portrait-{w}-base",True)
+                page.evaluate("window.probe.setEffects(true)")
+                on=info(page)
+                same_world(off,on)
+                lit=capture(page,f"forest-{w}-lit")
+                capture(page,f"portrait-{w}-lit",True)
+                assert ImageChops.difference(dark,lit).getbbox() is not None
+                assert len(lit.getcolors(lit.width*lit.height))>40
+                frames=[]
+                for phase in range(8):
+                    page.evaluate("(p)=>window.probe.setPhase(p)",phase)
+                    frame=capture(page,f"motion-{w}-{phase}")
+                    frames.append(frame)
+                    same_world(on,info(page))
+                assert len({frame.tobytes() for frame in frames})>=4,"Fire frame animation did not change"
+                frames[0].save(evidence/f"motion-{w}.gif",save_all=True,append_images=frames[1:],duration=125,loop=0,disposal=2)
+                stage=page.locator("#stage").bounding_box()
+                page.touchscreen.tap(stage["x"]+on["originX"],stage["y"]+stage["height"]*.6)
+                page.wait_for_function("document.querySelector('#intent').dataset.x !== undefined")
+                cdp=ctx.new_cdp_session(page)
+                x,y=stage["x"]+stage["width"]/2,stage["y"]+stage["height"]*.6
+                cdp.send("Input.dispatchTouchEvent",{"type":"touchStart","touchPoints":[{"x":x,"y":y}]})
+                cdp.send("Input.dispatchTouchEvent",{"type":"touchMove","touchPoints":[{"x":x+20,"y":y+15}]})
+                cdp.send("Input.dispatchTouchEvent",{"type":"touchEnd","touchPoints":[]})
+                page.wait_for_function("(r)=>window.probe.info().revision>r",arg=on["revision"])
+                shifted=info(page)
+                assert shifted["worldDigest"]==on["worldDigest"] and shifted["geometryDigest"]!=on["geometryDigest"]
+                assert abs(shifted["originX"]-on["originX"]-20)<1
+                capture(page,f"forest-{w}-panned")
+                page.evaluate("window.probe.setScene(-1)")
+                stable=info(page)
+                assert stable["geometryDigest"]==on["geometryDigest"]
+                tests.append({"viewport":[w,h],"dpr":dpr,"world":on["worldDigest"],"geometry":on["geometryDigest"],
+                              "faces":on["faceCount"],"voxels":on["voxelCount"],"material_probes":3,"motion_frames":8})
+                if w==390:
+                    capabilities=stable["capabilities"]
+                    for repeat in range(3):
+                        for enabled in ([False,True] if repeat%2==0 else [True,False]):
+                            page.evaluate("(e)=>window.probe.setEffects(e)",enabled)
+                            raw=page.evaluate("window.probe.bench('webgl',3000,10000)")
+                            assert raw["metadata"]["geometryDigest"]==stable["geometryDigest"]
+                            assert raw["metadata"]["worldDigest"]==stable["worldDigest"]
+                            sample=summary(raw,enabled)
+                            samples.append(sample)
+                            (evidence/f"frames-{repeat}-{enabled}.json").write_text(json.dumps(raw,indent=2))
+                            print(json.dumps(sample),flush=True)
+                ctx.close()
+            assert not errors,errors
+            report={"result":"pass","browser":browser.version,"environment":"desktop Chromium SwiftShader software, not physical hardware",
+                    "capabilities":capabilities,"tests":tests,"samples":samples,
+                    "notes":"Base and lit use identical C# geometry; material sample actual mesh path, optional approximate screen-space lighting and depth-tested cosmetic flame. No shadow map, actual volumetric rays or final artwork. GPU execution timing unavailable."}
+            (evidence/"summary.json").write_text(json.dumps(report,indent=2))
+            browser.close()
+    finally:
+        server.shutdown()
