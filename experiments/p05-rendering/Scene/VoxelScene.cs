@@ -29,7 +29,7 @@ internal readonly record struct Face(Cell Cell, int Axis, int Color)
 }
 
 /// <summary>Disposable read-only fixture. Each occupied cell is one source-artwork voxel.</summary>
-public sealed class VoxelScene
+public sealed partial class VoxelScene
 {
     private readonly Dictionary<Cell, int> cells;
     private readonly Face[] faces;

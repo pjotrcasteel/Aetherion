@@ -51,4 +51,16 @@ foreach (var size in new[] { 32, 100, 224 })
     reports.Add(new { size, geometry.FaceCount, geometry.VoxelCount, geometry.WorldDigest, geometry.GeometryDigest, geometry.PreparationMs });
 }
 Console.WriteLine("REPORT " + JsonSerializer.Serialize(reports));
+var clearing = VoxelScene.Clearing();
+var view = clearing.VisualCamera(390, 740);
+var visual = clearing.BuildVisual(view);
+Require(clearing.VoxelCount > 128 * 128, "visual forest real volumetric occupancy");
+Require(visual.Bytes.Length == visual.FaceCount * 192, "visual vertex UV stride");
+Require(visual.WorldDigest == clearing.Build(view).WorldDigest, "visual shares authoritative fixture");
+Require(visual.GeometryDigest == clearing.BuildVisual(view).GeometryDigest, "visual geometry deterministic");
+Require(clearing.WorldDigest == VoxelScene.Clearing().WorldDigest, "visual world deterministic");
+Require(clearing.BuildVisual(view.Pan(12, -9)).WorldDigest == visual.WorldDigest, "visual camera does not mutate world");
+Require(VoxelScene.MaterialTexture().Length == 64, "four by four RGBA texture");
+Require(VoxelScene.FireFrames(view).Length == 8, "eight deterministic effect frames");
+Console.WriteLine("VISUAL " + JsonSerializer.Serialize(new { visual.FaceCount, visual.VoxelCount, visual.WorldDigest, visual.GeometryDigest, visual.PreparationMs }));
 Console.WriteLine("PASS ALL");

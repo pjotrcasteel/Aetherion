@@ -1,6 +1,6 @@
 # P05.2b — Bounded visual identity experiment proposal
 
-Status: PROPOSED — owner approval required, 2026-12-09. [Documentation issue #291](https://github.com/pjotrcasteel/Aetherion/issues/291). Builds on [P05.2a evidence](P05-RENDERING-EVIDENCE.md), [P05 plan](P05-RUNTIME-RENDERING-PROPOSAL.md), [Brand Bible](../identity/BRAND-BIBLE.md) and [presentation boundaries](../architecture/decisions/ADR-0006-presentation-boundaries.md). No final art, renderer or production authorization.
+Status: owner authorized isolated P05.2b experiment 2026-12-09 ([issue #293](https://github.com/pjotrcasteel/Aetherion/issues/293)); visual acceptance pending. [Documentation issue #291](https://github.com/pjotrcasteel/Aetherion/issues/291). Builds on [P05.2a evidence](P05-RENDERING-EVIDENCE.md), [P05 plan](P05-RUNTIME-RENDERING-PROPOSAL.md), [Brand Bible](../identity/BRAND-BIBLE.md) and [presentation boundaries](../architecture/decisions/ADR-0006-presentation-boundaries.md). No final art, renderer or production authorization.
 
 ## Visual target
 
@@ -16,4 +16,4 @@ One beautiful, inviting but mysterious forest clearing, not a complete Hunt. Por
 
 ## Scope gate
 
-Approve this bounded experiment to begin implementation in one issue/PR after documentation closure. P05.2c–e remain proposals; exact native device capabilities, long-running performance and final technology choices remain open. No production implementation or ChatGPT Work before P10. Documentation self-review only; no P05.2b rendering or performance results yet.
+Owner approved this bounded experiment. One issue/PR; actual screenshots and motion require separate simple owner visual review. P05.2c–e remain proposals; exact native device capabilities, long-running performance and final technology choices remain open. No production implementation or ChatGPT Work before P10. Documentation self-review only; no P05.2b rendering or performance results yet.
