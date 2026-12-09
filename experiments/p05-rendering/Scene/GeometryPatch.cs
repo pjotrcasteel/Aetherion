@@ -5,6 +5,17 @@ namespace Aetherion.Experiments.Rendering;
 public sealed record GeometryPatch(int OldLength, int NewLength, int PrefixBytes, int SuffixBytes, byte[] Changed)
 {
     public const int RecordBytes = 192;
+    private const int CapacityStep = 1024 * 1024;
+
+    // Reserve bounded headroom for newly exposed faces. Destruction may grow a mesh.
+    public static int ReserveCapacity(int length)
+    {
+        if (length < 0 || length % RecordBytes != 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(length));
+        }
+        return checked((length / CapacityStep + 1) * CapacityStep);
+    }
 
     public static GeometryPatch Create(byte[] before, byte[] after)
     {

@@ -123,7 +123,7 @@ export function upload(bytes, info) {
     phase = 0;
     spritesVisible = true;
     if (info.visual) {
-        visualRenderer.upload(vertices);
+        visualRenderer.upload(vertices,info.bufferCapacityBytes);
         active = "webgl";
         canvas.hidden = true;
         glCanvas.hidden = false;
@@ -146,6 +146,7 @@ export function uploadPatch(bytes,info,patch) {
     if(!metadata?.visual || !metadata.damage || !info.visual || !info.damage ||
         metadata.geometryDigest!==patch.baseGeometryDigest ||
         patch.newLength!==(info.faceCount+info.spriteCount)*192 ||
+        metadata.bufferCapacityBytes!==info.bufferCapacityBytes || patch.newLength>info.bufferCapacityBytes ||
         metadata.width!==info.width || metadata.height!==info.height ||
         metadata.scale!==info.scale || metadata.originX!==info.originX || metadata.originY!==info.originY)
         throw Error("Visual patch baseline mismatch");

@@ -73,10 +73,18 @@ export function createVisualRenderer(gl) {
             gl.activeTexture(gl.TEXTURE0);
             if(gl.getError()!==gl.NO_ERROR)throw Error("Ground shade upload failed");
         },
-        upload(data) {
+        upload(data,capacity) {
+            if(!Number.isSafeInteger(capacity)||capacity<data.byteLength||capacity%4)
+                throw Error("Invalid visual buffer capacity");
             gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,vbo);
-            gl.bufferData(gl.ARRAY_BUFFER,data,gl.DYNAMIC_DRAW);count=data.length/8;
-            capacityBytes=data.byteLength;
+            if(capacity===data.byteLength) {
+                gl.bufferData(gl.ARRAY_BUFFER,data,gl.DYNAMIC_DRAW);
+            } else {
+                gl.bufferData(gl.ARRAY_BUFFER,capacity,gl.DYNAMIC_DRAW);
+                if(data.byteLength)gl.bufferSubData(gl.ARRAY_BUFFER,0,data);
+            }
+            count=data.length/8;
+            capacityBytes=capacity;
             gl.bindVertexArray(null);
         },
         patch(bytes,p) {

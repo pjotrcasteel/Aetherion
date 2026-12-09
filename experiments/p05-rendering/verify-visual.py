@@ -163,6 +163,9 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
                 assert local["impact"]["candidateCells"]<reference["impact"]["candidateCells"]
                 assert local["impact"]["stoneRemoved"]==reference["impact"]["stoneRemoved"]
                 assert local["impact"]["groundRemoved"]==reference["impact"]["groundRemoved"]
+                print(json.dumps({"reference_mode":reference["lastUploadMode"],"localized_mode":local["lastUploadMode"],
+                    "before_capacity":reset["bufferCapacityBytes"],"after_capacity":local["bufferCapacityBytes"],
+                    "patch":local["lastPatch"]}),flush=True)
                 assert reference["lastUploadMode"]=="full" and local["lastUploadMode"]=="patch"
                 transfer=local["uploadBytes"]-reset["uploadBytes"]
                 reference_transfer=reference["uploadBytes"]-before["uploadBytes"]
@@ -170,6 +173,9 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
                 assert transfer==local["lastPatch"]["transferredBytes"]
                 assert local["lastPatch"]["newLength"]==reference_transfer
                 assert local["lastPatch"]["capacityBytes"]>=reference_transfer
+                assert local["lastPatch"]["newLength"]>local["lastPatch"]["oldLength"]
+                assert local["lastPatch"]["capacityBytes"]==reset["bufferCapacityBytes"]==local["bufferCapacityBytes"]
+                assert 0<reset["bufferCapacityBytes"]-local["lastPatch"]["oldLength"]<=1024*1024
                 assert local["lastPatch"]["prefixBytes"]+transfer+local["lastPatch"]["suffixBytes"]==reference_transfer
                 assert page.evaluate("window.probe.impact(true)")==0
                 same_world(local,info(page))

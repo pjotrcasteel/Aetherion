@@ -33,6 +33,7 @@
     private bool damage, impactFocus;
     private ImpactMetrics? lastImpact;
     private Geometry? previousDamageGeometry;
+    private int damageCapacityBytes;
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
@@ -62,6 +63,7 @@
         impactFocus = false;
         lastImpact = null;
         previousDamageGeometry = null;
+        damageCapacityBytes = 0;
         scene = canonical ? VoxelScene.Canonical() : damage ? VoxelScene.DamageFixture() : visual ? VoxelScene.Clearing() : VoxelScene.Forest(size);
         if (visual && !canonical)
         {
@@ -140,9 +142,11 @@
     {
         var geometry = visual ? scene.BuildVisual(camera) : scene.Build(camera, reverseFaces);
         var previous = previousDamageGeometry;
+        var canPatch = damage && allowPatch && previous is not null && geometry.Bytes.Length <= damageCapacityBytes;
+        var capacity = canPatch ? damageCapacityBytes : damage ? GeometryPatch.ReserveCapacity(geometry.Bytes.Length) : geometry.Bytes.Length;
         var info = new
         {
-            width, height, faceCount = geometry.FaceCount, voxelCount = geometry.VoxelCount,
+            width, height, faceCount = geometry.FaceCount, voxelCount = geometry.VoxelCount, bufferCapacityBytes = capacity,
             spriteCount = visual ? scene.SpriteCount : 0,
             treeCount = visual ? scene.TreeCount : 0, vegetationCount = visual ? scene.VegetationCount : 0,
             worldSize = scene.Size, depthRange = camera.DepthRange,
@@ -153,7 +157,7 @@
             ambient = 0.91f, sunlight = 0.31f, fireLight = 0.67f
         };
         // Only a mutation at the same camera can reuse the last visual batch.
-        if (damage && allowPatch && previous is not null && geometry.Bytes.Length <= previous.Bytes.Length)
+        if (canPatch && previous is not null)
         {
             var patch = GeometryPatch.Create(previous.Bytes,geometry.Bytes);
             await module!.InvokeVoidAsync("uploadPatch",patch.Changed,info,new
@@ -167,6 +171,7 @@
             await module!.InvokeVoidAsync("upload",geometry.Bytes,info);
         }
         previousDamageGeometry = damage ? geometry : null;
+        damageCapacityBytes = damage ? capacity : 0;
     }
 
     private async Task Backend(string name) => await module!.InvokeVoidAsync("choose", visual ? "webgl" : name);

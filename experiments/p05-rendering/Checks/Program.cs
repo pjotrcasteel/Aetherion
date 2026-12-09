@@ -133,5 +133,9 @@ var syntheticAfter=sampleRecord.Concat(thirdRecord).ToArray();
 var shiftedPatch=GeometryPatch.Create(syntheticBefore,syntheticAfter);
 Require(shiftedPatch.PrefixBytes==GeometryPatch.RecordBytes && shiftedPatch.SuffixBytes==GeometryPatch.RecordBytes &&
     shiftedPatch.Changed.Length==0 && shiftedPatch.Reconstruct(syntheticBefore).SequenceEqual(syntheticAfter), "shifted suffix survives removal with empty patch payload");
-Console.WriteLine("PATCH " + JsonSerializer.Serialize(new { patch.OldLength,patch.NewLength,patch.PrefixBytes,patch.SuffixBytes,Changed=patch.Changed.Length }));
+var reservedCapacity=GeometryPatch.ReserveCapacity(patch.OldLength);
+Require(patch.NewLength>patch.OldLength && patch.NewLength<=reservedCapacity, "destruction grows geometry but fits reserved buffer");
+Require(reservedCapacity-patch.OldLength>0 && reservedCapacity-patch.OldLength<=1024*1024, "buffer headroom stays bounded");
+Require(GeometryPatch.ReserveCapacity(0)==1024*1024, "empty visual batch has bounded growth capacity");
+Console.WriteLine("PATCH " + JsonSerializer.Serialize(new { patch.OldLength,patch.NewLength,patch.PrefixBytes,patch.SuffixBytes,Changed=patch.Changed.Length,ReservedCapacity=reservedCapacity }));
 Console.WriteLine("PASS ALL");
