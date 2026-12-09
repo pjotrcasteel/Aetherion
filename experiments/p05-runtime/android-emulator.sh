@@ -20,7 +20,14 @@ image='system-images;android-35;google_apis;x86_64'
 export PATH="$sdk/platform-tools:$sdk/emulator:$PATH"
 test -x "$sdk/platform-tools/adb"
 adb version | tee evidence/android/adb-version.txt
-"$sdk/emulator/emulator" -version > evidence/android/emulator-version.txt 2>&1
+qemu="$sdk/emulator/qemu/linux-x86_64/qemu-system-x86_64"
+test -x "$qemu"
+ldd "$qemu" | tee evidence/android/emulator-libraries.txt
+if grep -q "not found" evidence/android/emulator-libraries.txt; then
+    echo "Missing emulator host dependencies" >&2
+    exit 1
+fi
+"$sdk/emulator/emulator" -version 2>&1 | tee evidence/android/emulator-version.txt
 adb start-server
 printf 'no\n' | "$sdk/cmdline-tools/latest/bin/avdmanager" create avd --force -n aetherion-p05 -k "$image"
 "$sdk/emulator/emulator" -avd aetherion-p05 -no-window -no-audio -no-snapshot -no-boot-anim -gpu swiftshader_indirect > evidence/android/emulator.txt 2>&1 &
