@@ -16,13 +16,20 @@ export function createVisualRenderer(gl) {
     }
     const material=make(
         '#version 300 es\nprecision highp float;\nlayout(location=0) in vec3 point;\nlayout(location=1) in vec3 color;\nlayout(location=2) in vec2 uv;\nuniform vec2 viewport;\nout vec3 rgb;\nout vec2 tex;\nout vec2 pos;\nvoid main(){gl_Position=vec4(point.x/viewport.x*2.0-1.0,1.0-point.y/viewport.y*2.0,point.z,1.0);rgb=color/255.0;tex=uv;pos=point.xy;}',
-        '#version 300 es\nprecision highp float;\nin vec3 rgb;\nin vec2 tex;\nin vec2 pos;\nuniform sampler2D atlas;\nuniform vec2 viewport;\nuniform bool effects;\nuniform vec4 fire;\nuniform vec3 light;\nout vec4 pixel;\nvoid main(){vec4 sampleColor=texture(atlas,tex);if(sampleColor.a<.5)discard;vec3 base=rgb*sampleColor.rgb;if(effects){float sun=clamp(1.0-pos.x/viewport.x,0.0,1.0);vec3 tint=vec3(light.x-0.05,light.x+0.03,light.x+0.11)+vec3(1.0,.83,.44)*sun*light.y;float glow=max(0.0,1.0-length(pos-fire.xy)/max(1.0,fire.z*5.0));base=base*tint+vec3(1.0,.38,.07)*glow*glow*light.z*fire.w;}pixel=vec4(clamp(base,0.0,1.0),1.0);}'
+        '#version 300 es\nprecision highp float;\nin vec3 rgb;\nin vec2 tex;\nin vec2 pos;\nuniform sampler2D atlas;\nuniform vec2 viewport;\nuniform bool effects;\nuniform vec4 fire;\nuniform vec3 light;\nuniform sampler2D shadeMap;\nuniform vec4 ground;\nuniform bool terrain;\nout vec4 pixel;\nvoid main(){vec4 sampleColor=texture(atlas,tex);if(sampleColor.a<.5)discard;vec3 base=rgb*sampleColor.rgb;if(effects){vec2 local=(pos-ground.xy)/ground.z;vec2 world=vec2(local.y+1.0+local.x*.5,local.y+1.0-local.x*.5);float sun=.5+.5*sin(world.x*.055+world.y*.037)*cos(world.y*.043-world.x*.028);vec3 tint=vec3(light.x-0.03,light.x,light.x+0.06)+vec3(1.0,.86,.54)*sun*light.y;if(terrain)tint*=texture(shadeMap,clamp(world/ground.w,0.0,1.0)).r;float glow=max(0.0,1.0-length(pos-fire.xy)/max(1.0,fire.z*5.0));base=base*tint+vec3(1.0,.38,.07)*glow*glow*light.z*fire.w;}pixel=vec4(clamp(base,0.0,1.0),1.0);}'
     );
     const flame=make(
         '#version 300 es\nprecision highp float;\nuniform float depth;\nvoid main(){vec2 xy=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));gl_Position=vec4(xy*2.0-1.0,depth,1.0);}',
         '#version 300 es\nprecision highp float;\nuniform vec2 viewport;\nuniform vec2 bufferSize;\nuniform vec4 fire;\nuniform vec2 spark;\nuniform float cell;\nout vec4 pixel;\nvoid main(){vec2 pos=vec2(gl_FragCoord.x/bufferSize.x*viewport.x,(1.0-gl_FragCoord.y/bufferSize.y)*viewport.y);vec2 q=(floor((pos-fire.xy)/cell)+0.5)*cell;float taper=max(.2,1.0-abs(q.y+fire.z*.15)/fire.z);float d=abs(q.x)/(fire.z*taper)+abs(q.y+fire.z*.2)/fire.z;vec2 sp=floor((pos-spark)/cell)+.5;if(length(sp)<.9){pixel=vec4(1.0,.83,.30,1.0);return;}if(d>1.0)discard;pixel=d<.33?vec4(1.0,1.0,.73,1.0):d<.65?vec4(1.0,.71,.18,1.0):vec4(.98,.28,.05,1.0);}'
     );
-    const vao=gl.createVertexArray(), empty=gl.createVertexArray(), vbo=gl.createBuffer(), texture=gl.createTexture(), spriteTexture=gl.createTexture();
+    const vao=gl.createVertexArray(), empty=gl.createVertexArray(), vbo=gl.createBuffer(), texture=gl.createTexture(), spriteTexture=gl.createTexture(), shadeTexture=gl.createTexture();
+    gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,shadeTexture);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.R8,1,1,0,gl.RED,gl.UNSIGNED_BYTE,new Uint8Array([255]));
+    gl.activeTexture(gl.TEXTURE0);
     gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,vbo);
     for(const [index,count,offset] of [[0,3,0],[1,3,12],[2,2,24]]) {
         gl.enableVertexAttribArray(index);gl.vertexAttribPointer(index,count,gl.FLOAT,false,32,offset);
@@ -30,7 +37,8 @@ export function createVisualRenderer(gl) {
     gl.bindVertexArray(null);
     const uniform=(p,n)=>gl.getUniformLocation(p,n);
     const m={viewport:uniform(material,"viewport"),atlas:uniform(material,"atlas"),effects:uniform(material,"effects"),
-        fire:uniform(material,"fire"),light:uniform(material,"light")};
+        fire:uniform(material,"fire"),light:uniform(material,"light"),shade:uniform(material,"shadeMap"),
+        ground:uniform(material,"ground"),terrain:uniform(material,"terrain")};
     const f={depth:uniform(flame,"depth"),viewport:uniform(flame,"viewport"),bufferSize:uniform(flame,"bufferSize"),
         fire:uniform(flame,"fire"),spark:uniform(flame,"spark"),cell:uniform(flame,"cell")};
     let count=0;
@@ -46,14 +54,23 @@ export function createVisualRenderer(gl) {
             if(gl.getError()!==gl.NO_ERROR)throw Error("Material texture upload failed");
         },
         setSpriteTexture(bytes) {
-            if(bytes.byteLength!==128*64*4)throw Error("Expected prepared sprite atlas");
+            if(bytes.byteLength!==256*128*4)throw Error("Expected prepared sprite atlas");
             gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,spriteTexture);
             gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);
             gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
             gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
             gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
-            gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,128,64,0,gl.RGBA,gl.UNSIGNED_BYTE,bytes);
+            gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,256,128,0,gl.RGBA,gl.UNSIGNED_BYTE,bytes);
             if(gl.getError()!==gl.NO_ERROR)throw Error("Sprite atlas upload failed");
+        },
+        setGroundShade(bytes,size) {
+            if(bytes.byteLength!==size*size)throw Error("Invalid ground shade map");
+            gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,shadeTexture);
+            gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
+            gl.texImage2D(gl.TEXTURE_2D,0,gl.R8,size,size,0,gl.RED,gl.UNSIGNED_BYTE,bytes);
+            gl.pixelStorei(gl.UNPACK_ALIGNMENT,4);
+            gl.activeTexture(gl.TEXTURE0);
+            if(gl.getError()!==gl.NO_ERROR)throw Error("Ground shade upload failed");
         },
         upload(data) {
             gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,vbo);
@@ -68,6 +85,8 @@ export function createVisualRenderer(gl) {
             gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texture);
             gl.uniform1i(m.atlas,0);gl.uniform2f(m.viewport,info.width,info.height);
             gl.uniform1i(m.effects,enabled?1:0);
+            gl.uniform1i(m.shade,1);gl.uniform1i(m.terrain,1);
+            gl.uniform4f(m.ground,info.originX,info.originY,info.scale,info.worldSize);
             gl.uniform3f(m.light,info.ambient,info.sunlight,info.fireLight);
             gl.uniform4f(m.fire,frame?.x??0,frame?.y??0,frame?.radius??1,frame?.pulse??0);
             const terrainVertices=info.faceCount*6;
@@ -75,6 +94,7 @@ export function createVisualRenderer(gl) {
             gl.drawArrays(gl.TRIANGLES,0,terrainVertices);
             if(spritesVisible && info.spriteCount) {
                 gl.bindTexture(gl.TEXTURE_2D,spriteTexture);
+                gl.uniform1i(m.terrain,0);
                 gl.drawArrays(gl.TRIANGLES,terrainVertices,info.spriteCount*6);
             }
             if(enabled) {

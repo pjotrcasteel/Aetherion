@@ -184,20 +184,24 @@ export function setMaterialTexture(bytes) {
 }
 export async function setSpriteTexture(bytes, regions) {
     // One-time graphics asset preparation only. C# supplies source/target rectangles and root anchors.
-    const response = await fetch(new URL("./art/live-trees.png", import.meta.url));
-    if (!response.ok) throw Error("Missing historical tree artwork");
-    const bitmap = await createImageBitmap(await response.blob());
+    const bitmaps = [];
     try {
-        if (bitmap.width !== 768 || bitmap.height !== 448) throw Error("Unexpected source atlas dimensions");
+        for (const [file,w,h] of [["live-trees.png",768,448],["forest-kit.png",1024,833]]) {
+            const response = await fetch(new URL("./art/"+file, import.meta.url));
+            if (!response.ok) throw Error("Missing historical artwork");
+            const bitmap = await createImageBitmap(await response.blob());
+            bitmaps.push(bitmap);
+            if (bitmap.width !== w || bitmap.height !== h) throw Error("Unexpected source atlas dimensions");
+        }
         const atlas = document.createElement("canvas");
-        atlas.width = 128;
-        atlas.height = 64;
+        atlas.width = 256;
+        atlas.height = 128;
         const ctx = atlas.getContext("2d", {willReadFrequently:true});
         ctx.imageSmoothingEnabled = false;
         ctx.putImageData(new ImageData(new Uint8ClampedArray(bytes), atlas.width, atlas.height), 0, 0);
         const stats = [];
         for (const r of regions) {
-            ctx.drawImage(bitmap, r.sourceX, r.sourceY, r.sourceWidth, r.sourceHeight, r.x, r.y, r.width, r.height);
+            ctx.drawImage(bitmaps[r.sourceAtlas], r.sourceX, r.sourceY, r.sourceWidth, r.sourceHeight, r.x, r.y, r.width, r.height);
             const pixels = ctx.getImageData(r.x,r.y,r.width,r.height).data;
             const colors = new Set();
             let opaque = 0, transparent = 0;
@@ -207,12 +211,15 @@ export async function setSpriteTexture(bytes, regions) {
                     colors.add((pixels[i]<<16)|(pixels[i+1]<<8)|pixels[i+2]);
                 } else transparent++;
             }
-            if (opaque === 0 || transparent === 0 || colors.size < 3) throw Error("Invalid tree crop");
+            if (opaque === 0 || transparent === 0 || colors.size < 2) throw Error("Invalid artwork crop");
             stats.push({opaque,transparent,colors:colors.size});
         }
-        spriteAtlasInfo = {width:atlas.width,height:atlas.height,treeRegions:stats};
+        spriteAtlasInfo = {width:atlas.width,height:atlas.height,treeRegions:stats.slice(0,6),vegetationRegions:stats.slice(6)};
         visualRenderer.setSpriteTexture(new Uint8Array(ctx.getImageData(0,0,atlas.width,atlas.height).data));
-    } finally { bitmap.close(); }
+    } finally { for (const bitmap of bitmaps) bitmap.close(); }
+}
+export function setGroundShade(bytes,size) {
+    visualRenderer.setGroundShade(bytes,size);
 }
 export function setEffects(enabled) {
     if (!metadata?.visual) throw Error("Visual scene only");

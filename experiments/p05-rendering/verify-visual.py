@@ -72,10 +72,12 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
                 page.evaluate("window.probe.setScene(-1)")
                 page.evaluate("window.probe.setEffects(false)")
                 off=info(page)
-                assert 128*128<off["voxelCount"]<19000 and off["spriteCount"]==19 and off["visual"] and len(off["fireFrames"])==8
+                assert 224*224<off["voxelCount"]<55000 and off["treeCount"]==18 and off["vegetationCount"]>50
+                assert off["spriteCount"]==off["treeCount"]+off["vegetationCount"]+1 and off["visual"] and len(off["fireFrames"])==8
                 atlas=off["spriteAtlasInfo"]
-                assert (atlas["width"],atlas["height"])==(128,64) and len(atlas["treeRegions"])==6
+                assert (atlas["width"],atlas["height"])==(256,128) and len(atlas["treeRegions"])==6 and len(atlas["vegetationRegions"])==4
                 assert all(r["opaque"]>0 and r["transparent"]>0 and r["colors"]>=3 for r in atlas["treeRegions"])
+                assert all(r["opaque"]>0 and r["transparent"]>0 and r["colors"]>=2 for r in atlas["vegetationRegions"])
                 page.evaluate("window.probe.setSpritesVisible(false)")
                 terrain_only=capture(page,f"terrain-only-{w}")
                 same_world(off,info(page))
@@ -115,7 +117,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
                 stable=info(page)
                 assert stable["geometryDigest"]==on["geometryDigest"]
                 tests.append({"viewport":[w,h],"dpr":dpr,"world":on["worldDigest"],"geometry":on["geometryDigest"],
-                              "faces":on["faceCount"],"voxels":on["voxelCount"],"sprites":on["spriteCount"],"sprite_atlas":atlas,"material_probes":3,"motion_frames":8})
+                              "faces":on["faceCount"],"voxels":on["voxelCount"],"sprites":on["spriteCount"],"trees":on["treeCount"],"vegetation":on["vegetationCount"],"sprite_atlas":atlas,"material_probes":3,"motion_frames":8})
                 if w==390:
                     capabilities=stable["capabilities"]
                     for repeat in range(3):
@@ -132,7 +134,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
             assert not errors,errors
             report={"result":"pass","browser":browser.version,"environment":"desktop Chromium SwiftShader software, not physical hardware",
                     "capabilities":capabilities,"tests":tests,"samples":samples,
-                    "notes":"Base and lit use identical C# geometry; material sample actual mesh path, optional approximate screen-space lighting and depth-tested cosmetic flame. No shadow map, actual volumetric rays or final artwork. GPU execution timing unavailable."}
+                    "notes":"Base and lit use identical C# geometry; material sample actual mesh path, optional world-anchored dappled tint and approximate tree ground shade, depth-tested cosmetic flame. No physical shadow rays, volumetric rays or final artwork. GPU execution timing unavailable."}
             (evidence/"summary.json").write_text(json.dumps(report,indent=2))
             browser.close()
     finally:

@@ -51,6 +51,10 @@
         canonical = size is 0 or -2;
         effects = visual && !canonical;
         scene = canonical ? VoxelScene.Canonical() : visual ? VoxelScene.Clearing() : VoxelScene.Forest(size);
+        if (visual && !canonical)
+        {
+            await module!.InvokeVoidAsync("setGroundShade", scene.GroundShadeTexture(), scene.Size);
+        }
         await Resize(width, height);
     }
 
@@ -102,11 +106,13 @@
         {
             width, height, faceCount = geometry.FaceCount, voxelCount = geometry.VoxelCount,
             spriteCount = visual ? scene.SpriteCount : 0,
+            treeCount = visual ? scene.TreeCount : 0, vegetationCount = visual ? scene.VegetationCount : 0,
+            worldSize = scene.Size,
             worldDigest = geometry.WorldDigest, geometryDigest = geometry.GeometryDigest,
             prepMs = geometry.PreparationMs, originX = camera.OriginX, originY = camera.OriginY,
             scale = camera.Scale, revision = ++revision, canonical, reverseFaces, visual, effects,
             fireFrames = visual && !canonical ? VoxelScene.FireFrames(camera) : Array.Empty<FireFrame>(),
-            ambient = 0.82f, sunlight = 0.22f, fireLight = 0.65f
+            ambient = 0.91f, sunlight = 0.31f, fireLight = 0.67f
         });
     }
 

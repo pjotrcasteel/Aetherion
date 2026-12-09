@@ -11,33 +11,33 @@ public sealed partial class VoxelScene
     // Fixed handcrafted-style fixture; every occupied coordinate is one source-artwork voxel.
     public static VoxelScene Clearing()
     {
-        const int size = 128;
+        const int size = 224;
+        static int At(int coordinate) => coordinate * 7 / 4;
         var occupied = new Dictionary<Cell, int>(size * size * 2);
         static uint Noise(int x, int y, int z = 0) => unchecked((uint)(x * 73856093 ^ y * 19349663 ^ z * 83492791));
         int Pick(int[] colors, int x, int y, int z = 0) => colors[Noise(x,y,z) % (uint)colors.Length];
-        int[] grass = [0x345A3C, 0x3B6644, 0x426D48, 0x4B754D, 0x365F40, 0x507D50];
-        int[] path = [0x8F7953, 0x9C855D, 0xA38C61, 0x927D57, 0xA9946B];
+        int[] grass = [0x365D3F, 0x43734A, 0x4B7D51, 0x56834F, 0x3A6949, 0x648B50];
+        int[] path = [0x92764C, 0xA18758, 0xAD9363, 0x9A8055, 0xB49D6C];
         int[] stone = [0x758986, 0x8F9D91, 0x617675, 0xA5AB96, 0x556A69];
 
+        var vegetation = new List<GroveObject>();
         for (var x = 0; x < size; x++)
         for (var y = 0; y < size; y++)
         {
-            var along = x + y;
-            var distance = Math.Abs(x - y - 5 * Math.Sin(along * 0.052) - 2 * Math.Sin(along * 0.12));
+            var along = (x + y) * 4.0 / 7;
+            var distance = Math.Abs((x - y) * 4.0 / 7 - 5 * Math.Sin(along * 0.052) - 2 * Math.Sin(along * 0.12));
             var pathWidth = 5.4 + 1.6 * Math.Sin(along * 0.035);
             var isPath = distance < pathWidth;
             // Coherent patches plus sparse grain rather than uniformly noisy checkerboard ground.
             var edge = distance < pathWidth + 2 && Noise(x,y) % 3 == 0;
             var detail = Noise(x,y) % 7 == 0;
             var colors = isPath || edge ? path : grass;
-            occupied[new(x,y,0)] = detail ? Pick(colors,x,y) : Pick(colors,x/5,y/5);
-            if (!isPath && Noise(x,y) % 31 == 0)
+            occupied[new(x,y,0)] = detail ? Pick(colors,x,y) : Pick(colors,x/7,y/7);
+            // Sparse deterministic understory sprites; cosmetic, no terrain occupancy or collider.
+            if (distance > pathWidth + 3 && x > 8 && y > 8 && x < size - 8 && y < size - 8 &&
+                Noise(x,y) % 211 == 0)
             {
-                occupied[new(x,y,1)] = Pick([0x69A966,0x88BC72,0x387B58],x,y);
-            }
-            if (!isPath && Noise(x,y) % 173 == 0)
-            {
-                occupied[new(x,y,1)] = Pick([0xD6B95C,0xD6A3CA,0xA1CBE0],x,y);
+                vegetation.Add(new GroveObject(x,y,6+(int)(Noise(x,y,2)%4),0,0));
             }
         }
 
@@ -51,10 +51,12 @@ public sealed partial class VoxelScene
             (101,123,18,6),(123,99,19,6)
         ];
         // Objects have explicit independent fixture descriptors, not baked tree canopy terrain voxels.
-        var entities = trees.Select((t,i) => new GroveObject(t.X,t.Y,(i*5+i/3)%6,2,t.H)).ToList();
+        var entities = trees.Select((t,i) => new GroveObject(At(t.X),At(t.Y),(i*5+i/3)%TreeVariantCount,3,At(t.H))).ToList();
+        entities.AddRange(vegetation);
 
-        foreach (var (cx,cy,radius) in new (int,int,int)[] {(50,58,4),(73,83,3),(81,73,4),(44,35,3)})
+        foreach (var (oldX,oldY,oldRadius) in new (int,int,int)[] {(50,58,4),(73,83,3),(81,73,4),(44,35,3)})
         {
+            var (cx,cy,radius) = (At(oldX),At(oldY),At(oldRadius));
             for (var dx=-radius;dx<=radius;dx++)
             for (var dy=-radius;dy<=radius;dy++)
             for (var z=1;z<=radius;z++)
@@ -63,25 +65,51 @@ public sealed partial class VoxelScene
         }
 
         // Broken stone gateway: volumetric pillars and stepped arch, not billboard art.
-        for (var y=65;y<=67;y++)
-        for (var x=75;x<=90;x++)
-        for (var z=1;z<=12;z++)
+        for (var y=At(65);y<=At(67);y++)
+        for (var x=At(75);x<=At(90);x++)
+        for (var z=1;z<=At(12);z++)
         {
-            var edge = Math.Min(x-75,90-x);
-            var keep = edge<3 && z<=11 || z>=10 && edge>=2 && edge<=5 || z==12 && edge>=5;
-            if (keep && !(x>=88 && z>8))
+            var edge = Math.Min(x-At(75),At(90)-x);
+            var keep = edge<At(3) && z<=At(11) || z>=At(10) && edge>=At(2) && edge<=At(5) || z==At(12) && edge>=At(5);
+            if (keep && !(x>=At(88) && z>At(8)))
                 occupied[new(x,y,z)] = Pick(stone,x,y,z);
         }
         // Mage is a sprite-backed entity as well. Radius/height are illustrative physical descriptors;
         // this isolated presentation experiment does not implement collision or felling.
-        entities.Add(new GroveObject(64,64,MageKind,1,8));
+        entities.Add(new GroveObject(At(64),At(64),MageKind,1,8));
         return new(size,occupied,entities.ToArray());
     }
 
     public Camera VisualCamera(float width,float height)
     {
-        var scale=Math.Max(0.1f,Math.Max(width/84,height/115));
-        return new(width/2,height*.58f-64*scale,scale,3*Size+96);
+        var scale=Math.Max(0.1f,Math.Max(width/148,height/202));
+        return new(width/2,height*.55f-Size*.5f*scale,scale,3*Size+96);
+    }
+
+    public int TreeCount => objects.Count(o => o.Kind < TreeVariantCount);
+    public int VegetationCount => objects.Count(o => o.Kind >= TreeVariantCount && o.Kind < MageKind);
+
+    // Optional fixed directional ground-shade approximation, not physical ray casting.
+    // Presentation data only; derived from tree anchors and never changes occupancy.
+    public byte[] GroundShadeTexture()
+    {
+        var shade = Enumerable.Repeat((byte)255, Size * Size).ToArray();
+        foreach (var tree in objects.Where(o => o.Kind < TreeVariantCount))
+        {
+            for (var y = Math.Max(0,tree.Y-10); y < Math.Min(Size,tree.Y+25); y++)
+            for (var x = Math.Max(0,tree.X-9); x < Math.Min(Size,tree.X+24); x++)
+            {
+                var dx=(x-tree.X-6)/14f;
+                var dy=(y-tree.Y-7)/15f;
+                var distance=dx*dx+dy*dy;
+                if (distance < 1)
+                {
+                    var value=(byte)(255-82*(1-distance));
+                    shade[y*Size+x]=Math.Min(shade[y*Size+x],value);
+                }
+            }
+        }
+        return shade;
     }
 
     // One texel per source voxel face: UV addresses texel center, no sub-voxel geometry.
@@ -129,8 +157,8 @@ public sealed partial class VoxelScene
         for(var i=0;i<result.Length;i++)
         {
             var angle=i*MathF.PI/4;
-            var point=camera.Project(69,64,6+MathF.Sin(angle)*.7f);
-            result[i]=new(point.X,point.Y,point.Depth,Math.Max(2,camera.Scale*2.7f),
+            var point=camera.Project(118,112,7+MathF.Sin(angle)*1.1f);
+            result[i]=new(point.X,point.Y,point.Depth,Math.Max(2,camera.Scale*3.5f),
                 .8f+.2f*MathF.Cos(angle),point.X+MathF.Sin(angle)*camera.Scale*2,point.Y-camera.Scale*(3+i%3));
         }
         return result;

@@ -5,28 +5,34 @@ namespace Aetherion.Experiments.Rendering;
 internal readonly record struct GroveObject(int X,int Y,int Kind,int Radius,int Height);
 
 public readonly record struct SpriteRegion(int SourceX, int SourceY, int SourceWidth, int SourceHeight,
-    int X, int Y, int Width, int Height, int AnchorX, int AnchorY);
+    int X, int Y, int Width, int Height, int AnchorX, int AnchorY, int SourceAtlas = 0);
 
 public sealed partial class VoxelScene
 {
-    public const int SpriteAtlasWidth = 128;
-    public const int SpriteAtlasHeight = 64;
-    public const int MageKind = 6;
+    public const int SpriteAtlasWidth = 256;
+    public const int SpriteAtlasHeight = 128;
+    public const int TreeVariantCount = 6;
+    public const int MageKind = 10;
 
     // Art-only crops from the V2 live-tree atlas, with root anchors and prepared pixel dimensions.
     // See Browser/wwwroot/art/PROVENANCE.md. Resampling is an asset preparation operation;
     // each resulting artwork pixel still corresponds to one world pixel.
     public static SpriteRegion[] TreeRegions() =>
     [
-        new(448, 0, 106, 160, 0, 0, 19, 29, 8, 28),
-        new(276, 255, 73, 126, 24, 0, 14, 24, 7, 23),
-        new(422, 255, 54, 103, 48, 0, 12, 23, 6, 22),
-        new(256, 0, 96, 208, 72, 0, 14, 30, 7, 29),
-        new(349, 255, 73, 126, 96, 0, 16, 28, 8, 27),
-        new(530, 255, 54, 103, 0, 32, 13, 25, 7, 24)
+        new(448, 0, 106, 160, 0, 0, 29, 44, 13, 43),
+        new(276, 255, 73, 126, 40, 0, 22, 38, 11, 37),
+        new(422, 255, 54, 103, 72, 0, 18, 35, 9, 34),
+        new(256, 0, 96, 208, 104, 0, 21, 46, 10, 45),
+        new(349, 255, 73, 126, 136, 0, 24, 42, 12, 41),
+        new(530, 255, 54, 103, 176, 0, 20, 38, 10, 37),
+        // V1 forest kit: bush, flower, foxglove and mushroom. Native or nearest-resampled art.
+        new(584, 754, 29, 27, 0, 64, 15, 14, 7, 13, 1),
+        new(763, 802, 8, 7, 24, 64, 8, 7, 4, 6, 1),
+        new(171, 802, 8, 16, 40, 64, 6, 12, 2, 11, 1),
+        new(226, 802, 14, 14, 56, 64, 9, 9, 4, 8, 1)
     ];
 
-    private static readonly SpriteRegion MageRegion = new(0, 0, 0, 0, 32, 40, 16, 16, 8, 16);
+    private static readonly SpriteRegion MageRegion = new(0, 0, 0, 0, 80, 64, 16, 16, 8, 16);
     // C# supplies the temporary mage artwork; the browser asset adapter packs existing tree crops.
     public static byte[] SpriteTexture()
     {

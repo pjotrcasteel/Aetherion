@@ -54,23 +54,27 @@ Console.WriteLine("REPORT " + JsonSerializer.Serialize(reports));
 var clearing = VoxelScene.Clearing();
 var view = clearing.VisualCamera(390, 740);
 var visual = clearing.BuildVisual(view);
-Require(clearing.VoxelCount > 128 * 128, "visual forest real volumetric occupancy");
-Require(clearing.SpriteCount == 19, "18 trees and one mage represented as entities");
-Require(clearing.VoxelCount < 19000, "tree canopies and mage are not terrain voxels");
+Require(clearing.Size == 224 && clearing.VoxelCount > 224 * 224, "larger visual forest real volumetric occupancy");
+Require(clearing.TreeCount == 18 && clearing.VegetationCount > 50 &&
+    clearing.SpriteCount == clearing.TreeCount + clearing.VegetationCount + 1, "trees, vegetation and mage represented separately");
+Require(clearing.VoxelCount < 55000, "tree canopies, vegetation and mage are not terrain voxels");
+var shade = clearing.GroundShadeTexture();
+Require(shade.Length == clearing.Size*clearing.Size && shade.Min() < 200 && shade.Max() == 255, "optional ground shade includes lit and shaded texels");
+Require(shade.SequenceEqual(clearing.GroundShadeTexture()), "deterministic presentation shade");
 Require(visual.Bytes.Length == (visual.FaceCount + clearing.SpriteCount) * 192, "visual terrain and sprite vertex UV stride");
 Require(VoxelScene.Canonical().SpriteCount == 0, "canonical fixture has no sprites");
 var atlas = VoxelScene.SpriteTexture();
 Require(atlas.Length == VoxelScene.SpriteAtlasWidth * VoxelScene.SpriteAtlasHeight * 4, "sprite atlas RGBA dimensions");
 Require(atlas.Where((_,i)=>i%4==3).All(a=>a is 0 or 255), "temporary mage sprite alpha is a binary mask");
 var regions = VoxelScene.TreeRegions();
-Require(regions.Length == 6 && regions.Distinct().Count() == 6, "six historical tree artwork variants");
-Require(regions.All(r => r.SourceX >= 0 && r.SourceY >= 0 && r.SourceX+r.SourceWidth <= 768 &&
-    r.SourceY+r.SourceHeight <= 448 && r.X >= 0 && r.Y >= 0 && r.X+r.Width <= VoxelScene.SpriteAtlasWidth &&
+Require(regions.Length == 10 && regions.Distinct().Count() == 10, "six historical trees and four vegetation artwork variants");
+Require(regions.All(r => r.SourceX >= 0 && r.SourceY >= 0 && r.SourceX+r.SourceWidth <= (r.SourceAtlas == 0 ? 768 : 1024) &&
+    r.SourceY+r.SourceHeight <= (r.SourceAtlas == 0 ? 448 : 833) && r.X >= 0 && r.Y >= 0 && r.X+r.Width <= VoxelScene.SpriteAtlasWidth &&
     r.Y+r.Height <= VoxelScene.SpriteAtlasHeight && r.AnchorX >= 0 && r.AnchorX < r.Width &&
     r.AnchorY >= 0 && r.AnchorY < r.Height), "tree crop and root anchors fit source and prepared atlas");
 Require(regions.All(r => Enumerable.Range(r.Y,r.Height).All(y => Enumerable.Range(r.X,r.Width)
     .All(x => atlas[(y*VoxelScene.SpriteAtlasWidth+x)*4+3]==0))), "tree slots are empty before asset preparation");
-Require(atlas[(48*VoxelScene.SpriteAtlasWidth+40)*4+3]==255, "temporary mage sprite has opaque artwork");
+Require(atlas[(72*VoxelScene.SpriteAtlasWidth+88)*4+3]==255, "temporary mage sprite has opaque artwork");
 Require(visual.WorldDigest == clearing.Build(view).WorldDigest, "visual shares authoritative fixture");
 Require(visual.GeometryDigest == clearing.BuildVisual(view).GeometryDigest, "visual geometry deterministic");
 Require(clearing.WorldDigest == VoxelScene.Clearing().WorldDigest, "visual world deterministic");

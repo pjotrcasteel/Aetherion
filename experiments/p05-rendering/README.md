@@ -15,3 +15,7 @@ Use Enchanted grove for a fixed portrait C# clearing with volumetric terrain, tr
 ## Historical artwork refinement
 
 The grove uses six nearest-resampled live tree crops from the V2 tree atlas (see Browser/wwwroot/art/PROVENANCE.md). C# supplies crop, target dimensions and root anchors; the browser adapter prepares a texture once on startup, not per frame. Prepared pixels use the common source-pixel scale. The temporary mage is still hand-authored fixture art; V1's eight-direction mage sheets are candidates for later art work, not imported here. Ground color patches and irregular object placement improve composition without changing voxel resolution. Actual browser captures and owner acceptance remain required.
+
+## Wider, finer forest experiment
+
+224×224 occupied unit floor; larger scene, finer tree artwork crops at common voxel scale and wider camera framing. Four vegetation crop families from V1 replace decorative voxel grass/flowers. C# derives a deterministic single-channel approximate tree ground shade map from tree anchors; the optional material shader samples it and applies world-anchored dappled lighting. No extra draw per tree, no physical shadows or gameplay effects. Off/on uses identical world and geometry. No physical-device performance claim.
