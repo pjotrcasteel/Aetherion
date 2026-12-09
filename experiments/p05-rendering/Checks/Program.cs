@@ -60,10 +60,17 @@ Require(clearing.VoxelCount < 19000, "tree canopies and mage are not terrain vox
 Require(visual.Bytes.Length == (visual.FaceCount + clearing.SpriteCount) * 192, "visual terrain and sprite vertex UV stride");
 Require(VoxelScene.Canonical().SpriteCount == 0, "canonical fixture has no sprites");
 var atlas = VoxelScene.SpriteTexture();
-Require(atlas.Length == 64 * 64 * 4, "sprite atlas RGBA dimensions");
-Require(atlas.Where((_,i)=>i%4==3).All(a=>a is 0 or 255), "pixel-art sprite alpha is a binary mask");
-Require(atlas[3]==0 && atlas[(31*64+16)*4+3]==255, "tree transparency and root anchor");
-Require(atlas[(48*64+8)*4+3]==255, "mage sprite has opaque artwork");
+Require(atlas.Length == VoxelScene.SpriteAtlasWidth * VoxelScene.SpriteAtlasHeight * 4, "sprite atlas RGBA dimensions");
+Require(atlas.Where((_,i)=>i%4==3).All(a=>a is 0 or 255), "temporary mage sprite alpha is a binary mask");
+var regions = VoxelScene.TreeRegions();
+Require(regions.Length == 6 && regions.Distinct().Count() == 6, "six historical tree artwork variants");
+Require(regions.All(r => r.SourceX >= 0 && r.SourceY >= 0 && r.SourceX+r.SourceWidth <= 768 &&
+    r.SourceY+r.SourceHeight <= 448 && r.X >= 0 && r.Y >= 0 && r.X+r.Width <= VoxelScene.SpriteAtlasWidth &&
+    r.Y+r.Height <= VoxelScene.SpriteAtlasHeight && r.AnchorX >= 0 && r.AnchorX < r.Width &&
+    r.AnchorY >= 0 && r.AnchorY < r.Height), "tree crop and root anchors fit source and prepared atlas");
+Require(regions.All(r => Enumerable.Range(r.Y,r.Height).All(y => Enumerable.Range(r.X,r.Width)
+    .All(x => atlas[(y*VoxelScene.SpriteAtlasWidth+x)*4+3]==0))), "tree slots are empty before asset preparation");
+Require(atlas[(48*VoxelScene.SpriteAtlasWidth+40)*4+3]==255, "temporary mage sprite has opaque artwork");
 Require(visual.WorldDigest == clearing.Build(view).WorldDigest, "visual shares authoritative fixture");
 Require(visual.GeometryDigest == clearing.BuildVisual(view).GeometryDigest, "visual geometry deterministic");
 Require(clearing.WorldDigest == VoxelScene.Clearing().WorldDigest, "visual world deterministic");

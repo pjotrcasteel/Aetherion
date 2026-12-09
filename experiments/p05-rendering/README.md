@@ -11,3 +11,7 @@ Canonical face submission can be reversed by C# without changing world identity;
 ## P05.2b visual experiment
 
 Use Enchanted grove for a fixed portrait C# clearing with volumetric terrain, trees, rocks, ruin and mage. WebGL visual path adds one nearest-filtered 4x4 RGBA material multiplier texture with C# per-face texel-center UV; optional directional/ambient presentation shading and approximate local Fire lighting plus depth-tested cosmetic flame (eight C# frames). No actual shadow map, volumetric rays, fluid or reflection yet. The optional effect pass does not alter world/geometry or rebuild/upload the mesh. The visual verification preserves P05.2a checks, captures actual off/on screenshots, eight-frame GIF and controlled motion, validates canonical texture colors and compares raw frame windows. Software renderer only, no physical-device claim. Owner reviews actual look before merge.
+
+## Historical artwork refinement
+
+The grove uses six nearest-resampled live tree crops from the V2 tree atlas (see Browser/wwwroot/art/PROVENANCE.md). C# supplies crop, target dimensions and root anchors; the browser adapter prepares a texture once on startup, not per frame. Prepared pixels use the common source-pixel scale. The temporary mage is still hand-authored fixture art; V1's eight-direction mage sheets are candidates for later art work, not imported here. Ground color patches and irregular object placement improve composition without changing voxel resolution. Actual browser captures and owner acceptance remain required.

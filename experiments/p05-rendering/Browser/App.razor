@@ -39,7 +39,7 @@
             104, 68, 168, 255, 226, 185, 140, 255
         });
         await module.InvokeVoidAsync("setMaterialTexture", VoxelScene.MaterialTexture());
-        await module.InvokeVoidAsync("setSpriteTexture", VoxelScene.SpriteTexture());
+        await module.InvokeVoidAsync("setSpriteTexture", VoxelScene.SpriteTexture(), VoxelScene.TreeRegions());
         await Resize(size[0], size[1]);
     }
 

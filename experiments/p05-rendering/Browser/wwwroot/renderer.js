@@ -5,7 +5,7 @@ const floatsPerFace = 36;
 let stage, canvas, glCanvas, context, gl, program, buffer, viewportUniform, dotnet;
 let vertices, metadata, active = "canvas", resizeObserver, pointer, pending = Promise.resolve();
 let uploadMs = 0, uploads = 0, uploadBytes = 0, interopCalls = 0;
-let capabilities, texels, visualRenderer;
+let capabilities, texels, visualRenderer, spriteAtlasInfo;
 let phase = 0, spritesVisible = true;
 function shader(type, source) {
     const s = gl.createShader(type);
@@ -98,7 +98,7 @@ export function start(reference) {
         setScene: size => enqueue(() => dotnet.invokeMethodAsync("SetScene", size)),
         choose,
         info: () => ({ ...metadata, active, dpr: devicePixelRatio, bufferWidth: canvas.width, bufferHeight: canvas.height,
-            uploadMs, uploads, uploadBytes, interopCalls, capabilities, phase }),
+            uploadMs, uploads, uploadBytes, interopCalls, capabilities, phase, spriteAtlasInfo }),
         reverseFaces: reverse => enqueue(() => dotnet.invokeMethodAsync("ReverseFaces", reverse)),
         textureProbe,
         setEffects: enabled => enqueue(() => dotnet.invokeMethodAsync("SetEffects", enabled)),
@@ -182,8 +182,37 @@ function draw() {
 export function setMaterialTexture(bytes) {
     visualRenderer.setTexture(bytes);
 }
-export function setSpriteTexture(bytes) {
-    visualRenderer.setSpriteTexture(bytes);
+export async function setSpriteTexture(bytes, regions) {
+    // One-time graphics asset preparation only. C# supplies source/target rectangles and root anchors.
+    const response = await fetch(new URL("./art/live-trees.png", import.meta.url));
+    if (!response.ok) throw Error("Missing historical tree artwork");
+    const bitmap = await createImageBitmap(await response.blob());
+    try {
+        if (bitmap.width !== 768 || bitmap.height !== 448) throw Error("Unexpected source atlas dimensions");
+        const atlas = document.createElement("canvas");
+        atlas.width = 128;
+        atlas.height = 64;
+        const ctx = atlas.getContext("2d", {willReadFrequently:true});
+        ctx.imageSmoothingEnabled = false;
+        ctx.putImageData(new ImageData(new Uint8ClampedArray(bytes), atlas.width, atlas.height), 0, 0);
+        const stats = [];
+        for (const r of regions) {
+            ctx.drawImage(bitmap, r.sourceX, r.sourceY, r.sourceWidth, r.sourceHeight, r.x, r.y, r.width, r.height);
+            const pixels = ctx.getImageData(r.x,r.y,r.width,r.height).data;
+            const colors = new Set();
+            let opaque = 0, transparent = 0;
+            for (let i=0;i<pixels.length;i+=4) {
+                if (pixels[i+3] >= 128) {
+                    opaque++;
+                    colors.add((pixels[i]<<16)|(pixels[i+1]<<8)|pixels[i+2]);
+                } else transparent++;
+            }
+            if (opaque === 0 || transparent === 0 || colors.size < 3) throw Error("Invalid tree crop");
+            stats.push({opaque,transparent,colors:colors.size});
+        }
+        spriteAtlasInfo = {width:atlas.width,height:atlas.height,treeRegions:stats};
+        visualRenderer.setSpriteTexture(new Uint8Array(ctx.getImageData(0,0,atlas.width,atlas.height).data));
+    } finally { bitmap.close(); }
 }
 export function setEffects(enabled) {
     if (!metadata?.visual) throw Error("Visual scene only");

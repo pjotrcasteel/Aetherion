@@ -73,6 +73,9 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
                 page.evaluate("window.probe.setEffects(false)")
                 off=info(page)
                 assert 128*128<off["voxelCount"]<19000 and off["spriteCount"]==19 and off["visual"] and len(off["fireFrames"])==8
+                atlas=off["spriteAtlasInfo"]
+                assert (atlas["width"],atlas["height"])==(128,64) and len(atlas["treeRegions"])==6
+                assert all(r["opaque"]>0 and r["transparent"]>0 and r["colors"]>=3 for r in atlas["treeRegions"])
                 page.evaluate("window.probe.setSpritesVisible(false)")
                 terrain_only=capture(page,f"terrain-only-{w}")
                 same_world(off,info(page))
@@ -112,7 +115,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
                 stable=info(page)
                 assert stable["geometryDigest"]==on["geometryDigest"]
                 tests.append({"viewport":[w,h],"dpr":dpr,"world":on["worldDigest"],"geometry":on["geometryDigest"],
-                              "faces":on["faceCount"],"voxels":on["voxelCount"],"sprites":on["spriteCount"],"material_probes":3,"motion_frames":8})
+                              "faces":on["faceCount"],"voxels":on["voxelCount"],"sprites":on["spriteCount"],"sprite_atlas":atlas,"material_probes":3,"motion_frames":8})
                 if w==390:
                     capabilities=stable["capabilities"]
                     for repeat in range(3):
