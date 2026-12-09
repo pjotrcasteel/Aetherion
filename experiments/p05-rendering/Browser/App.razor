@@ -2,12 +2,14 @@
 @implements IAsyncDisposable
 <div class="shell">
     <header>
-        <div class="eyebrow">AETHERION / P05.2a</div>
+        <div class="eyebrow">AETHERION / P05.2b</div>
         <h1>Isometric rendering probe</h1>
         <div class="controls">
-            <button id="canvas-choice" @onclick='() => Backend("canvas")'>Canvas 2D</button>
+            <button id="canvas-choice" disabled="@visual" @onclick='() => Backend("canvas")'>Canvas 2D</button>
             <button id="webgl-choice" @onclick='() => Backend("webgl")'>WebGL 2</button>
             <button id="forest-choice" @onclick='() => SetScene(32)'>Forest</button>
+            <button id="visual-choice" @onclick='() => SetScene(-1)'>Enchanted grove</button>
+            <button id="effects-choice" disabled="@(!visual)" @onclick='() => SetEffects(!effects)'>@(effects ? "Light off" : "Light on")</button>
             <button id="cube-choice" @onclick='() => SetScene(0)'>Depth fixture</button>
         </div>
     </header>
@@ -21,7 +23,7 @@
     private VoxelScene scene = VoxelScene.Forest(32);
     private Camera camera;
     private float width, height;
-    private bool canonical, reverseFaces;
+    private bool canonical, reverseFaces, visual, effects;
     private int revision;
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
@@ -36,6 +38,8 @@
             214, 164, 80, 255, 80, 200, 120, 255,
             104, 68, 168, 255, 226, 185, 140, 255
         });
+        await module.InvokeVoidAsync("setMaterialTexture", VoxelScene.MaterialTexture());
+        await module.InvokeVoidAsync("setSpriteTexture", VoxelScene.SpriteTexture(), VoxelScene.TreeRegions());
         await Resize(size[0], size[1]);
     }
 
@@ -43,8 +47,14 @@
     public async Task SetScene(int size)
     {
         reverseFaces = false;
-        canonical = size == 0;
-        scene = canonical ? VoxelScene.Canonical() : VoxelScene.Forest(size);
+        visual = size < 0;
+        canonical = size is 0 or -2;
+        effects = visual && !canonical;
+        scene = canonical ? VoxelScene.Canonical() : visual ? VoxelScene.Clearing() : VoxelScene.Forest(size);
+        if (visual && !canonical)
+        {
+            await module!.InvokeVoidAsync("setGroundShade", scene.GroundShadeTexture(), scene.Size);
+        }
         await Resize(width, height);
     }
 
@@ -54,7 +64,7 @@
         if (newWidth <= 0 || newHeight <= 0) return;
         width = newWidth;
         height = newHeight;
-        camera = scene.Fit(width, height, canonical);
+        camera = visual && !canonical ? scene.VisualCamera(width, height) : scene.Fit(width, height, canonical);
         await Upload();
     }
 
@@ -76,24 +86,37 @@
     [JSInvokable]
     public async Task ReverseFaces(bool reverse)
     {
-        if (!canonical) throw new InvalidOperationException("Depth diagnostic only");
+        if (!canonical || visual) throw new InvalidOperationException("Depth diagnostic only");
         reverseFaces = reverse;
         await Upload();
     }
 
+    [JSInvokable]
+    public async Task SetEffects(bool enabled)
+    {
+        if (!visual) throw new InvalidOperationException("Visual scene only");
+        effects = enabled;
+        await module!.InvokeVoidAsync("setEffects", enabled);
+    }
+
     private async Task Upload()
     {
-        var geometry = scene.Build(camera, reverseFaces);
+        var geometry = visual ? scene.BuildVisual(camera) : scene.Build(camera, reverseFaces);
         await module!.InvokeVoidAsync("upload", geometry.Bytes, new
         {
             width, height, faceCount = geometry.FaceCount, voxelCount = geometry.VoxelCount,
+            spriteCount = visual ? scene.SpriteCount : 0,
+            treeCount = visual ? scene.TreeCount : 0, vegetationCount = visual ? scene.VegetationCount : 0,
+            worldSize = scene.Size, depthRange = camera.DepthRange,
             worldDigest = geometry.WorldDigest, geometryDigest = geometry.GeometryDigest,
             prepMs = geometry.PreparationMs, originX = camera.OriginX, originY = camera.OriginY,
-            scale = camera.Scale, revision = ++revision, canonical, reverseFaces
+            scale = camera.Scale, revision = ++revision, canonical, reverseFaces, visual, effects,
+            fireFrames = visual && !canonical ? VoxelScene.FireFrames(camera) : Array.Empty<FireFrame>(),
+            ambient = 0.91f, sunlight = 0.31f, fireLight = 0.67f
         });
     }
 
-    private async Task Backend(string name) => await module!.InvokeVoidAsync("choose", name);
+    private async Task Backend(string name) => await module!.InvokeVoidAsync("choose", visual ? "webgl" : name);
     public async ValueTask DisposeAsync()
     {
         if (module is not null) await module.DisposeAsync();

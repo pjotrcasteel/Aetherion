@@ -29,20 +29,23 @@ internal readonly record struct Face(Cell Cell, int Axis, int Color)
 }
 
 /// <summary>Disposable read-only fixture. Each occupied cell is one source-artwork voxel.</summary>
-public sealed class VoxelScene
+public sealed partial class VoxelScene
 {
     private readonly Dictionary<Cell, int> cells;
     private readonly Face[] faces;
     private readonly string digest;
+    private readonly GroveObject[] objects;
+    public int SpriteCount => objects.Length;
     public int Size { get; }
     public int VoxelCount => cells.Count;
     public int FaceCount => faces.Length;
     public string WorldDigest => digest;
 
-    private VoxelScene(int size, Dictionary<Cell, int> occupied)
+    private VoxelScene(int size, Dictionary<Cell, int> occupied, GroveObject[]? objectDefinitions = null)
     {
         Size = size;
         cells = new(occupied);
+        objects = objectDefinitions is null ? [] : (GroveObject[])objectDefinitions.Clone();
         var visible = new List<Face>();
         foreach (var (cell, color) in cells)
         {
@@ -65,6 +68,11 @@ public sealed class VoxelScene
         // Stable ordered occupied cells, independent of camera or presentation.
         var state = cells.OrderBy(p => p.Key.X).ThenBy(p => p.Key.Y).ThenBy(p => p.Key.Z)
             .SelectMany(p => new[] { p.Key.X, p.Key.Y, p.Key.Z, p.Value }).ToArray();
+        // Entity descriptors participate in fixture identity, independently of their artwork.
+        if (objects.Length > 0)
+        {
+            state = state.Concat(objects.SelectMany(o => new[] { o.X, o.Y, o.Kind, o.Radius, o.Height })).ToArray();
+        }
         digest = Convert.ToHexString(SHA256.HashData(MemoryMarshal.AsBytes(state.AsSpan()))).ToLowerInvariant();
     }
 

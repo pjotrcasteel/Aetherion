@@ -51,4 +51,46 @@ foreach (var size in new[] { 32, 100, 224 })
     reports.Add(new { size, geometry.FaceCount, geometry.VoxelCount, geometry.WorldDigest, geometry.GeometryDigest, geometry.PreparationMs });
 }
 Console.WriteLine("REPORT " + JsonSerializer.Serialize(reports));
+var clearing = VoxelScene.Clearing();
+var view = clearing.VisualCamera(390, 740);
+var visual = clearing.BuildVisual(view);
+Require(clearing.Size == 224 && clearing.VoxelCount > 224 * 224, "larger visual forest real volumetric occupancy");
+Require(clearing.TreeCount == 18 && clearing.VegetationCount > 50 &&
+    clearing.SpriteCount == clearing.TreeCount + clearing.VegetationCount + 1, "trees, vegetation and mage represented separately");
+Require(clearing.VoxelCount < 55000, "tree canopies, vegetation and mage are not terrain voxels");
+Require(clearing.DecorationStoneOverlapCount() == 0, "all vegetation clears stone footprints and projected silhouettes");
+var bush = VoxelScene.TreeRegions()[6];
+Require(!VoxelScene.DecorationClearsStone(20,20,bush,[new Cell(20,20,1)]), "decoration directly on stone rejected");
+Require(!VoxelScene.DecorationClearsStone(20,20,bush,[new Cell(10,10,1)]), "projected stone overlap rejected even beyond footprint clearance");
+Require(VoxelScene.DecorationClearsStone(20,20,bush,[new Cell(50,50,1),new Cell(20,20,0)]), "clear ground and distant stone permit decoration");
+var trailSamples = Enumerable.Range(0,200).Select(i=>VoxelScene.TrailGrassCoverage(4.5,5.4,i,.5,1)).ToArray();
+Require(trailSamples.Min()==0 && trailSamples.Max()>.8, "coherent grass intrusions break the nominal trail edge");
+Require(Enumerable.Range(0,200).All(i=>VoxelScene.TrailGrassCoverage(1.8,5.4,i,.5,1)==0), "trail core remains dirt");
+Require(Enumerable.Range(0,200).All(i=>VoxelScene.TrailGrassCoverage(10,5.4,i,.5,-1)==1), "outer forest remains grass");
+var shade = clearing.GroundShadeTexture();
+Require(shade.Length == clearing.Size*clearing.Size && shade.Min() < 200 && shade.Max() == 255, "optional ground shade includes lit and shaded texels");
+Require(shade.SequenceEqual(clearing.GroundShadeTexture()), "deterministic presentation shade");
+Require(visual.Bytes.Length == (visual.FaceCount + clearing.SpriteCount) * 192, "visual terrain and sprite vertex UV stride");
+Require(VoxelScene.Canonical().SpriteCount == 0, "canonical fixture has no sprites");
+var atlas = VoxelScene.SpriteTexture();
+Require(atlas.Length == VoxelScene.SpriteAtlasWidth * VoxelScene.SpriteAtlasHeight * 4, "sprite atlas RGBA dimensions");
+Require(atlas.Where((_,i)=>i%4==3).All(a=>a is 0 or 255), "temporary mage sprite alpha is a binary mask");
+var regions = VoxelScene.TreeRegions();
+Require(regions.Length == 10 && regions.Distinct().Count() == 10, "six historical trees and four vegetation artwork variants");
+Require(regions.Skip(6).All(r=>r.Width<=12 && r.Height<=11) && regions.Skip(7).All(r=>r.Width<=6 && r.Height<=8), "understory proportions remain smaller than mage and trees");
+Require(MemoryMarshal.Cast<byte,float>(visual.Bytes.AsSpan()).ToArray().All(float.IsFinite), "finite visual geometry");
+Require(regions.All(r => r.SourceX >= 0 && r.SourceY >= 0 && r.SourceX+r.SourceWidth <= (r.SourceAtlas == 0 ? 768 : 1024) &&
+    r.SourceY+r.SourceHeight <= (r.SourceAtlas == 0 ? 448 : 833) && r.X >= 0 && r.Y >= 0 && r.X+r.Width <= VoxelScene.SpriteAtlasWidth &&
+    r.Y+r.Height <= VoxelScene.SpriteAtlasHeight && r.AnchorX >= 0 && r.AnchorX < r.Width &&
+    r.AnchorY >= 0 && r.AnchorY < r.Height), "tree crop and root anchors fit source and prepared atlas");
+Require(regions.All(r => Enumerable.Range(r.Y,r.Height).All(y => Enumerable.Range(r.X,r.Width)
+    .All(x => atlas[(y*VoxelScene.SpriteAtlasWidth+x)*4+3]==0))), "tree slots are empty before asset preparation");
+Require(atlas[(72*VoxelScene.SpriteAtlasWidth+88)*4+3]==255, "temporary mage sprite has opaque artwork");
+Require(visual.WorldDigest == clearing.Build(view).WorldDigest, "visual shares authoritative fixture");
+Require(visual.GeometryDigest == clearing.BuildVisual(view).GeometryDigest, "visual geometry deterministic");
+Require(clearing.WorldDigest == VoxelScene.Clearing().WorldDigest, "visual world deterministic");
+Require(clearing.BuildVisual(view.Pan(12, -9)).WorldDigest == visual.WorldDigest, "visual camera does not mutate world");
+Require(VoxelScene.MaterialTexture().Length == 64, "four by four RGBA texture");
+Require(VoxelScene.FireFrames(view).Length == 8, "eight deterministic effect frames");
+Console.WriteLine("VISUAL " + JsonSerializer.Serialize(new { visual.FaceCount, visual.VoxelCount, visual.WorldDigest, visual.GeometryDigest, visual.PreparationMs }));
 Console.WriteLine("PASS ALL");
