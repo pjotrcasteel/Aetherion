@@ -134,4 +134,6 @@ P05.1c passed: [PR #282](https://github.com/pjotrcasteel/Aetherion/pull/282), [r
 
 P05.1d active: [issue #283](https://github.com/pjotrcasteel/Aetherion/issues/283), isolated .NET Android native host referencing shared simulation; release packaging and emulator correctness, not a game renderer choice. No device performance claim. iOS/Xcode follow-up remains open.
 
-Next authorized action: verify P05.1d native APK and emulator evidence before merge. No final stack selection, production implementation or Work before P10.
+P05.1d blocker update: sixth native run 48259496262 cancelled at job timeout after APK packaging, emulator version and KVM checks passed. Emulator could not locate AVD registration; unbounded adb cleanup stalled. Evidence artifact 16264546137; runtime regression 48259496191 passed. Seventh attempt fixes explicit shared AVD paths, validates registration, bounds per-command and cleanup execution. See [Android experiment](../../experiments/p05-runtime/ANDROID-EXPERIMENT.md). PR #284 open; actual emulator outcomes still required.
+
+Next authorized action: verify seventh Android workflow and actual emulator evidence; no merge without 20 expected outcomes. No production implementation or Work before P10.
