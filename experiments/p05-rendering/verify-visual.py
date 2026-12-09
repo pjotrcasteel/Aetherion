@@ -255,6 +255,29 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
                     "mode":combined["lastUploadMode"],"transferred_bytes":combined["uploadBytes"]-combined_before["uploadBytes"],
                     "cache":cache}
                 print(json.dumps({"viewport":w,"culling":culling_results,"combined":tests[-1]["combined"]}),flush=True)
+                # Actual browser parity and alternating preparation samples after the impact.
+                packing_samples=[]
+                for focused in [False,True]:
+                    page.evaluate("(f)=>window.probe.focusImpact(f)",focused)
+                    for culled_mode in [False,True]:
+                        page.evaluate("(e)=>window.probe.setCulling(e)",culled_mode)
+                        page.evaluate("window.probe.setReferencePacking(false)")
+                        expected=info(page)
+                        expected_img=capture(page,f"packing-{w}-{focused}-{culled_mode}-direct")
+                        for trial in range(3):
+                            for reference_mode in ([True,False] if trial%2==0 else [False,True]):
+                                page.evaluate("(e)=>window.probe.setReferencePacking(e)",reference_mode)
+                                packed=info(page)
+                                assert packed["referencePacking"]==reference_mode
+                                assert packed["worldDigest"]==expected["worldDigest"] and packed["geometryDigest"]==expected["geometryDigest"]
+                                assert packed["faceCount"]==expected["faceCount"]
+                                packing_samples.append({"focused":focused,"culled":culled_mode,"trial":trial,
+                                    "reference":reference_mode,"prep_ms":packed["prepMs"],"faces":packed["faceCount"]})
+                        page.evaluate("window.probe.setReferencePacking(true)")
+                        assert ImageChops.difference(expected_img,capture(page,f"packing-{w}-{focused}-{culled_mode}-reference")).getbbox() is None
+                        page.evaluate("window.probe.setReferencePacking(false)")
+                tests[-1]["packing"]=packing_samples
+                print(json.dumps({"viewport":w,"packing":packing_samples}),flush=True)
                 ctx.close()
             assert not errors,errors
             report={"result":"pass","browser":browser.version,"environment":"desktop Chromium SwiftShader software, not physical hardware",

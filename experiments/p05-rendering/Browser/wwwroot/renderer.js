@@ -100,6 +100,7 @@ export function start(reference) {
         impact: localized => enqueue(() => dotnet.invokeMethodAsync("Impact", localized)),
         focusImpact: focused => enqueue(() => dotnet.invokeMethodAsync("FocusImpact", focused)),
         setCulling: enabled => enqueue(() => dotnet.invokeMethodAsync("SetCulling", enabled)),
+        setReferencePacking: enabled => enqueue(() => dotnet.invokeMethodAsync("SetReferencePacking", enabled)),
         choose,
         info: () => ({ ...metadata, active, dpr: devicePixelRatio, bufferWidth: canvas.width, bufferHeight: canvas.height,
             uploadMs, uploads, uploadBytes, interopCalls, capabilities, phase, spriteAtlasInfo, lastUploadMode, lastPatch }),

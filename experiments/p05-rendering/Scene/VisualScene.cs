@@ -205,9 +205,57 @@ public sealed partial class VoxelScene
         return tones.SelectMany(v=>new byte[]{v,v,v,255}).ToArray();
     }
 
-    public Geometry BuildVisual(Camera camera) => BuildVisualFaces(camera,faces);
+    public Geometry BuildVisual(Camera camera, bool referencePacking = false) => BuildVisualFaces(camera,faces,referencePacking);
 
-    private Geometry BuildVisualFaces(Camera camera, Face[] selected)
+    private Geometry BuildVisualFaces(Camera camera, Face[] selected, bool referencePacking = false)
+    {
+        if (referencePacking)
+        {
+            return BuildVisualReference(camera,selected);
+        }
+
+        // Directly fill the final interleaved byte batch. No intermediate solid-color
+        // float/byte arrays, intermediate digest or final float-to-byte copy.
+        var watch=Stopwatch.StartNew();
+        var bytes=new byte[checked((selected.Length+objects.Length)*GeometryPatch.RecordBytes)];
+        var values=MemoryMarshal.Cast<byte,float>(bytes.AsSpan());
+        Span<Point> quad=stackalloc Point[4];
+        var index=0;
+        foreach(var f in selected)
+        {
+            ProjectFace(camera,f,quad);
+            var (x,y,z)=f.Cell;
+            var u=((x+z+f.Axis)&3)+.5f;
+            var v=((y+z)&3)+.5f;
+            if(objects.Length>0 && z==0)
+            {
+                u=.5f;
+                v=.5f;
+            }
+            var r=f.Color>>16&255;
+            var g=f.Color>>8&255;
+            var b=f.Color&255;
+            WriteTerrainVertex(values,ref index,quad[0],r,g,b,u/4,v/4);
+            WriteTerrainVertex(values,ref index,quad[1],r,g,b,u/4,v/4);
+            WriteTerrainVertex(values,ref index,quad[2],r,g,b,u/4,v/4);
+            WriteTerrainVertex(values,ref index,quad[0],r,g,b,u/4,v/4);
+            WriteTerrainVertex(values,ref index,quad[2],r,g,b,u/4,v/4);
+            WriteTerrainVertex(values,ref index,quad[3],r,g,b,u/4,v/4);
+        }
+        WriteSprites(camera,values[index..]);
+        return new(bytes,selected.Length,cells.Count,digest,
+            Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant(),watch.Elapsed.TotalMilliseconds);
+    }
+
+    private static void WriteTerrainVertex(Span<float> output,ref int index,Point p,int r,int g,int b,float u,float v)
+    {
+        output[index++]=p.X;output[index++]=p.Y;output[index++]=p.Depth;
+        output[index++]=r;output[index++]=g;output[index++]=b;
+        output[index++]=u;output[index++]=v;
+    }
+
+    // Retain original two-pass packer as an executable reference during P05.
+    private Geometry BuildVisualReference(Camera camera,Face[] selected)
     {
         var watch=Stopwatch.StartNew();
         var original=BuildFaces(camera,selected);

@@ -64,7 +64,7 @@ public sealed partial class VoxelScene
 
     // Preserve the exact global reference face order. Region meshes cache descriptors
     // and bounds, not projected GPU vertices. Selection and packing remain batched.
-    public CulledGeometry BuildCulledVisual(Camera camera,float width,float height,int regionSize=CachedRegionSize)
+    public CulledGeometry BuildCulledVisual(Camera camera,float width,float height,int regionSize=CachedRegionSize,bool referencePacking=false)
     {
         if(width<=0 || height<=0 || regionSize<=0)
         {
@@ -89,7 +89,7 @@ public sealed partial class VoxelScene
         }
         var selected=faces.Where(face=>visible.Contains(Region(face.Cell,regionSize))).ToArray();
         var selectionMs=watch.Elapsed.TotalMilliseconds;
-        var geometry=BuildVisualFaces(camera,selected);
+        var geometry=BuildVisualFaces(camera,selected,referencePacking);
         return new(geometry with { PreparationMs=geometry.PreparationMs+selectionMs },
             new(regionSize,cache.Meshes.Count,visible.Count,faces.Length,selected.Length,selectionMs,cache.Reused,cache.Rebuilt,cacheHit));
     }

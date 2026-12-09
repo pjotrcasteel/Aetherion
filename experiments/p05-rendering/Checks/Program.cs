@@ -173,4 +173,23 @@ Require(overlapCulled.Geometry.Bytes.SequenceEqual(overlapReference.Scene.BuildC
     overlapCulled.Metrics.ReusedRegions>0, "overlapping impact cache matches independently rebuilt regions");
 Require(overlapLocal.Scene.ApplyImpactAt(143,136,true).Metrics.Removed==0, "repeat overlapping impact is idempotent");
 Console.WriteLine("REGION CACHE " + JsonSerializer.Serialize(new { Cold=firstSelection.Metrics,Warm=warmSelection.Metrics,After=cachedAfter.Metrics,Overlap=overlapCulled.Metrics }));
+Require(VoxelScene.Canonical().BuildVisual(view).Bytes.SequenceEqual(VoxelScene.Canonical().BuildVisual(view,true).Bytes), "direct pack matches canonical reference");
+Require(clearing.BuildVisual(view).Bytes.SequenceEqual(clearing.BuildVisual(view,true).Bytes), "direct pack matches forest reference including sprites");
+Require(localGeometry.Bytes.SequenceEqual(localImpact.Scene.BuildVisual(damageView,true).Bytes), "direct pack matches damaged world reference");
+Require(closeCulled.Geometry.Bytes.SequenceEqual(localImpact.Scene.BuildCulledVisual(closeCamera,390,740,referencePacking:true).Geometry.Bytes), "direct pack matches culled reference");
+Require(overlapCulled.Geometry.Bytes.SequenceEqual(overlapLocal.Scene.BuildCulledVisual(damageView,390,740,referencePacking:true).Geometry.Bytes), "direct pack matches overlapping impact reference");
+Require(farCulled.Geometry.Bytes.SequenceEqual(localImpact.Scene.BuildCulledVisual(closeCamera.Pan(100000,100000),390,740,referencePacking:true).Geometry.Bytes), "direct pack matches sprite-only reference");
+var packingSamples=new List<object>();
+for(var trial=0;trial<5;trial++)
+{
+    foreach(var referencePacking in trial%2==0 ? new[]{true,false} : new[]{false,true})
+    {
+        var allocated=GC.GetAllocatedBytesForCurrentThread();
+        var packed=localImpact.Scene.BuildVisual(damageView,referencePacking);
+        packingSamples.Add(new { Trial=trial,Reference=referencePacking,packed.PreparationMs,
+            AllocatedBytes=GC.GetAllocatedBytesForCurrentThread()-allocated });
+        Require(packed.GeometryDigest==localGeometry.GeometryDigest, "repeated pack benchmark preserves geometry");
+    }
+}
+Console.WriteLine("PACKING " + JsonSerializer.Serialize(packingSamples));
 Console.WriteLine("PASS ALL");

@@ -169,28 +169,7 @@ public sealed partial class VoxelScene
         for (var index = 0; index < selected.Length; index++)
         {
             var f = selected[reverseFaces ? selected.Length - 1 - index : index];
-            var (x, y, z) = f.Cell;
-            switch (f.Axis)
-            {
-                case 0:
-                    quad[0] = camera.Project(x + 1, y, z);
-                    quad[1] = camera.Project(x + 1, y + 1, z);
-                    quad[2] = camera.Project(x + 1, y + 1, z + 1);
-                    quad[3] = camera.Project(x + 1, y, z + 1);
-                    break;
-                case 1:
-                    quad[0] = camera.Project(x, y + 1, z);
-                    quad[1] = camera.Project(x + 1, y + 1, z);
-                    quad[2] = camera.Project(x + 1, y + 1, z + 1);
-                    quad[3] = camera.Project(x, y + 1, z + 1);
-                    break;
-                default:
-                    quad[0] = camera.Project(x, y, z + 1);
-                    quad[1] = camera.Project(x + 1, y, z + 1);
-                    quad[2] = camera.Project(x + 1, y + 1, z + 1);
-                    quad[3] = camera.Project(x, y + 1, z + 1);
-                    break;
-            }
+            ProjectFace(camera,f,quad);
             Write(quad[0]); Write(quad[1]); Write(quad[2]);
             Write(quad[0]); Write(quad[2]); Write(quad[3]);
             void Write(Point p)
@@ -206,5 +185,31 @@ public sealed partial class VoxelScene
         var bytes = MemoryMarshal.AsBytes(values.AsSpan()).ToArray();
         var hash = Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();
         return new(bytes, selected.Length, cells.Count, digest, hash, watch.Elapsed.TotalMilliseconds);
+    }
+
+    private static void ProjectFace(Camera camera, Face f, Span<Point> quad)
+    {
+        var (x, y, z) = f.Cell;
+        switch (f.Axis)
+        {
+            case 0:
+                quad[0] = camera.Project(x + 1, y, z);
+                quad[1] = camera.Project(x + 1, y + 1, z);
+                quad[2] = camera.Project(x + 1, y + 1, z + 1);
+                quad[3] = camera.Project(x + 1, y, z + 1);
+                break;
+            case 1:
+                quad[0] = camera.Project(x, y + 1, z);
+                quad[1] = camera.Project(x + 1, y + 1, z);
+                quad[2] = camera.Project(x + 1, y + 1, z + 1);
+                quad[3] = camera.Project(x, y + 1, z + 1);
+                break;
+            default:
+                quad[0] = camera.Project(x, y, z + 1);
+                quad[1] = camera.Project(x + 1, y, z + 1);
+                quad[2] = camera.Project(x + 1, y + 1, z + 1);
+                quad[3] = camera.Project(x, y + 1, z + 1);
+                break;
+        }
     }
 }
