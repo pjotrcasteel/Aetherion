@@ -30,7 +30,7 @@
     private float width, height;
     private bool canonical, reverseFaces, visual, effects;
     private int revision;
-    private bool damage;
+    private bool damage, impactFocus;
     private ImpactMetrics? lastImpact;
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
@@ -58,6 +58,7 @@
         canonical = size is 0 or -2;
         effects = visual && !canonical;
         damage = size == -3;
+        impactFocus = false;
         lastImpact = null;
         scene = canonical ? VoxelScene.Canonical() : damage ? VoxelScene.DamageFixture() : visual ? VoxelScene.Clearing() : VoxelScene.Forest(size);
         if (visual && !canonical)
@@ -85,12 +86,20 @@
     }
 
     [JSInvokable]
+    public async Task FocusImpact(bool focused)
+    {
+        if (!damage) throw new InvalidOperationException("Damage fixture only");
+        impactFocus = focused;
+        await Resize(width,height);
+    }
+
+    [JSInvokable]
     public async Task Resize(float newWidth, float newHeight)
     {
         if (newWidth <= 0 || newHeight <= 0) return;
         width = newWidth;
         height = newHeight;
-        camera = visual && !canonical ? scene.VisualCamera(width, height) : scene.Fit(width, height, canonical);
+        camera = damage && impactFocus ? scene.ImpactCamera(width,height) : visual && !canonical ? scene.VisualCamera(width, height) : scene.Fit(width, height, canonical);
         await Upload();
     }
 
@@ -136,7 +145,7 @@
             worldSize = scene.Size, depthRange = camera.DepthRange,
             worldDigest = geometry.WorldDigest, geometryDigest = geometry.GeometryDigest,
             prepMs = geometry.PreparationMs, originX = camera.OriginX, originY = camera.OriginY,
-            scale = camera.Scale, revision = ++revision, canonical, reverseFaces, visual, effects, damage, impact = lastImpact,
+            scale = camera.Scale, revision = ++revision, canonical, reverseFaces, visual, effects, damage, impactFocus, elevatedVoxelCount = damage ? scene.ElevatedVoxelCount : 0, impact = lastImpact,
             fireFrames = visual && !canonical ? VoxelScene.FireFrames(camera) : Array.Empty<FireFrame>(),
             ambient = 0.91f, sunlight = 0.31f, fireLight = 0.67f
         });

@@ -97,6 +97,7 @@ export function start(reference) {
     window.probe = {
         setScene: size => enqueue(() => dotnet.invokeMethodAsync("SetScene", size)),
         impact: localized => enqueue(() => dotnet.invokeMethodAsync("Impact", localized)),
+        focusImpact: focused => enqueue(() => dotnet.invokeMethodAsync("FocusImpact", focused)),
         choose,
         info: () => ({ ...metadata, active, dpr: devicePixelRatio, bufferWidth: canvas.width, bufferHeight: canvas.height,
             uploadMs, uploads, uploadBytes, interopCalls, capabilities, phase, spriteAtlasInfo }),

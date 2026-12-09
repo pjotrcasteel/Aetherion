@@ -135,11 +135,20 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
                 page.evaluate("window.probe.setEffects(false)")
                 before=info(page)
                 before_image=capture(page,f"impact-{w}-before")
+                page.evaluate("window.probe.focusImpact(true)")
+                close_before=info(page)
+                close_before_image=capture(page,f"impact-{w}-close-before")
+                assert close_before["worldDigest"]==before["worldDigest"] and close_before["scale"]>before["scale"]
+                page.evaluate("window.probe.focusImpact(false)")
+                before=info(page)
                 reference_removed=page.evaluate("window.probe.impact(false)")
                 reference=info(page)
                 reference_image=capture(page,f"impact-{w}-reference")
                 assert reference_removed>0 and before["voxelCount"]-reference["voxelCount"]==reference_removed
                 assert before["worldDigest"]!=reference["worldDigest"] and before["geometryDigest"]!=reference["geometryDigest"]
+                assert reference["impact"]["stoneRemoved"]>0 and reference["impact"]["groundRemoved"]>0
+                assert before["elevatedVoxelCount"]-reference["elevatedVoxelCount"]==reference["impact"]["stoneRemoved"]
+                assert reference["impact"]["stoneRemoved"]+reference["impact"]["groundRemoved"]==reference_removed
                 assert ImageChops.difference(before_image,reference_image).getbbox() is not None
                 page.evaluate("window.probe.setScene(-3)")
                 page.evaluate("window.probe.setEffects(false)")
@@ -152,6 +161,8 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
                 assert local["geometryDigest"]==reference["geometryDigest"]
                 assert ImageChops.difference(reference_image,local_image).getbbox() is None
                 assert local["impact"]["candidateCells"]<reference["impact"]["candidateCells"]
+                assert local["impact"]["stoneRemoved"]==reference["impact"]["stoneRemoved"]
+                assert local["impact"]["groundRemoved"]==reference["impact"]["groundRemoved"]
                 assert page.evaluate("window.probe.impact(true)")==0
                 same_world(local,info(page))
                 page.evaluate("window.probe.setEffects(true)")
@@ -162,6 +173,16 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
                     "reference":reference["impact"],"localized":local["impact"],
                     "reference_full_upload_bytes":reference["uploadBytes"]-before["uploadBytes"],
                     "localized_full_upload_bytes":local["uploadBytes"]-reset["uploadBytes"]}
+                page.evaluate("window.probe.setEffects(false)")
+                page.evaluate("window.probe.focusImpact(true)")
+                close_after=info(page)
+                close_after_image=capture(page,f"impact-{w}-close-after")
+                assert close_after["worldDigest"]==local["worldDigest"]
+                assert close_after["scale"]==close_before["scale"]
+                assert ImageChops.difference(close_before_image,close_after_image).getbbox() is not None
+                page.evaluate("window.probe.setEffects(true)")
+                capture(page,f"impact-{w}-close-lit")
+                same_world(close_after,info(page))
                 ctx.close()
             assert not errors,errors
             report={"result":"pass","browser":browser.version,"environment":"desktop Chromium SwiftShader software, not physical hardware",

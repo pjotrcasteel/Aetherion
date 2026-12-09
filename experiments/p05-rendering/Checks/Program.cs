@@ -102,6 +102,13 @@ Require(damageFixture.ContainsVoxel(new Cell(132,132,-3)) && !localImpact.Scene.
 Require(damageFixture.ContainsVoxel(new Cell(132,132,0)) && !localImpact.Scene.ContainsVoxel(new Cell(132,132,0)), "surface occupancy removed without mutating original snapshot");
 Require(localImpact.Scene.ContainsVoxel(new Cell(132,132,-8)) && localImpact.Scene.ContainsVoxel(new Cell(40,40,0)), "crater retains substrate and distant terrain");
 Require(damageFixture.VoxelCount-localImpact.Scene.VoxelCount==localImpact.Metrics.Removed, "exact occupancy delta");
+Require(localImpact.Metrics.StoneRemoved>0 && localImpact.Metrics.GroundRemoved>0 &&
+    localImpact.Metrics.StoneRemoved+localImpact.Metrics.GroundRemoved==localImpact.Metrics.Removed, "impact removes both elevated stone and ground");
+Require(damageFixture.ElevatedVoxelCount-localImpact.Scene.ElevatedVoxelCount==localImpact.Metrics.StoneRemoved, "exact elevated stone delta");
+Require(damageFixture.ContainsVoxel(new Cell(141,127,3)) && !localImpact.Scene.ContainsVoxel(new Cell(141,127,3)), "adjacent rock loses actual occupied voxels");
+Require(damageFixture.ContainsVoxel(new Cell(147,127,2)) && localImpact.Scene.ContainsVoxel(new Cell(147,127,2)), "far side of impacted rock remains");
+Require(damageFixture.ContainsVoxel(new Cell(127,145,3)) && localImpact.Scene.ContainsVoxel(new Cell(127,145,3)), "unaffected distant rock remains");
+Require(localImpact.Metrics.StoneRemoved==referenceImpact.Metrics.StoneRemoved && localImpact.Metrics.GroundRemoved==referenceImpact.Metrics.GroundRemoved, "both extraction paths report identical material-group removal");
 Require(referenceImpact.Scene.WorldDigest==localImpact.Scene.WorldDigest, "full and localized committed state equivalent");
 var referenceGeometry=referenceImpact.Scene.BuildVisual(damageView);
 var localGeometry=localImpact.Scene.BuildVisual(damageView);

@@ -2,7 +2,7 @@ using System.Diagnostics;
 
 namespace Aetherion.Experiments.Rendering;
 
-public sealed record ImpactMetrics(int Removed, int CandidateCells, bool Localized, double MutationMs);
+public sealed record ImpactMetrics(int Removed, int CandidateCells, bool Localized, double MutationMs, int StoneRemoved, int GroundRemoved);
 public sealed record ImpactResult(VoxelScene Scene, ImpactMetrics Metrics);
 
 public sealed partial class VoxelScene
@@ -26,6 +26,14 @@ public sealed partial class VoxelScene
 
     public bool ContainsVoxel(Cell cell) => cells.ContainsKey(cell);
 
+    public int ElevatedVoxelCount => cells.Keys.Count(cell=>cell.Z>0);
+
+    public Camera ImpactCamera(float width,float height)
+    {
+        var scale=Math.Max(.1f,Math.Min(width/58,height/72));
+        return new(width*.5f-5*scale,height*.52f-132.5f*scale,scale,3*Size+96);
+    }
+
     // Fixed, bounded crater for the first measurement. No structural/physical simulation.
     // A new committed fixture is returned; the original snapshot is immutable.
     public ImpactResult ApplyDemoImpact(bool localized)
@@ -33,15 +41,18 @@ public sealed partial class VoxelScene
         var watch=Stopwatch.StartNew();
         var next=new Dictionary<Cell,int>(cells);
         var removed=new HashSet<Cell>();
-        for(var dx=-10;dx<=10;dx++)
-        for(var dy=-10;dy<=10;dy++)
-        for(var z=-6;z<=0;z++)
+        // One continuous volume spans both layered soil and the adjacent volumetric rock.
+        // This fixed diagnostic volume does not yet model material-dependent resistance.
+        for(var dx=-12;dx<=12;dx++)
+        for(var dy=-12;dy<=12;dy++)
+        for(var z=-6;z<=10;z++)
         {
-            if ((dx*dx+dy*dy)/100.0+z*z/36.0>1)
+            var verticalRadius=z<0 ? 6.0 : 10.0;
+            if ((dx*dx+dy*dy)/144.0+z*z/(verticalRadius*verticalRadius)>1)
             {
                 continue;
             }
-            var cell=new Cell(132+dx,132+dy,z);
+            var cell=new Cell(135+dx,130+dy,z);
             if(next.Remove(cell))
             {
                 removed.Add(cell);
@@ -49,7 +60,7 @@ public sealed partial class VoxelScene
         }
         if(removed.Count==0)
         {
-            return new(this,new(0,0,localized,watch.Elapsed.TotalMilliseconds));
+            return new(this,new(0,0,localized,watch.Elapsed.TotalMilliseconds,0,0));
         }
 
         // Only decorative understory loses its support in this fixed fixture.
@@ -75,6 +86,7 @@ public sealed partial class VoxelScene
                 .Concat(dirty.SelectMany(cell=>ExtractFaces(next,cell)));
         }
         var result=new VoxelScene(Size,next,remainingObjects,prepared);
-        return new(result,new(removed.Count,candidates,localized,watch.Elapsed.TotalMilliseconds));
+        var stoneRemoved=removed.Count(cell=>cell.Z>0);
+        return new(result,new(removed.Count,candidates,localized,watch.Elapsed.TotalMilliseconds,stoneRemoved,removed.Count-stoneRemoved));
     }
 }
