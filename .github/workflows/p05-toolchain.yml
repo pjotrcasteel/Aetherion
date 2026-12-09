@@ -38,7 +38,7 @@ jobs:
           dotnet run --project Headless -c Release --no-build --no-restore > "$RUNNER_TEMP/p05-preview/headless.txt"
           dotnet publish Browser -c Release --no-restore -o "$RUNNER_TEMP/p05-browser"
           tar -czf "$RUNNER_TEMP/p05-export/packages.tar.gz" -C "$NUGET_PACKAGES" .
-          git archive --format=tar.gz HEAD experiments/p05-runtime > "$RUNNER_TEMP/p05-preview/source.tar.gz"
+          git -C "$GITHUB_WORKSPACE" archive --format=tar.gz HEAD experiments/p05-runtime > "$RUNNER_TEMP/p05-preview/source.tar.gz"
           tar -czf "$RUNNER_TEMP/p05-preview/browser.tar.gz" -C "$RUNNER_TEMP/p05-browser/wwwroot" .
           git rev-parse HEAD > "$RUNNER_TEMP/p05-preview/source-sha.txt"
           cd "$RUNNER_TEMP/p05-export"
