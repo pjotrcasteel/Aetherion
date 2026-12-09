@@ -30,7 +30,7 @@ Require(original.Bytes.Length == 6 * 6 * 6 * sizeof(float), "packed geometry len
 Require(original.GeometryDigest == overlap.Build(camera).GeometryDigest, "deterministic geometry");
 var shifted = overlap.Build(camera.Pan(12, -9));
 Require(shifted.WorldDigest == original.WorldDigest && shifted.GeometryDigest != original.GeometryDigest, "immutable world during camera movement");
-var values = MemoryMarshal.Cast<byte, float>(original.Bytes);
+var values = MemoryMarshal.Cast<byte, float>(original.Bytes.AsSpan());
 Require(values.ToArray().All(float.IsFinite), "finite vertex attributes");
 Require(values[3] == 171 && values[4] == 131 && values[5] == 64, "far face material shade");
 var reports = new List<object>();
