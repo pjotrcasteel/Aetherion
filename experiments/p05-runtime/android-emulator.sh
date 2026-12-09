@@ -5,16 +5,23 @@ sdk="${ANDROID_HOME:?Android SDK required}"
 apk="$(find AndroidProbe/bin -type f -name '*-Signed.apk' -print -quit)"
 test -n "$apk"
 # Release APK must actually contain both ABIs; packaging does not prove arm64 execution.
-python - "$apk" <<'PY'
+python - "$apk" <<'PY' | tee evidence/android/apk-abis.txt
 import sys,zipfile
 with zipfile.ZipFile(sys.argv[1]) as z:
     names=z.namelist()
     for abi in ('x86_64','arm64-v8a'):
-        assert any(n.startswith('lib/'+abi+'/') and n.endswith('.so') for n in names), abi
+        libraries = [n for n in names if n.startswith('lib/'+abi+'/') and n.endswith('.so')]
+        assert libraries, abi
+        print(abi, len(libraries), 'native libraries')
 PY
 test -r /dev/kvm && test -w /dev/kvm
 image='system-images;android-35;google_apis;x86_64'
-"$sdk/cmdline-tools/latest/bin/sdkmanager" "$image"
+"$sdk/cmdline-tools/latest/bin/sdkmanager" "platform-tools" "emulator" "$image"
+export PATH="$sdk/platform-tools:$sdk/emulator:$PATH"
+test -x "$sdk/platform-tools/adb"
+adb version | tee evidence/android/adb-version.txt
+"$sdk/emulator/emulator" -version > evidence/android/emulator-version.txt 2>&1
+adb start-server
 printf 'no\n' | "$sdk/cmdline-tools/latest/bin/avdmanager" create avd --force -n aetherion-p05 -k "$image"
 "$sdk/emulator/emulator" -avd aetherion-p05 -no-window -no-audio -no-snapshot -no-boot-anim -gpu swiftshader_indirect > evidence/android/emulator.txt 2>&1 &
 emu=$!
