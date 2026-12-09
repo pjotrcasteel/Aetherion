@@ -21,7 +21,7 @@
     private VoxelScene scene = VoxelScene.Forest(32);
     private Camera camera;
     private float width, height;
-    private bool canonical;
+    private bool canonical, reverseFaces;
     private int revision;
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
@@ -30,12 +30,19 @@
         module = await JS.InvokeAsync<IJSObjectReference>("import", "./renderer.js");
         self = DotNetObjectReference.Create(this);
         var size = await module.InvokeAsync<float[]>("start", self);
+        // Four distinct opaque source-artwork texels, supplied by C#.
+        await module.InvokeVoidAsync("setTexture", new byte[]
+        {
+            214, 164, 80, 255, 80, 200, 120, 255,
+            104, 68, 168, 255, 226, 185, 140, 255
+        });
         await Resize(size[0], size[1]);
     }
 
     [JSInvokable]
     public async Task SetScene(int size)
     {
+        reverseFaces = false;
         canonical = size == 0;
         scene = canonical ? VoxelScene.Canonical() : VoxelScene.Forest(size);
         await Resize(width, height);
@@ -66,15 +73,23 @@
         }
     }
 
+    [JSInvokable]
+    public async Task ReverseFaces(bool reverse)
+    {
+        if (!canonical) throw new InvalidOperationException("Depth diagnostic only");
+        reverseFaces = reverse;
+        await Upload();
+    }
+
     private async Task Upload()
     {
-        var geometry = scene.Build(camera);
+        var geometry = scene.Build(camera, reverseFaces);
         await module!.InvokeVoidAsync("upload", geometry.Bytes, new
         {
             width, height, faceCount = geometry.FaceCount, voxelCount = geometry.VoxelCount,
             worldDigest = geometry.WorldDigest, geometryDigest = geometry.GeometryDigest,
             prepMs = geometry.PreparationMs, originX = camera.OriginX, originY = camera.OriginY,
-            scale = camera.Scale, revision = ++revision, canonical
+            scale = camera.Scale, revision = ++revision, canonical, reverseFaces
         });
     }
 

@@ -144,14 +144,15 @@ public sealed class VoxelScene
     }
 
     /// <summary>One packed batch: six vertices per face, each x/y/depth/r/g/b float32.</summary>
-    public Geometry Build(Camera camera)
+    public Geometry Build(Camera camera, bool reverseFaces = false)
     {
         var watch = Stopwatch.StartNew();
         var values = new float[faces.Length * 36];
         var cursor = 0;
         Span<Point> quad = stackalloc Point[4];
-        foreach (var f in faces)
+        for (var index = 0; index < faces.Length; index++)
         {
+            var f = faces[reverseFaces ? faces.Length - 1 - index : index];
             var (x, y, z) = f.Cell;
             switch (f.Axis)
             {

@@ -1,4 +1,5 @@
 """Actual browser drawing, independent pixel probes, touch and controlled frame samples."""
+import base64
 import functools
 import http.server
 import io
@@ -22,7 +23,7 @@ def near(actual, expected, tolerance=1):
 def info(page):
     return page.evaluate("window.probe.info()")
 
-def pixel_probes(page, backend, name):
+def pixel_probes(page, backend, name, far=False):
     page.evaluate("(name) => window.probe.choose(name)", backend)
     canvas = page.locator("#canvas2d" if backend == "canvas" else "#canvasgl")
     data = canvas.screenshot(path=str(evidence / f"{name}-{backend}.png"))
@@ -31,11 +32,26 @@ def pixel_probes(page, backend, name):
     # Independent canonical expectations: near green cube at (1,1,1) overlaps far amber at (0,0,0).
     # Projection gives screen-center x, y-12 for top, x±12,y+6 for side interiors.
     rx, ry = img.width / m["width"], img.height / m["height"]
-    for dx, dy, color in [(0,-12,(80,200,120)), (12,6,(64,160,96)), (-12,6,(48,120,72))]:
+    colors = [(214,164,80),(171,131,64),(128,98,48)] if far else [(80,200,120),(64,160,96),(48,120,72)]
+    for (dx, dy), color in zip([(0,-12),(12,6),(-12,6)],colors):
         near(img.getpixel((round((m["originX"]+dx)*rx), round((m["originY"]+dy)*ry))), color)
     near(img.getpixel((3,3)), (20,36,31))
     assert img.getcolors(maxcolors=img.width*img.height) is not None
     return {"backend":backend, "viewport":[m["width"],m["height"]],"dpr":m["dpr"],"geometry":m["geometryDigest"],"world":m["worldDigest"]}
+
+def texture_probes(page, width):
+    result = page.evaluate("window.probe.textureProbe()")
+    palette = [(214,164,80),(80,200,120),(104,68,168),(226,185,140)]
+    for backend in ("canvas","webgl"):
+        raw = base64.b64decode(result[backend].split(",",1)[1])
+        (evidence/f"texture-{width}-{backend}.png").write_bytes(raw)
+        img = Image.open(io.BytesIO(raw)).convert("RGB")
+        assert img.size == (result["size"],result["size"])
+        for y in range(img.height):
+            for x in range(img.width):
+                expected = palette[(y>=img.height//2)*2+(x>=img.width//2)]
+                near(img.getpixel((x,y)),expected,0)
+    return {"viewport_width":width,"texels":4,"display_pixels_per_backend":result["size"]**2,"result":"pass"}
 
 def percentile(values, p):
     s = sorted(values)
@@ -58,7 +74,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0), handler) as server:
     try:
         with sync_playwright() as pw:
             browser = pw.chromium.launch(args=["--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader"])
-            tests, samples = [], []
+            tests, samples, depth_tests, texture_tests = [], [], [], []
             errors = []
             for width,height,dpr in [(390,844,1),(360,800,2)]:
                 ctx = browser.new_context(viewport={"width":width,"height":height},device_scale_factor=dpr,is_mobile=True,has_touch=True)
@@ -73,6 +89,15 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0), handler) as server:
                 assert original["faceCount"]==6 and original["voxelCount"]==2
                 for backend in ("canvas","webgl"):
                     tests.append(pixel_probes(page,backend,f"canonical-{width}"))
+                page.evaluate("window.probe.reverseFaces(true)")
+                reverse=info(page)
+                assert reverse["worldDigest"]==original["worldDigest"] and reverse["geometryDigest"]!=original["geometryDigest"]
+                # Negative control: painter order changes the reference output; real depth test does not.
+                depth_tests.append(pixel_probes(page,"canvas",f"reverse-{width}",far=True))
+                depth_tests.append(pixel_probes(page,"webgl",f"reverse-{width}"))
+                texture_tests.append(texture_probes(page,width))
+                page.evaluate("window.probe.reverseFaces(false)")
+                original=info(page)
                 stage=page.locator("#stage").bounding_box()
                 # Touch at projected ground origin maps to exactly (0,0), independently of DPR.
                 page.touchscreen.tap(stage["x"]+original["originX"],stage["y"]+original["originY"])
@@ -124,8 +149,8 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0), handler) as server:
             assert not errors,errors
             report={"result":"pass","browser":browser.version,"environment":"desktop Chromium SwiftShader; emulated portrait, not physical hardware",
                     "platform":platform.platform(),"pixel_probe_runs":tests,"touch_and_resize_viewports":2,
-                    "capabilities":capabilities,"samples":samples,
-                    "notes":"Solid-color material faces only; texture sampling and visual identity follow. GPU timing not instrumented; frame intervals are not GPU timing."}
+                    "capabilities":capabilities,"samples":samples,"reversed_depth_tests":depth_tests,"texture_tests":texture_tests,
+                    "notes":"Solid-color forest mesh; separate nearest-neighbor 2x2 texture diagnostic at two DPRs. GPU timing not instrumented; frame intervals are not GPU timing."}
             (evidence/"summary.json").write_text(json.dumps(report,indent=2))
             browser.close()
     finally:

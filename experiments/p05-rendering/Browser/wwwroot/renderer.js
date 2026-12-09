@@ -4,7 +4,7 @@ const floatsPerFace = 36;
 let stage, canvas, glCanvas, context, gl, program, buffer, viewportUniform, dotnet;
 let vertices, metadata, active = "canvas", resizeObserver, pointer, pending = Promise.resolve();
 let uploadMs = 0, uploads = 0, uploadBytes = 0, interopCalls = 0;
-let capabilities;
+let capabilities, texels;
 function shader(type, source) {
     const s = gl.createShader(type);
     gl.shaderSource(s, source);
@@ -56,6 +56,7 @@ function sizeBuffers() {
         }
     }
     context.setTransform(canvas.width / metadata.width, 0, 0, canvas.height / metadata.height, 0, 0);
+    context.imageSmoothingEnabled = false;
     gl.viewport(0, 0, glCanvas.width, glCanvas.height);
 }
 function enqueue(action) {
@@ -95,6 +96,8 @@ export function start(reference) {
         choose,
         info: () => ({ ...metadata, active, dpr: devicePixelRatio, bufferWidth: canvas.width, bufferHeight: canvas.height,
             uploadMs, uploads, uploadBytes, interopCalls, capabilities }),
+        reverseFaces: reverse => enqueue(() => dotnet.invokeMethodAsync("ReverseFaces", reverse)),
+        textureProbe,
         bench
     };
     return dimensions();
@@ -152,6 +155,55 @@ function draw() {
         gl.drawArrays(gl.TRIANGLES, 0, vertices.length / 6);
         if (gl.getError() !== gl.NO_ERROR) throw Error("WebGL draw failed");
     }
+}
+export function setTexture(bytes) {
+    if (bytes.byteLength !== 16) throw Error("Invalid 2x2 RGBA texture");
+    texels = new Uint8Array(bytes);
+}
+// Separate diagnostic surfaces. This verifies API sampling, not the forest mesh material path.
+function textureProbe() {
+    if (!texels) throw Error("Missing C# texture fixture");
+    const size = 16 * devicePixelRatio;
+    const source = document.createElement("canvas");
+    source.width = source.height = 2;
+    source.getContext("2d").putImageData(new ImageData(new Uint8ClampedArray(texels), 2, 2), 0, 0);
+    const reference = document.createElement("canvas");
+    reference.width = reference.height = size;
+    const ctx = reference.getContext("2d", {alpha:false});
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(source, 0, 0, size, size);
+
+    const gpu = document.createElement("canvas");
+    gpu.width = gpu.height = size;
+    const g = gpu.getContext("webgl2", {alpha:false, antialias:false, preserveDrawingBuffer:true});
+    if (!g) throw Error("Texture probe WebGL unavailable");
+    function compile(type, code) {
+        const s = g.createShader(type);
+        g.shaderSource(s, code);
+        g.compileShader(s);
+        if (!g.getShaderParameter(s, g.COMPILE_STATUS)) throw Error(g.getShaderInfoLog(s));
+        return s;
+    }
+    const p = g.createProgram();
+    const vs = compile(g.VERTEX_SHADER, '#version 300 es\nprecision highp float;\nout vec2 uv;\nvoid main(){vec2 xy=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));gl_Position=vec4(xy*2.0-1.0,0.0,1.0);uv=vec2(xy.x,1.0-xy.y);}');
+    const fs = compile(g.FRAGMENT_SHADER, '#version 300 es\nprecision highp float;\nin vec2 uv;\nuniform sampler2D image;\nout vec4 pixel;\nvoid main(){pixel=texture(image,uv);}');
+    g.attachShader(p,vs);g.attachShader(p,fs);g.linkProgram(p);
+    if (!g.getProgramParameter(p,g.LINK_STATUS)) throw Error(g.getProgramInfoLog(p));
+    g.useProgram(p);
+    const texture = g.createTexture();
+    g.activeTexture(g.TEXTURE0);g.bindTexture(g.TEXTURE_2D,texture);
+    g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.NEAREST);
+    g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MAG_FILTER,g.NEAREST);
+    g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE);
+    g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE);
+    g.texImage2D(g.TEXTURE_2D,0,g.RGBA,2,2,0,g.RGBA,g.UNSIGNED_BYTE,texels);
+    g.uniform1i(g.getUniformLocation(p,"image"),0);
+    g.disable(g.DITHER);g.viewport(0,0,size,size);
+    g.drawArrays(g.TRIANGLES,0,3);
+    if (g.getError() !== g.NO_ERROR) throw Error("Texture probe draw failed");
+    const result = {canvas:reference.toDataURL(),webgl:gpu.toDataURL(),size};
+    g.deleteTexture(texture);g.deleteProgram(p);g.deleteShader(vs);g.deleteShader(fs);
+    return result;
 }
 async function bench(name, warmupMs, durationMs) {
     choose(name);

@@ -28,6 +28,13 @@ Require(moved.X == target.X + 12 && moved.Y == target.Y - 9, "camera pan changes
 var original = overlap.Build(camera);
 Require(original.Bytes.Length == 6 * 6 * 6 * sizeof(float), "packed geometry length");
 Require(original.GeometryDigest == overlap.Build(camera).GeometryDigest, "deterministic geometry");
+var reversed = overlap.Build(camera, reverseFaces: true);
+Require(reversed.WorldDigest == original.WorldDigest && reversed.GeometryDigest != original.GeometryDigest, "reverse submission preserves world");
+for (var index = 0; index < original.FaceCount; index++)
+{
+    Require(original.Bytes.AsSpan(index * 144, 144).SequenceEqual(
+        reversed.Bytes.AsSpan((original.FaceCount - 1 - index) * 144, 144)), $"identical reversed face {index}");
+}
 var shifted = overlap.Build(camera.Pan(12, -9));
 Require(shifted.WorldDigest == original.WorldDigest && shifted.GeometryDigest != original.GeometryDigest, "immutable world during camera movement");
 var values = MemoryMarshal.Cast<byte, float>(original.Bytes.AsSpan());
