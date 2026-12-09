@@ -36,8 +36,15 @@ public sealed partial class VoxelScene
 
     // Fixed, bounded crater for the first measurement. No structural/physical simulation.
     // A new committed fixture is returned; the original snapshot is immutable.
-    public ImpactResult ApplyDemoImpact(bool localized)
+    public ImpactResult ApplyDemoImpact(bool localized) => ApplyImpactAt(135,130,localized);
+
+    // Explicit deterministic impact centers for overlap and boundary diagnostics.
+    public ImpactResult ApplyImpactAt(int centerX,int centerY,bool localized)
     {
+        if(centerX<12 || centerY<12 || centerX>=Size-12 || centerY>=Size-12)
+        {
+            throw new ArgumentOutOfRangeException(nameof(centerX));
+        }
         var watch=Stopwatch.StartNew();
         var next=new Dictionary<Cell,int>(cells);
         var removed=new HashSet<Cell>();
@@ -52,7 +59,7 @@ public sealed partial class VoxelScene
             {
                 continue;
             }
-            var cell=new Cell(135+dx,130+dy,z);
+            var cell=new Cell(centerX+dx,centerY+dy,z);
             if(next.Remove(cell))
             {
                 removed.Add(cell);
@@ -68,6 +75,7 @@ public sealed partial class VoxelScene
         var remainingObjects=objects.Where(o=>o.Kind<TreeVariantCount || o.Kind==MageKind ||
             !removed.Contains(new Cell(o.X,o.Y,0))).ToArray();
         IEnumerable<Face>? prepared=null;
+        RegionCache? preparedRegions=null;
         var candidates=next.Count;
         if(localized)
         {
@@ -82,10 +90,11 @@ public sealed partial class VoxelScene
                 dirty.Add(cell with { Z=cell.Z-1 });
             }
             candidates=dirty.Count;
-            prepared=faces.Where(f=>!dirty.Contains(f.Cell))
-                .Concat(dirty.SelectMany(cell=>ExtractFaces(next,cell)));
+            var updated=dirty.SelectMany(cell=>ExtractFaces(next,cell)).ToArray();
+            prepared=faces.Where(f=>!dirty.Contains(f.Cell)).Concat(updated);
+            preparedRegions=UpdateRegionCache(dirty,updated);
         }
-        var result=new VoxelScene(Size,next,remainingObjects,prepared);
+        var result=new VoxelScene(Size,next,remainingObjects,prepared,preparedRegions);
         var stoneRemoved=removed.Count(cell=>cell.Z>0);
         return new(result,new(removed.Count,candidates,localized,watch.Elapsed.TotalMilliseconds,stoneRemoved,removed.Count-stoneRemoved));
     }

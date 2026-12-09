@@ -41,9 +41,10 @@ public sealed partial class VoxelScene
     public int FaceCount => faces.Length;
     public string WorldDigest => digest;
 
-    private VoxelScene(int size, Dictionary<Cell, int> occupied, GroveObject[]? objectDefinitions = null, IEnumerable<Face>? preparedFaces = null)
+    private VoxelScene(int size, Dictionary<Cell, int> occupied, GroveObject[]? objectDefinitions = null, IEnumerable<Face>? preparedFaces = null, RegionCache? preparedRegions = null)
     {
         Size = size;
+        regionCache = preparedRegions;
         cells = new(occupied);
         objects = objectDefinitions is null ? [] : (GroveObject[])objectDefinitions.Clone();
         var visible = preparedFaces ?? cells.Keys.SelectMany(cell => ExtractFaces(cells, cell));

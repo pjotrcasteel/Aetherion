@@ -245,11 +245,15 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
                 combined=info(page)
                 assert combined["worldDigest"]==local["worldDigest"]
                 assert combined["faceCount"]<local["faceCount"] and combined["culling"]
+                cache=combined["cullingMetrics"]
+                assert cache["cacheHit"] and 0<cache["rebuiltRegions"]<cache["reusedRegions"]
+                assert cache["reusedRegions"]+cache["rebuiltRegions"]==cache["totalRegions"]
                 combined_img=capture(page,f"culling-{w}-combined-impact")
                 assert ImageChops.difference(combined_img,local_image).getbbox() is None
                 tests[-1]["culling"]=culling_results
                 tests[-1]["combined"]={"before_faces":combined_before["faceCount"],"after_faces":combined["faceCount"],
-                    "mode":combined["lastUploadMode"],"transferred_bytes":combined["uploadBytes"]-combined_before["uploadBytes"]}
+                    "mode":combined["lastUploadMode"],"transferred_bytes":combined["uploadBytes"]-combined_before["uploadBytes"],
+                    "cache":cache}
                 print(json.dumps({"viewport":w,"culling":culling_results,"combined":tests[-1]["combined"]}),flush=True)
                 ctx.close()
             assert not errors,errors

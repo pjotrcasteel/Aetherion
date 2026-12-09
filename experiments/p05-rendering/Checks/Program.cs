@@ -151,4 +151,26 @@ Require(farCulled.Geometry.FaceCount==0 && farCulled.Geometry.WorldDigest==local
 var fullView=localImpact.Scene.Fit(390,740,false);
 Require(localImpact.Scene.BuildCulledVisual(fullView,390,740).Geometry.Bytes.SequenceEqual(localImpact.Scene.BuildVisual(fullView).Bytes), "all-visible culling retains exact original bytes");
 Console.WriteLine("CULLING " + JsonSerializer.Serialize(new { Overview=culled.Metrics,CloseUp=closeCulled.Metrics }));
+var cachedFixture=VoxelScene.DamageFixture();
+var firstSelection=cachedFixture.BuildCulledVisual(damageView,390,740);
+var warmSelection=cachedFixture.BuildCulledVisual(damageView,390,740);
+Require(!firstSelection.Metrics.CacheHit && warmSelection.Metrics.CacheHit &&
+    firstSelection.Geometry.GeometryDigest==warmSelection.Geometry.GeometryDigest, "camera culling reuses cached region bounds");
+var cachedImpact=cachedFixture.ApplyDemoImpact(true);
+var cachedAfter=cachedImpact.Scene.BuildCulledVisual(damageView,390,740);
+Require(cachedAfter.Metrics.CacheHit && cachedAfter.Metrics.ReusedRegions>0 &&
+    cachedAfter.Metrics.RebuiltRegions>0 && cachedAfter.Metrics.RebuiltRegions<cachedAfter.Metrics.ReusedRegions, "impact reuses unaffected region meshes");
+Require(cachedAfter.Metrics.ReusedRegions+cachedAfter.Metrics.RebuiltRegions==cachedAfter.Metrics.TotalRegions, "region cache accounts for every retained region");
+Require(cachedAfter.Geometry.Bytes.SequenceEqual(culled.Geometry.Bytes), "inherited cache matches fresh reference selection");
+Require(cachedFixture.BuildCulledVisual(damageView,390,740).Geometry.Bytes.SequenceEqual(firstSelection.Geometry.Bytes), "new snapshot does not mutate prior region cache");
+var overlapReference=referenceImpact.Scene.ApplyImpactAt(143,136,false);
+var overlapLocal=cachedImpact.Scene.ApplyImpactAt(143,136,true);
+Require(overlapLocal.Metrics.Removed>0 && overlapLocal.Metrics.Removed==overlapReference.Metrics.Removed, "overlapping impact removes additional voxels consistently");
+Require(overlapLocal.Scene.WorldDigest==overlapReference.Scene.WorldDigest &&
+    overlapLocal.Scene.BuildVisual(damageView).Bytes.SequenceEqual(overlapReference.Scene.BuildVisual(damageView).Bytes), "overlapping impact matches full state and geometry reference");
+var overlapCulled=overlapLocal.Scene.BuildCulledVisual(damageView,390,740);
+Require(overlapCulled.Geometry.Bytes.SequenceEqual(overlapReference.Scene.BuildCulledVisual(damageView,390,740).Geometry.Bytes) &&
+    overlapCulled.Metrics.ReusedRegions>0, "overlapping impact cache matches independently rebuilt regions");
+Require(overlapLocal.Scene.ApplyImpactAt(143,136,true).Metrics.Removed==0, "repeat overlapping impact is idempotent");
+Console.WriteLine("REGION CACHE " + JsonSerializer.Serialize(new { Cold=firstSelection.Metrics,Warm=warmSelection.Metrics,After=cachedAfter.Metrics,Overlap=overlapCulled.Metrics }));
 Console.WriteLine("PASS ALL");
