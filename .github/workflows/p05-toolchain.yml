@@ -1,0 +1,149 @@
+name: P05 offline toolchain export
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/p05-toolchain.yml'
+      - 'experiments/p05-runtime/export-sdk.py'
+      - 'experiments/p05-runtime/bootstrap-local.sh'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+        working-directory: experiments/p05-runtime
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.404'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Export verified SDK and isolated dependency cache
+        run: |
+          export NUGET_PACKAGES="$RUNNER_TEMP/p05-packages"
+          mkdir -p "$NUGET_PACKAGES" "$RUNNER_TEMP/p05-export" "$RUNNER_TEMP/p05-preview"
+          python export-sdk.py 10.0.404 "$RUNNER_TEMP/p05-export"
+          dotnet restore Headless --source https://api.nuget.org/v3/index.json
+          dotnet restore Browser --source https://api.nuget.org/v3/index.json
+          dotnet build Headless -c Release --no-restore
+          dotnet run --project Headless -c Release --no-build --no-restore > "$RUNNER_TEMP/p05-preview/headless.txt"
+          dotnet publish Browser -c Release --no-restore -o "$RUNNER_TEMP/p05-browser"
+          tar -czf "$RUNNER_TEMP/p05-export/packages.tar.gz" -C "$NUGET_PACKAGES" .
+          git archive --format=tar.gz HEAD experiments/p05-runtime > "$RUNNER_TEMP/p05-preview/source.tar.gz"
+          tar -czf "$RUNNER_TEMP/p05-preview/browser.tar.gz" -C "$RUNNER_TEMP/p05-browser/wwwroot" .
+          git rev-parse HEAD > "$RUNNER_TEMP/p05-preview/source-sha.txt"
+          cd "$RUNNER_TEMP/p05-export"
+          sha256sum packages.tar.gz > packages.sha256
+          tar -cf transfer.tar sdk.tar.gz sdk.sha512 sdk-provenance.json packages.tar.gz packages.sha256
+          split -b 48M -d -a 2 transfer.tar part-
+          sha256sum part-* > parts.sha256
+          ls -lh part-*
+      - name: Upload preview and exact source
+        uses: actions/upload-artifact@v4
+        with:
+          name: p05-local-preview
+          path: ${{ runner.temp }}/p05-preview/
+          compression-level: 0
+          if-no-files-found: error
+      - name: Upload transfer manifest
+        uses: actions/upload-artifact@v4
+        with:
+          name: p05-local-manifest
+          path: ${{ runner.temp }}/p05-export/parts.sha256
+          if-no-files-found: error
+      - name: Upload SDK/cache part 00
+        uses: actions/upload-artifact@v4
+        with:
+          name: p05-local-part-00
+          path: ${{ runner.temp }}/p05-export/part-00
+          compression-level: 0
+          if-no-files-found: ignore
+      - name: Upload SDK/cache part 01
+        uses: actions/upload-artifact@v4
+        with:
+          name: p05-local-part-01
+          path: ${{ runner.temp }}/p05-export/part-01
+          compression-level: 0
+          if-no-files-found: ignore
+      - name: Upload SDK/cache part 02
+        uses: actions/upload-artifact@v4
+        with:
+          name: p05-local-part-02
+          path: ${{ runner.temp }}/p05-export/part-02
+          compression-level: 0
+          if-no-files-found: ignore
+      - name: Upload SDK/cache part 03
+        uses: actions/upload-artifact@v4
+        with:
+          name: p05-local-part-03
+          path: ${{ runner.temp }}/p05-export/part-03
+          compression-level: 0
+          if-no-files-found: ignore
+      - name: Upload SDK/cache part 04
+        uses: actions/upload-artifact@v4
+        with:
+          name: p05-local-part-04
+          path: ${{ runner.temp }}/p05-export/part-04
+          compression-level: 0
+          if-no-files-found: ignore
+      - name: Upload SDK/cache part 05
+        uses: actions/upload-artifact@v4
+        with:
+          name: p05-local-part-05
+          path: ${{ runner.temp }}/p05-export/part-05
+          compression-level: 0
+          if-no-files-found: ignore
+      - name: Upload SDK/cache part 06
+        uses: actions/upload-artifact@v4
+        with:
+          name: p05-local-part-06
+          path: ${{ runner.temp }}/p05-export/part-06
+          compression-level: 0
+          if-no-files-found: ignore
+      - name: Upload SDK/cache part 07
+        uses: actions/upload-artifact@v4
+        with:
+          name: p05-local-part-07
+          path: ${{ runner.temp }}/p05-export/part-07
+          compression-level: 0
+          if-no-files-found: ignore
+      - name: Upload SDK/cache part 08
+        uses: actions/upload-artifact@v4
+        with:
+          name: p05-local-part-08
+          path: ${{ runner.temp }}/p05-export/part-08
+          compression-level: 0
+          if-no-files-found: ignore
+      - name: Upload SDK/cache part 09
+        uses: actions/upload-artifact@v4
+        with:
+          name: p05-local-part-09
+          path: ${{ runner.temp }}/p05-export/part-09
+          compression-level: 0
+          if-no-files-found: ignore
+      - name: Upload SDK/cache part 10
+        uses: actions/upload-artifact@v4
+        with:
+          name: p05-local-part-10
+          path: ${{ runner.temp }}/p05-export/part-10
+          compression-level: 0
+          if-no-files-found: ignore
+      - name: Upload SDK/cache part 11
+        uses: actions/upload-artifact@v4
+        with:
+          name: p05-local-part-11
+          path: ${{ runner.temp }}/p05-export/part-11
+          compression-level: 0
+          if-no-files-found: ignore
+      - name: Verify all transfer parts are covered by upload steps
+        run: |
+          test ! -f "$RUNNER_TEMP/p05-export/part-12"

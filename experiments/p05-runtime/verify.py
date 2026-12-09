@@ -2,6 +2,8 @@
 import functools
 import http.server
 import json
+import os
+import platform
 import pathlib
 import statistics
 import threading
@@ -47,7 +49,8 @@ with http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
     threading.Thread(target=server.serve_forever, daemon=True).start()
     try:
         with sync_playwright() as playwright:
-            browser = playwright.chromium.launch()
+            executable = os.environ.get("CHROMIUM_EXECUTABLE")
+            browser = playwright.chromium.launch(**({"executable_path": executable} if executable else {}))
             context = browser.new_context(viewport={"width": 390, "height": 844}, has_touch=True, is_mobile=True)
             page = context.new_page()
             errors = []
@@ -69,6 +72,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
             files = [p for p in published.rglob("*") if p.is_file()]
             report = {"result": "pass", "browser": browser.version,
                       "environment": "desktop Chromium, emulated portrait viewport; not physical mobile",
+                      "platform": platform.platform(),
                       "startup_to_result_ms": elapsed,
                       "publish_total_bytes": sum(p.stat().st_size for p in files),
                       "publish_uncompressed_file_bytes": sum(p.stat().st_size for p in files if p.suffix not in {".br", ".gz"}),
