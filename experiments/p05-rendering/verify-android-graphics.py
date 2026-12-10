@@ -1,7 +1,21 @@
 """Check actual native GL readback logs and Android screen captures."""
 import json
+import sys
 from pathlib import Path
 from PIL import Image
+
+def require_canonical_colors(colors):
+    for target in ((80,200,120),(64,160,96),(48,120,72)):
+        assert any(n>10 and max(abs(a-b) for a,b in zip(color,target))<=2 for n,color in colors),target
+
+# Native GL readback can complete before Android removes its launch overlay.
+# Use the exact same screenshot content gate for capture readiness and final verification.
+if len(sys.argv)==3 and sys.argv[1]=="--canonical-ready":
+    image=Image.open(sys.argv[2]).convert("RGB")
+    colors=image.getcolors(maxcolors=image.width*image.height)
+    assert colors and len(colors)>3
+    require_canonical_colors(colors)
+    sys.exit(0)
 
 root=Path("evidence/android-graphics")
 lines=(root/"graphics.txt").read_text().splitlines()
@@ -30,8 +44,7 @@ for name in ("canonical","forest","grove","resumed"):
     colors=image.getcolors(maxcolors=image.width*image.height)
     assert colors and len(colors)>3
     if name=="canonical":
-        for target in ((80,200,120),(64,160,96),(48,120,72)):
-            assert any(n>10 and max(abs(a-b) for a,b in zip(color,target))<=2 for n,color in colors),target
+        require_canonical_colors(colors)
     else:
         assert len(colors)>10
     images[name]={"size":image.size,"colors":len(colors)}

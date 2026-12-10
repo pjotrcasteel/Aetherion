@@ -94,7 +94,27 @@ wait_frame() {
     return 1
 }
 wait_frame '^FRAME\|canonical\|1\|'
-timeout -k 5s 20s adb -s "$device" exec-out screencap -p > evidence/android-graphics/canonical.png
+# The GL thread can report a completed frame while the system launch screen
+# is still covering it. Require the actual compositor screenshot to pass the
+# unchanged canonical color gate before advancing to the next scene.
+capture_deadline=$((SECONDS + 30))
+while :; do
+    kill -0 "$emu" 2>/dev/null || { echo "Emulator exited before canonical capture"; exit 1; }
+    timeout -k 2s 5s adb -s "$device" exec-out screencap -p > evidence/android-graphics/canonical.png
+    if python verify-android-graphics.py --canonical-ready evidence/android-graphics/canonical.png > evidence/android-graphics/canonical-capture.txt 2>&1; then
+        echo "Canonical screen visible; screenshot colors verified" | tee -a evidence/android-graphics/canonical-capture.txt
+        break
+    fi
+    if [[ ! -f evidence/android-graphics/canonical-initial.png ]]; then
+        cp evidence/android-graphics/canonical.png evidence/android-graphics/canonical-initial.png
+    fi
+    if (( SECONDS >= capture_deadline )); then
+        cat evidence/android-graphics/canonical-capture.txt
+        echo "Canonical scene did not become visible before deadline"
+        exit 1
+    fi
+    sleep 1
+done
 timeout -k 5s 20s adb -s "$device" shell input tap 100 200
 wait_frame '^FRAME\|forest\|1\|'
 timeout -k 5s 20s adb -s "$device" exec-out screencap -p > evidence/android-graphics/forest.png
