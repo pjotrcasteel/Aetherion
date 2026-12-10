@@ -11,12 +11,21 @@ for order in ("forward","reverse"):
 frames=[line.split("|") for line in lines if line.startswith("FRAME|")]
 canonical=next(f for f in frames if f[1]=="canonical")
 forest=next(f for f in frames if f[1]=="forest" and f[2]=="1")
-resumed=next(f for f in frames if f[1]=="forest" and int(f[2])>=2)
+grove=next(f for f in frames if f[1]=="grove" and f[2]=="1")
+resumed=next(f for f in frames if f[1]=="grove" and int(f[2])>=2)
+grove_probes=[line.split("|") for line in lines if line.startswith("GROVE|")]
+first=next(p for p in grove_probes if p[1]=="1")
+second=next(p for p in grove_probes if int(p[1])>=2)
+assert int(first[2])==175 and first[3]!=first[4]
+assert first[2:]==second[2:], "native sprite and terrain GPU pixels must survive context recreation"
+atlases=[line.split("|") for line in lines if line.startswith("ATLAS|")]
+assert len(atlases)>=2 and len({a[2] for a in atlases})==1
+assert int(grove[5])==51587
 assert int(canonical[5])==6 and int(forest[5])>10000
-assert forest[3:]==resumed[3:], "recreated context must retain fixture and geometry"
+assert grove[3:]==resumed[3:], "recreated context must retain fixture and geometry"
 assert int(forest[3])<int(forest[4]), "portrait"
 images={}
-for name in ("canonical","forest","resumed"):
+for name in ("canonical","forest","grove","resumed"):
     image=Image.open(root/f"{name}.png").convert("RGB")
     colors=image.getcolors(maxcolors=image.width*image.height)
     assert colors and len(colors)>3
@@ -26,5 +35,7 @@ for name in ("canonical","forest","resumed"):
     else:
         assert len(colors)>10
     images[name]={"size":image.size,"colors":len(colors)}
-print(json.dumps({"result":"pass","environment":"Android x64 emulator, not physical hardware",
+from PIL import ImageChops
+assert ImageChops.difference(Image.open(root/"grove.png").convert("RGB"),Image.open(root/"resumed.png").convert("RGB")).getbbox() is None
+print(json.dumps({"grove_probes":grove_probes,"atlases":atlases,"result":"pass","environment":"Android x64 emulator, not physical hardware",
     "contexts":[x for x in lines if x.startswith("CONTEXT|")],"frames":frames,"images":images},indent=2))

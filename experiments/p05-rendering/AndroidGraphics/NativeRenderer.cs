@@ -1,4 +1,6 @@
 using Android.Opengl;
+using Android.Content.Res;
+using System.Security.Cryptography;
 using Android.Util;
 using Java.Nio;
 using EGLConfig = Javax.Microedition.Khronos.Egl.EGLConfig;
@@ -13,7 +15,15 @@ internal sealed class NativeRenderer : Java.Lang.Object, GLSurfaceView.IRenderer
 {
     private const string Tag = "AETH_GRAPHICS";
     private int program, buffer, viewport, width, height, count, generation;
-    private bool forest, dirty = true, failed;
+    private int mode, visualProgram, visualViewport, atlasUniform, materialTexture, spriteTexture, spriteCount;
+    private readonly byte[] spriteAtlas;
+    private bool dirty = true, failed;
+    private bool Visual => mode==2;
+
+    public NativeRenderer(AssetManager assets)
+    {
+        spriteAtlas=NativeAtlas.Prepare(assets);
+    }
 
     public void OnSurfaceCreated(IGL10? gl, EGLConfig? config)
     {
@@ -40,6 +50,12 @@ internal sealed class NativeRenderer : Java.Lang.Object, GLSurfaceView.IRenderer
             var buffers = new int[1];
             GlGenBuffers(1,buffers,0);
             buffer=buffers[0];
+            visualProgram=CreateVisualProgram();
+            visualViewport=GlGetUniformLocation(visualProgram,"viewport");
+            atlasUniform=GlGetUniformLocation(visualProgram,"atlas");
+            materialTexture=CreateTexture(VoxelScene.MaterialTexture(),4,4);
+            spriteTexture=CreateTexture(spriteAtlas,VoxelScene.SpriteAtlasWidth,VoxelScene.SpriteAtlasHeight);
+            Log.Info(Tag,$"ATLAS|{generation}|{Convert.ToHexString(SHA256.HashData(spriteAtlas)).ToLowerInvariant()}");
             GlEnable(GlDepthTest);
             GlDepthFunc(GlLess);
             GlDisable(GlDither);
@@ -59,7 +75,7 @@ internal sealed class NativeRenderer : Java.Lang.Object, GLSurfaceView.IRenderer
 
     public void ToggleScene()
     {
-        forest=!forest;
+        mode=(mode+1)%3;
         dirty=true;
     }
 
@@ -70,12 +86,13 @@ internal sealed class NativeRenderer : Java.Lang.Object, GLSurfaceView.IRenderer
         {
             if(dirty)
             {
-                var scene=forest ? VoxelScene.Forest(100) : VoxelScene.Canonical();
-                var camera=scene.Fit(width,height,!forest);
-                var geometry=scene.Build(camera);
+                var scene=mode switch { 0=>VoxelScene.Canonical(),1=>VoxelScene.Forest(100),_=>VoxelScene.Clearing() };
+                var camera=Visual ? scene.VisualCamera(width,height) : scene.Fit(width,height,mode==0);
+                var geometry=Visual ? scene.BuildVisual(camera) : scene.Build(camera);
+                spriteCount=Visual ? scene.SpriteCount : 0;
                 Upload(geometry);
                 Draw();
-                if(!forest)
+                if(mode==0)
                 {
                     VerifyDepth(camera,"forward");
                     var reversed=scene.Build(camera,true);
@@ -85,8 +102,19 @@ internal sealed class NativeRenderer : Java.Lang.Object, GLSurfaceView.IRenderer
                     Draw();
                     VerifyDepth(camera,"reverse");
                 }
+                if(Visual)
+                {
+                    var withSprites=ReadDigest();
+                    Draw(false);
+                    var withoutSprites=ReadDigest();
+                    if(withSprites==withoutSprites) throw new InvalidOperationException("Sprites did not change actual pixels");
+                    Draw();
+                    if(ReadDigest()!=withSprites) throw new InvalidOperationException("Sprite redraw changed pixels");
+                    Log.Info(Tag,$"GROVE|{generation}|{spriteCount}|{withSprites}|{withoutSprites}");
+                }
                 CheckGl();
-                Log.Info(Tag,$"FRAME|{(forest?"forest":"canonical")}|{generation}|{width}|{height}|{geometry.FaceCount}|{geometry.WorldDigest}|{geometry.GeometryDigest}");
+                var name=mode switch { 0=>"canonical",1=>"forest",_=>"grove" };
+                Log.Info(Tag,$"FRAME|{name}|{generation}|{width}|{height}|{geometry.FaceCount}|{geometry.WorldDigest}|{geometry.GeometryDigest}");
                 dirty=false;
             }
             else
@@ -117,9 +145,30 @@ internal sealed class NativeRenderer : Java.Lang.Object, GLSurfaceView.IRenderer
         count=geometry.FaceCount*6;
     }
 
-    private void Draw()
+    private void Draw(bool sprites=true)
     {
         GlClear(GlColorBufferBit|GlDepthBufferBit);
+        if(Visual)
+        {
+            GlUseProgram(visualProgram);
+            GlUniform2f(visualViewport,width,height);
+            GlUniform1i(atlasUniform,0);
+            GlBindBuffer(GlArrayBuffer,buffer);
+            GlEnableVertexAttribArray(0);GlEnableVertexAttribArray(1);GlEnableVertexAttribArray(2);
+            GlVertexAttribPointer(0,3,GlFloat,false,32,0);
+            GlVertexAttribPointer(1,3,GlFloat,false,32,12);
+            GlVertexAttribPointer(2,2,GlFloat,false,32,24);
+            GlActiveTexture(GlTexture0);
+            GlBindTexture(GlTexture2d,materialTexture);
+            GlDrawArrays(GlTriangles,0,count);
+            if(sprites && spriteCount>0)
+            {
+                GlBindTexture(GlTexture2d,spriteTexture);
+                GlDrawArrays(GlTriangles,count,spriteCount*6);
+            }
+            GlDisableVertexAttribArray(2);
+            return;
+        }
         GlUseProgram(program);
         GlUniform2f(viewport,width,height);
         GlBindBuffer(GlArrayBuffer,buffer);
@@ -128,6 +177,51 @@ internal sealed class NativeRenderer : Java.Lang.Object, GLSurfaceView.IRenderer
         GlVertexAttribPointer(0,3,GlFloat,false,24,0);
         GlVertexAttribPointer(1,3,GlFloat,false,24,12);
         GlDrawArrays(GlTriangles,0,count);
+    }
+
+    private static int CreateVisualProgram()
+    {
+        var vertex=Compile(GlVertexShader,
+            "attribute vec3 point; attribute vec3 color; attribute vec2 uv; uniform vec2 viewport; varying vec3 rgb; varying vec2 tex; "+
+            "void main(){gl_Position=vec4(point.x/viewport.x*2.0-1.0,1.0-point.y/viewport.y*2.0,point.z,1.0);rgb=color/255.0;tex=uv;}");
+        var fragment=Compile(GlFragmentShader,
+            "precision highp float; varying vec3 rgb; varying vec2 tex; uniform sampler2D atlas; "+
+            "void main(){vec4 c=texture2D(atlas,tex);if(c.a<.5)discard;gl_FragColor=vec4(rgb*c.rgb,1.0);}");
+        var handle=GlCreateProgram();
+        GlAttachShader(handle,vertex);GlAttachShader(handle,fragment);
+        GlBindAttribLocation(handle,0,"point");GlBindAttribLocation(handle,1,"color");GlBindAttribLocation(handle,2,"uv");
+        GlLinkProgram(handle);
+        var status=new int[1];
+        GlGetProgramiv(handle,GlLinkStatus,status,0);
+        if(status[0]!=1) throw new InvalidOperationException(GlGetProgramInfoLog(handle));
+        GlDeleteShader(vertex);GlDeleteShader(fragment);
+        return handle;
+    }
+
+    private static int CreateTexture(byte[] bytes,int w,int h)
+    {
+        var names=new int[1];
+        GlGenTextures(1,names,0);
+        GlBindTexture(GlTexture2d,names[0]);
+        GlTexParameteri(GlTexture2d,GlTextureMinFilter,GlNearest);
+        GlTexParameteri(GlTexture2d,GlTextureMagFilter,GlNearest);
+        GlTexParameteri(GlTexture2d,GlTextureWrapS,GlClampToEdge);
+        GlTexParameteri(GlTexture2d,GlTextureWrapT,GlClampToEdge);
+        using var data=ByteBuffer.AllocateDirect(bytes.Length)!;
+        data.Put(bytes);data.Position(0);
+        GlTexImage2D(GlTexture2d,0,GlRgba,w,h,0,GlRgba,GlUnsignedByte,data);
+        CheckGl();
+        return names[0];
+    }
+
+    private string ReadDigest()
+    {
+        var bytes=new byte[checked(width*height*4)];
+        using var buffer=ByteBuffer.AllocateDirect(bytes.Length)!;
+        GlReadPixels(0,0,width,height,GlRgba,GlUnsignedByte,buffer);
+        CheckGl();
+        buffer.Position(0);buffer.Get(bytes);
+        return Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();
     }
 
     private void VerifyDepth(Camera camera,string order)

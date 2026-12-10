@@ -18,5 +18,7 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../Scene/Scene.csproj" />
+    <AndroidAsset Include="../Browser/wwwroot/art/live-trees.png" Link="Assets/live-trees.png" />
+    <AndroidAsset Include="../Browser/wwwroot/art/forest-kit.png" Link="Assets/forest-kit.png" />
   </ItemGroup>
 </Project>

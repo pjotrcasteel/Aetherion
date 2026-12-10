@@ -16,7 +16,7 @@ public sealed class MainActivity : Activity
     {
         base.OnCreate(savedInstanceState);
         Window!.AddFlags(WindowManagerFlags.Fullscreen);
-        var renderer = new NativeRenderer();
+        var renderer = new NativeRenderer(Assets!);
         surface = new GLSurfaceView(this);
         surface.SetEGLContextClientVersion(2);
         surface.SetEGLConfigChooser(8,8,8,8,24,0);

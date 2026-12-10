@@ -91,9 +91,12 @@ timeout -k 5s 20s adb -s "$device" exec-out screencap -p > evidence/android-grap
 timeout -k 5s 20s adb -s "$device" shell input tap 100 200
 wait_frame '^FRAME\|forest\|1\|'
 timeout -k 5s 20s adb -s "$device" exec-out screencap -p > evidence/android-graphics/forest.png
+timeout -k 5s 20s adb -s "$device" shell input tap 100 200
+wait_frame '^FRAME\|grove\|1\|'
+timeout -k 5s 20s adb -s "$device" exec-out screencap -p > evidence/android-graphics/grove.png
 timeout -k 5s 20s adb -s "$device" shell input keyevent KEYCODE_HOME
 sleep 3
 timeout -k 5s 60s adb -s "$device" shell am start -W -n org.aetherion.graphicsprobe/org.aetherion.graphicsprobe.MainActivity
-wait_frame '^FRAME\|forest\|[2-9][0-9]*\|'
+wait_frame '^FRAME\|grove\|[2-9][0-9]*\|'
 timeout -k 5s 20s adb -s "$device" exec-out screencap -p > evidence/android-graphics/resumed.png
 python verify-android-graphics.py | tee evidence/android-graphics/summary.json
