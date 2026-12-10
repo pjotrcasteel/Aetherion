@@ -126,4 +126,8 @@ sleep 3
 timeout -k 5s 60s adb -s "$device" shell am start -W -n org.aetherion.graphicsprobe/org.aetherion.graphicsprobe.MainActivity
 wait_frame '^FRAME\|grove\|[2-9][0-9]*\|'
 timeout -k 5s 20s adb -s "$device" exec-out screencap -p > evidence/android-graphics/resumed.png
+# Same geometry after resume; next touch enables cosmetic lighting without upload.
+timeout -k 5s 20s adb -s "$device" shell input tap 100 200
+wait_frame '^LIGHT\|[2-9][0-9]*\|'
+timeout -k 5s 20s adb -s "$device" exec-out screencap -p > evidence/android-graphics/grove-lit.png
 python verify-android-graphics.py | tee evidence/android-graphics/summary.json

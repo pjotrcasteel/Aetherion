@@ -11,14 +11,17 @@ using static Android.Opengl.GLES20;
 namespace Aetherion.Experiments.AndroidGraphics;
 
 // Disposable native API adapter. The shared C# scene owns geometry and projection.
-internal sealed class NativeRenderer : Java.Lang.Object, GLSurfaceView.IRenderer
+internal sealed partial class NativeRenderer : Java.Lang.Object, GLSurfaceView.IRenderer
 {
     private const string Tag = "AETH_GRAPHICS";
     private int program, buffer, viewport, width, height, count, generation;
     private int mode, visualProgram, visualViewport, atlasUniform, materialTexture, spriteTexture, spriteCount;
     private readonly byte[] spriteAtlas;
-    private bool dirty = true, failed;
-    private bool Visual => mode==2;
+    private bool dirty = true, failed, lightingPending;
+    private bool Visual => mode>=2;
+    private int geometryUploads;
+    private Camera visualCamera;
+    private FireFrame[] fireFrames=[];
 
     public NativeRenderer(AssetManager assets)
     {
@@ -51,6 +54,7 @@ internal sealed class NativeRenderer : Java.Lang.Object, GLSurfaceView.IRenderer
             GlGenBuffers(1,buffers,0);
             buffer=buffers[0];
             visualProgram=CreateVisualProgram();
+            InitializeLighting();
             visualViewport=GlGetUniformLocation(visualProgram,"viewport");
             atlasUniform=GlGetUniformLocation(visualProgram,"atlas");
             materialTexture=CreateTexture(VoxelScene.MaterialTexture(),4,4);
@@ -75,7 +79,13 @@ internal sealed class NativeRenderer : Java.Lang.Object, GLSurfaceView.IRenderer
 
     public void ToggleScene()
     {
-        mode=(mode+1)%3;
+        if(mode==2 && !dirty)
+        {
+            mode=3;
+            lightingPending=true;
+            return;
+        }
+        mode=(mode+1)%4;
         dirty=true;
     }
 
@@ -90,8 +100,14 @@ internal sealed class NativeRenderer : Java.Lang.Object, GLSurfaceView.IRenderer
                 var camera=Visual ? scene.VisualCamera(width,height) : scene.Fit(width,height,mode==0);
                 var geometry=Visual ? scene.BuildVisual(camera) : scene.Build(camera);
                 spriteCount=Visual ? scene.SpriteCount : 0;
+                if(Visual)
+                {
+                    visualCamera=camera;
+                    fireFrames=VoxelScene.FireFrames(camera);
+                    UploadShade(scene);
+                }
                 Upload(geometry);
-                Draw();
+                Draw(lit:false);
                 if(mode==0)
                 {
                     VerifyDepth(camera,"forward");
@@ -108,10 +124,10 @@ internal sealed class NativeRenderer : Java.Lang.Object, GLSurfaceView.IRenderer
                     if(trailOverlap!=0) throw new InvalidOperationException("Protected trail blocked by stone");
                     Log.Info(Tag,$"TRAIL|{generation}|{trailOverlap}");
                     var withSprites=ReadDigest();
-                    Draw(false);
+                    Draw(false,lit:false);
                     var withoutSprites=ReadDigest();
                     if(withSprites==withoutSprites) throw new InvalidOperationException("Sprites did not change actual pixels");
-                    Draw();
+                    Draw(lit:false);
                     if(ReadDigest()!=withSprites) throw new InvalidOperationException("Sprite redraw changed pixels");
                     Log.Info(Tag,$"GROVE|{generation}|{spriteCount}|{withSprites}|{withoutSprites}");
                 }
@@ -119,6 +135,12 @@ internal sealed class NativeRenderer : Java.Lang.Object, GLSurfaceView.IRenderer
                 var name=mode switch { 0=>"canonical",1=>"forest",_=>"grove" };
                 Log.Info(Tag,$"FRAME|{name}|{generation}|{width}|{height}|{geometry.FaceCount}|{geometry.WorldDigest}|{geometry.GeometryDigest}");
                 dirty=false;
+                if(mode==3) lightingPending=true;
+            }
+            if(lightingPending)
+            {
+                VerifyLighting();
+                lightingPending=false;
             }
             else
             {
@@ -146,9 +168,10 @@ internal sealed class NativeRenderer : Java.Lang.Object, GLSurfaceView.IRenderer
         GlBindBuffer(GlArrayBuffer,buffer);
         GlBufferData(GlArrayBuffer,geometry.Bytes.Length,data,GlStaticDraw);
         count=geometry.FaceCount*6;
+        geometryUploads++;
     }
 
-    private void Draw(bool sprites=true)
+    private void Draw(bool sprites=true,bool? lit=null,int phase=0)
     {
         GlClear(GlColorBufferBit|GlDepthBufferBit);
         if(Visual)
@@ -156,6 +179,8 @@ internal sealed class NativeRenderer : Java.Lang.Object, GLSurfaceView.IRenderer
             GlUseProgram(visualProgram);
             GlUniform2f(visualViewport,width,height);
             GlUniform1i(atlasUniform,0);
+            var enabled=lit??mode==3;
+            SetMaterialLighting(enabled,phase);
             GlBindBuffer(GlArrayBuffer,buffer);
             GlEnableVertexAttribArray(0);GlEnableVertexAttribArray(1);GlEnableVertexAttribArray(2);
             GlVertexAttribPointer(0,3,GlFloat,false,32,0);
@@ -163,13 +188,16 @@ internal sealed class NativeRenderer : Java.Lang.Object, GLSurfaceView.IRenderer
             GlVertexAttribPointer(2,2,GlFloat,false,32,24);
             GlActiveTexture(GlTexture0);
             GlBindTexture(GlTexture2d,materialTexture);
+            GlUniform1i(lightUniforms["terrain"],1);
             GlDrawArrays(GlTriangles,0,count);
             if(sprites && spriteCount>0)
             {
                 GlBindTexture(GlTexture2d,spriteTexture);
+                GlUniform1i(lightUniforms["terrain"],0);
                 GlDrawArrays(GlTriangles,count,spriteCount*6);
             }
             GlDisableVertexAttribArray(2);
+            if(enabled) DrawFlame(phase);
             return;
         }
         GlUseProgram(program);
@@ -184,12 +212,8 @@ internal sealed class NativeRenderer : Java.Lang.Object, GLSurfaceView.IRenderer
 
     private static int CreateVisualProgram()
     {
-        var vertex=Compile(GlVertexShader,
-            "attribute vec3 point; attribute vec3 color; attribute vec2 uv; uniform vec2 viewport; varying vec3 rgb; varying vec2 tex; "+
-            "void main(){gl_Position=vec4(point.x/viewport.x*2.0-1.0,1.0-point.y/viewport.y*2.0,point.z,1.0);rgb=color/255.0;tex=uv;}");
-        var fragment=Compile(GlFragmentShader,
-            "precision highp float; varying vec3 rgb; varying vec2 tex; uniform sampler2D atlas; "+
-            "void main(){vec4 c=texture2D(atlas,tex);if(c.a<.5)discard;gl_FragColor=vec4(rgb*c.rgb,1.0);}");
+        var vertex=Compile(GlVertexShader,MaterialVertex);
+        var fragment=Compile(GlFragmentShader,MaterialFragment);
         var handle=GlCreateProgram();
         GlAttachShader(handle,vertex);GlAttachShader(handle,fragment);
         GlBindAttribLocation(handle,0,"point");GlBindAttribLocation(handle,1,"color");GlBindAttribLocation(handle,2,"uv");

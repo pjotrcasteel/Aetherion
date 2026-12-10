@@ -324,6 +324,8 @@ public sealed partial class VoxelScene
             Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant(),watch.Elapsed.TotalMilliseconds);
     }
 
+    public static (float Ambient,float Sunlight,float FireLight) VisualLight => (0.91f,0.31f,0.67f);
+
     public static FireFrame[] FireFrames(Camera camera)
     {
         var result=new FireFrame[8];

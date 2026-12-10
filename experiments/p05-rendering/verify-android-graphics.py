@@ -41,7 +41,7 @@ assert int(canonical[5])==6 and int(forest[5])>10000
 assert grove[3:]==resumed[3:], "recreated context must retain fixture and geometry"
 assert int(forest[3])<int(forest[4]), "portrait"
 images={}
-for name in ("canonical","forest","grove","resumed"):
+for name in ("canonical","forest","grove","resumed","grove-lit"):
     image=Image.open(root/f"{name}.png").convert("RGB")
     colors=image.getcolors(maxcolors=image.width*image.height)
     assert colors and len(colors)>3
@@ -52,5 +52,13 @@ for name in ("canonical","forest","grove","resumed"):
     images[name]={"size":image.size,"colors":len(colors)}
 from PIL import ImageChops
 assert ImageChops.difference(Image.open(root/"grove.png").convert("RGB"),Image.open(root/"resumed.png").convert("RGB")).getbbox() is None
-print(json.dumps({"grove_probes":grove_probes,"atlases":atlases,"result":"pass","environment":"Android x64 emulator, not physical hardware",
+lights=[line.split("|") for line in lines if line.startswith("LIGHT|")]
+assert lights
+for probe in lights:
+    assert probe[2]==probe[3], "lighting must not upload geometry"
+    assert probe[4]==first[3], "lighting off must reproduce verified grove framebuffer"
+    phases=probe[5].split(",")
+    assert len(phases)==8 and len(set(phases))>=4 and probe[4] not in phases
+assert ImageChops.difference(Image.open(root/"grove.png").convert("RGB"),Image.open(root/"grove-lit.png").convert("RGB")).getbbox() is not None
+print(json.dumps({"lighting":lights,"grove_probes":grove_probes,"atlases":atlases,"result":"pass","environment":"Android x64 emulator, not physical hardware",
     "contexts":[x for x in lines if x.startswith("CONTEXT|")],"frames":frames,"images":images},indent=2))
