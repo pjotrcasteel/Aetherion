@@ -59,6 +59,12 @@ Require(clearing.TreeCount == 18 && clearing.VegetationCount > 50 &&
     clearing.SpriteCount == clearing.TreeCount + clearing.VegetationCount + 1, "trees, vegetation and mage represented separately");
 Require(clearing.VoxelCount < 55000, "tree canopies, vegetation and mage are not terrain voxels");
 Require(clearing.DecorationStoneOverlapCount() == 0, "all vegetation clears stone footprints and projected silhouettes");
+Require(clearing.TrailStoneOverlapCount()==0, "all ordinary grove rock and ruin voxels clear protected trail");
+Require(!VoxelScene.TrailAllowsStone(new Cell(141,127,3)) && !VoxelScene.TrailAllowsStone(new Cell(87,101,3)), "former obstructing rock positions rejected");
+Require(VoxelScene.TrailAllowsStone(new Cell(84,108,3)) && VoxelScene.TrailAllowsStone(new Cell(155,125,3)), "relocated rock positions outside protected trail");
+Require(clearing.ContainsVoxel(new Cell(84,108,3)) && clearing.ContainsVoxel(new Cell(155,125,3)) &&
+    !clearing.ContainsVoxel(new Cell(87,101,3)) && !clearing.ContainsVoxel(new Cell(141,127,3)), "both rocks relocated intact without old obstruction");
+Require(Enumerable.Range(1,7).All(z=>clearing.ContainsVoxel(new Cell(84,108,z)) && clearing.ContainsVoxel(new Cell(155,125,z))), "relocated rocks retain full center height");
 var bush = VoxelScene.TreeRegions()[6];
 Require(!VoxelScene.DecorationClearsStone(20,20,bush,[new Cell(20,20,1)]), "decoration directly on stone rejected");
 Require(!VoxelScene.DecorationClearsStone(20,20,bush,[new Cell(10,10,1)]), "projected stone overlap rejected even beyond footprint clearance");
@@ -94,6 +100,7 @@ Require(VoxelScene.MaterialTexture().Length == 64, "four by four RGBA texture");
 Require(VoxelScene.FireFrames(view).Length == 8, "eight deterministic effect frames");
 Console.WriteLine("VISUAL " + JsonSerializer.Serialize(new { visual.FaceCount, visual.VoxelCount, visual.WorldDigest, visual.GeometryDigest, visual.PreparationMs }));
 var damageFixture=VoxelScene.DamageFixture();
+Require(damageFixture.TrailStoneOverlapCount()>0 && damageFixture.ContainsVoxel(new Cell(141,127,3)), "historical damage workload remains explicitly isolated from ordinary grove");
 var damageView=damageFixture.VisualCamera(390,740);
 var referenceImpact=damageFixture.ApplyDemoImpact(false);
 var localImpact=damageFixture.ApplyDemoImpact(true);

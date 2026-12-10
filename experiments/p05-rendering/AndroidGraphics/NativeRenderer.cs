@@ -104,6 +104,9 @@ internal sealed class NativeRenderer : Java.Lang.Object, GLSurfaceView.IRenderer
                 }
                 if(Visual)
                 {
+                    var trailOverlap=scene.TrailStoneOverlapCount();
+                    if(trailOverlap!=0) throw new InvalidOperationException("Protected trail blocked by stone");
+                    Log.Info(Tag,$"TRAIL|{generation}|{trailOverlap}");
                     var withSprites=ReadDigest();
                     Draw(false);
                     var withoutSprites=ReadDigest();
