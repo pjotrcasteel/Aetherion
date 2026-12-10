@@ -1,0 +1,67 @@
+name: P05 native Android graphics
+on:
+  pull_request:
+    paths:
+      - 'experiments/p05-rendering/AndroidGraphics/**'
+      - 'experiments/p05-rendering/Scene/**'
+      - 'experiments/p05-rendering/android-graphics-emulator.sh'
+      - 'experiments/p05-rendering/verify-android-graphics.py'
+      - '.github/workflows/p05-native-graphics-android.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+        working-directory: experiments/p05-rendering
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.404'
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Record environment and install native workload
+        run: |
+          mkdir -p evidence/android-graphics
+          git rev-parse HEAD > evidence/android-graphics/source-sha.txt
+          dotnet --info > evidence/android-graphics/dotnet-info.txt
+          dotnet workload install android --skip-manifest-update
+          dotnet workload list > evidence/android-graphics/workloads.txt
+          java -version 2> evidence/android-graphics/java.txt
+          python -m pip install Pillow
+      - name: Build signed experimental APK
+        run: |
+          dotnet build AndroidGraphics -t:InstallAndroidDependencies -f net10.0-android -p:AndroidSdkDirectory="$ANDROID_HOME" -p:JavaSdkDirectory="$JAVA_HOME" -p:AcceptAndroidSDKLicenses=true
+          dotnet msbuild AndroidGraphics/AndroidGraphics.csproj -p:Configuration=Release -getProperty:RuntimeIdentifier,RuntimeIdentifiers,PublishRuntimeIdentifier,UseCurrentRuntimeIdentifier,UseDefaultPublishRuntimeIdentifier,SelfContained,PublishTrimmed,PublishAot | tee evidence/android-graphics/runtime-properties.json
+          python -c 'import json; p=json.load(open("evidence/android-graphics/runtime-properties.json"))["Properties"]; assert set(p["RuntimeIdentifiers"].split(";")) == {"android-x64","android-arm64"}; assert p["RuntimeIdentifier"] in ("","android-x64","android-arm64"); assert p["PublishRuntimeIdentifier"] in ("","android-x64","android-arm64")'
+          dotnet build AndroidGraphics/AndroidGraphics.csproj -c Release -f net10.0-android -t:SignAndroidPackage -p:AndroidSdkDirectory="$ANDROID_HOME" -p:JavaSdkDirectory="$JAVA_HOME" | tee evidence/android-graphics/package.log
+          find AndroidGraphics/bin -name '*-Signed.apk' -type f -exec sha256sum {} + | tee evidence/android-graphics/apk-sha256.txt
+          test -s evidence/android-graphics/apk-sha256.txt
+      - name: Install emulator host libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libpulse0 libglu1-mesa libgl1 libegl1 libnss3 libx11-6 libx11-xcb1 libxcb1 libxcursor1 libxcomposite1 libxi6 libxtst6 libasound2t64 libxkbfile1 libxdamage1
+      - name: Enable emulator acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Execute Android emulator
+        timeout-minutes: 18
+        run: bash android-graphics-emulator.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p05-native-graphics-android-evidence
+          path: experiments/p05-rendering/evidence/android-graphics/
+          if-no-files-found: warn
