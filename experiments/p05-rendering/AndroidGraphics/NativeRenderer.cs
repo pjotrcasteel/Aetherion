@@ -1,7 +1,7 @@
 using Android.Opengl;
 using Android.Util;
 using Java.Nio;
-using Javax.Microedition.Khronos.Egl;
+using EGLConfig = Javax.Microedition.Khronos.Egl.EGLConfig;
 using Javax.Microedition.Khronos.Opengles;
 using Aetherion.Experiments.Rendering;
 using static Android.Opengl.GLES20;
