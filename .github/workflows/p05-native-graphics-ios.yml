@@ -4,6 +4,8 @@ on:
     paths:
       - 'experiments/p05-rendering/IosGraphics/**'
       - 'experiments/p05-rendering/Scene/**'
+      - 'experiments/p05-rendering/Browser/wwwroot/art/**'
+      - 'experiments/p05-rendering/prepare-ios-art.py'
       - 'experiments/p05-rendering/ios-graphics-simulator.py'
       - 'experiments/p05-rendering/verify-ios-graphics.py'
       - '.github/workflows/p05-native-graphics-ios.yml'
@@ -48,6 +50,7 @@ jobs:
       - name: Build ARM64 simulator application
         timeout-minutes: 10
         run: |
+          python prepare-ios-art.py
           dotnet build IosGraphics/IosGraphics.csproj -c Release -f net10.0-ios -r iossimulator-arm64 | tee evidence/ios-graphics/build.log
       - name: Execute native iOS simulator
         timeout-minutes: 18

@@ -99,7 +99,7 @@ def main():
         result_lines=target.read_text().splitlines()
         if result_lines.count("PASS")!=1 or any("FAIL:" in line for line in result_lines):
             raise RuntimeError("Native Metal probe failed or incomplete:\n"+target.read_text())
-        for name in ("canonical","reverse","forest","repeated"):
+        for name in ("canonical","reverse","forest","repeated","grove","grove-terrain","grove-lit","grove-restored","grove-recreated"):
             (evidence / (name+".rgba")).write_bytes((result.parent / (name+".rgba")).read_bytes())
         # Save real simulator screen in addition to raw Metal texture evidence.
         sim("io",udid,"screenshot",str(evidence / "simulator.png"),seconds=30,log="screenshot.txt")

@@ -6,7 +6,7 @@ using Aetherion.Experiments.Rendering;
 namespace Aetherion.Experiments.IosGraphics;
 
 // Isolated diagnostic render target; no game engine, display loop or production renderer.
-internal static class MetalProbe
+internal static partial class MetalProbe
 {
     internal const int Width=320, Height=640;
     private const string Shader="""
@@ -26,7 +26,7 @@ internal static class MetalProbe
         fragment float4 sceneFragment(Out input [[stage_in]]) { return float4(input.color,1.0); }
         """;
 
-    public static (byte[] Forest,string Evidence) Run(string directory)
+    public static (byte[] Forest,byte[] Unlit,string Evidence) Run(string directory)
     {
         using var device=MTLDevice.SystemDefault ?? throw new InvalidOperationException("Metal unavailable");
         using var compileOptions=new MTLCompileOptions();
@@ -66,11 +66,14 @@ internal static class MetalProbe
         File.WriteAllBytes(Path.Combine(directory,"repeated.rgba"),repeated);
         string Frame(string name,Geometry geometry,byte[] image)=>
             $"FRAME|{name}|{Width}|{Height}|{geometry.FaceCount}|{geometry.WorldDigest}|{geometry.GeometryDigest}|{Convert.ToHexString(SHA256.HashData(image)).ToLowerInvariant()}";
-        return (pixels,$"DEVICE|{device.Name}\nDEPTH|forward|PASS\nDEPTH|reverse|PASS\n{Frame("canonical",forward,a)}\n{Frame("reverse",reverse,b)}\n{Frame("forest",batch,pixels)}\n{Frame("repeated",batch,repeated)}\nPASS\n");
+        var grove=VerifyGrove(device,queue,depthState,directory);
+        return (grove.Lit,grove.Unlit,$"DEVICE|{device.Name}\nDEPTH|forward|PASS\nDEPTH|reverse|PASS\n{Frame("canonical",forward,a)}\n{Frame("reverse",reverse,b)}\n{Frame("forest",batch,pixels)}\n{Frame("repeated",batch,repeated)}\n{grove.Evidence}PASS\n");
     }
 
     private static byte[] Render(IMTLDevice device,IMTLCommandQueue queue,IMTLRenderPipelineState pipeline,
-        IMTLDepthStencilState depthState,Geometry geometry)
+        IMTLDepthStencilState depthState,Geometry geometry,IMTLBuffer? sharedVertices=null,
+        IMTLTexture? material=null,IMTLTexture? sprites=null,IMTLTexture? shade=null,IMTLBuffer? lighting=null,
+        int spriteCount=0)
     {
         using var colorDescriptor=MTLTextureDescriptor.CreateTexture2DDescriptor(MTLPixelFormat.RGBA8Unorm,Width,Height,false);
         colorDescriptor.StorageMode=MTLStorageMode.Shared;
@@ -80,7 +83,8 @@ internal static class MetalProbe
         depthDescriptor.StorageMode=MTLStorageMode.Private;
         depthDescriptor.Usage=MTLTextureUsage.RenderTarget;
         using var depth=device.CreateTexture(depthDescriptor) ?? throw new InvalidOperationException("Depth texture unavailable");
-        using var vertices=device.CreateBuffer(geometry.Bytes,MTLResourceOptions.StorageModeShared);
+        using var ownedVertices=sharedVertices is null ? device.CreateBuffer(geometry.Bytes,MTLResourceOptions.StorageModeShared) : null;
+        var vertices=sharedVertices ?? ownedVertices ?? throw new InvalidOperationException("Vertex buffer unavailable");
         using var viewport=device.CreateBuffer(new float[]{Width,Height},MTLResourceOptions.StorageModeShared);
         using var pass=MTLRenderPassDescriptor.CreateRenderPassDescriptor();
         pass.ColorAttachments[0].Texture=color;
@@ -98,7 +102,18 @@ internal static class MetalProbe
             encoder.SetDepthStencilState(depthState);
             encoder.SetVertexBuffer(vertices,0,0);
             encoder.SetVertexBuffer(viewport,0,1);
+            if(material is not null && sprites is not null && shade is not null && lighting is not null)
+            {
+                encoder.SetFragmentTexture(material,0);
+                encoder.SetFragmentTexture(shade,1);
+                encoder.SetFragmentBuffer(lighting,0,0);
+            }
             encoder.DrawPrimitives(MTLPrimitiveType.Triangle,0,(nuint)(geometry.FaceCount*6));
+            if(spriteCount>0 && sprites is not null)
+            {
+                encoder.SetFragmentTexture(sprites,0);
+                encoder.DrawPrimitives(MTLPrimitiveType.Triangle,(nuint)(geometry.FaceCount*6),(nuint)(spriteCount*6));
+            }
             encoder.EndEncoding();
         }
         command.Commit();

@@ -15,5 +15,8 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../Scene/Scene.csproj" />
+    <!-- Build-time PNG decoding only. C# owns atlas regions and nearest crop sampling. -->
+    <BundleResource Include="Generated/live-trees.rgba" LogicalName="live-trees.rgba" />
+    <BundleResource Include="Generated/forest-kit.rgba" LogicalName="forest-kit.rgba" />
   </ItemGroup>
 </Project>

@@ -35,11 +35,23 @@ public sealed class ProbeSceneDelegate : UIWindowSceneDelegate
                 {
                     try
                     {
-                        using var space=CGColorSpace.CreateDeviceRGB();
-                        using var provider=new CGDataProvider(result.Forest);
-                        using var image=new CGImage(MetalProbe.Width,MetalProbe.Height,8,32,MetalProbe.Width*4,space,
-                            (CGBitmapFlags)CGImageAlphaInfo.Last,provider,null,false,CGColorRenderingIntent.Default);
-                        imageView.Image=UIImage.FromImage(image);
+                        UIImage Preview(byte[] pixels)
+                        {
+                            using var space=CGColorSpace.CreateDeviceRGB();
+                            using var provider=new CGDataProvider(pixels);
+                            using var image=new CGImage(MetalProbe.Width,MetalProbe.Height,8,32,MetalProbe.Width*4,space,
+                                (CGBitmapFlags)CGImageAlphaInfo.Last,provider,null,false,CGColorRenderingIntent.Default);
+                            return UIImage.FromImage(image);
+                        }
+                        var lit=Preview(result.Forest);var unlit=Preview(result.Unlit);
+                        imageView.Image=lit;
+                        imageView.UserInteractionEnabled=true;
+                        var enabled=true;
+                        imageView.AddGestureRecognizer(new UITapGestureRecognizer(()=>
+                        {
+                            enabled=!enabled;
+                            imageView.Image=enabled?lit:unlit;
+                        }));
                         Publish(result.Evidence);
                     }
                     catch(Exception ex) { Publish("FAIL: "+ex); }
