@@ -9,6 +9,13 @@ python - "$apk" <<'PY' | tee evidence/android-graphics/apk-abis.txt
 import sys,zipfile
 with zipfile.ZipFile(sys.argv[1]) as z:
     names=z.namelist()
+    # Linked source artwork must be packaged at the exact AssetManager paths.
+    import hashlib,pathlib
+    for name in ('live-trees.png','forest-kit.png'):
+        packaged=z.read('assets/'+name)
+        source=(pathlib.Path('Browser/wwwroot/art')/name).read_bytes()
+        assert packaged==source, name
+        print(name, hashlib.sha256(packaged).hexdigest())
     for abi in ('x86_64','arm64-v8a'):
         libraries = [n for n in names if n.startswith('lib/'+abi+'/') and n.endswith('.so')]
         assert libraries, abi

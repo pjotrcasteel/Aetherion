@@ -26,7 +26,7 @@ internal static class NativeAtlas
                 // Nearest sampling at destination pixel centers, no interpolated artwork.
                 var sx=region.SourceX+(2*x+1)*region.SourceWidth/(2*region.Width);
                 var sy=region.SourceY+(2*y+1)*region.SourceHeight/(2*region.Height);
-                var argb=unchecked((uint)source.GetPixel(sx,sy).ToArgb());
+                var argb=unchecked((uint)source.GetPixel(sx,sy));
                 var i=((region.Y+y)*VoxelScene.SpriteAtlasWidth+region.X+x)*4;
                 result[i]=(byte)(argb>>16);result[i+1]=(byte)(argb>>8);
                 result[i+2]=(byte)argb;result[i+3]=(byte)(argb>>24);
