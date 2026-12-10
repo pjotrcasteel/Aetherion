@@ -29,7 +29,8 @@ internal static class MetalProbe
     public static (byte[] Forest,string Evidence) Run(string directory)
     {
         using var device=MTLDevice.SystemDefault ?? throw new InvalidOperationException("Metal unavailable");
-        using var library=device.CreateLibrary(Shader,null,out var libraryError)
+        using var compileOptions=new MTLCompileOptions();
+        using var library=device.CreateLibrary(Shader,compileOptions,out var libraryError)
             ?? throw new InvalidOperationException($"Metal shader: {libraryError}");
         using var vertex=library.CreateFunction("sceneVertex") ?? throw new InvalidOperationException("Vertex missing");
         using var fragment=library.CreateFunction("sceneFragment") ?? throw new InvalidOperationException("Fragment missing");
