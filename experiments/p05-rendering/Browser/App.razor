@@ -2,7 +2,7 @@
 @implements IAsyncDisposable
 <div class="shell">
     <header>
-        <div class="eyebrow">AETHERION / P05.2b</div>
+        <div class="eyebrow">AETHERION / P05.2c</div>
         <h1>Isometric rendering probe</h1>
         <div class="controls">
             <button id="canvas-choice" disabled="@visual" @onclick='() => Backend("canvas")'>Canvas 2D</button>
@@ -11,6 +11,11 @@
             <button id="visual-choice" @onclick='() => SetScene(-1)'>Enchanted grove</button>
             <button id="effects-choice" disabled="@(!visual)" @onclick='() => SetEffects(!effects)'>@(effects ? "Light off" : "Light on")</button>
             <button id="cube-choice" @onclick='() => SetScene(0)'>Depth fixture</button>
+            <button id="damage-choice" @onclick='() => SetScene(-3)'>Damage lab</button>
+            @if (damage)
+            {
+                <button id="impact-choice" @onclick="ApplyDemoImpact">Impact</button>
+            }
         </div>
     </header>
     <div id="stage" data-ready="false"><canvas id="canvas2d"></canvas><canvas id="canvasgl" hidden></canvas></div>
@@ -25,6 +30,10 @@
     private float width, height;
     private bool canonical, reverseFaces, visual, effects;
     private int revision;
+    private bool damage, impactFocus, culling, referencePacking;
+    private ImpactMetrics? lastImpact;
+    private Geometry? previousDamageGeometry;
+    private int damageCapacityBytes;
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
@@ -50,12 +59,60 @@
         visual = size < 0;
         canonical = size is 0 or -2;
         effects = visual && !canonical;
-        scene = canonical ? VoxelScene.Canonical() : visual ? VoxelScene.Clearing() : VoxelScene.Forest(size);
+        damage = size == -3;
+        impactFocus = false;
+        culling = false;
+        referencePacking = false;
+        lastImpact = null;
+        previousDamageGeometry = null;
+        damageCapacityBytes = 0;
+        scene = canonical ? VoxelScene.Canonical() : damage ? VoxelScene.DamageFixture() : visual ? VoxelScene.Clearing() : VoxelScene.Forest(size);
         if (visual && !canonical)
         {
             await module!.InvokeVoidAsync("setGroundShade", scene.GroundShadeTexture(), scene.Size);
         }
         await Resize(width, height);
+    }
+
+    private async Task ApplyDemoImpact()
+    {
+        await Impact(true);
+    }
+
+    [JSInvokable]
+    public async Task<int> Impact(bool localized)
+    {
+        if (!damage) throw new InvalidOperationException("Damage fixture only");
+        var result = scene.ApplyDemoImpact(localized);
+        if (result.Metrics.Removed == 0) return 0;
+        scene = result.Scene;
+        lastImpact = result.Metrics;
+        await Upload(localized);
+        return result.Metrics.Removed;
+    }
+
+    [JSInvokable]
+    public async Task SetReferencePacking(bool enabled)
+    {
+        if (!damage) throw new InvalidOperationException("Damage fixture only");
+        referencePacking = enabled;
+        await Upload();
+    }
+
+    [JSInvokable]
+    public async Task SetCulling(bool enabled)
+    {
+        if (!damage) throw new InvalidOperationException("Damage fixture only");
+        culling = enabled;
+        await Upload();
+    }
+
+    [JSInvokable]
+    public async Task FocusImpact(bool focused)
+    {
+        if (!damage) throw new InvalidOperationException("Damage fixture only");
+        impactFocus = focused;
+        await Resize(width,height);
     }
 
     [JSInvokable]
@@ -64,7 +121,7 @@
         if (newWidth <= 0 || newHeight <= 0) return;
         width = newWidth;
         height = newHeight;
-        camera = visual && !canonical ? scene.VisualCamera(width, height) : scene.Fit(width, height, canonical);
+        camera = damage && impactFocus ? scene.ImpactCamera(width,height) : visual && !canonical ? scene.VisualCamera(width, height) : scene.Fit(width, height, canonical);
         await Upload();
     }
 
@@ -99,21 +156,41 @@
         await module!.InvokeVoidAsync("setEffects", enabled);
     }
 
-    private async Task Upload()
+    private async Task Upload(bool allowPatch = false)
     {
-        var geometry = visual ? scene.BuildVisual(camera) : scene.Build(camera, reverseFaces);
-        await module!.InvokeVoidAsync("upload", geometry.Bytes, new
+        var culled = damage && culling ? scene.BuildCulledVisual(camera,width,height,referencePacking:referencePacking) : null;
+        var geometry = culled?.Geometry ?? (visual ? scene.BuildVisual(camera,referencePacking) : scene.Build(camera, reverseFaces));
+        var previous = previousDamageGeometry;
+        var canPatch = damage && allowPatch && previous is not null && geometry.Bytes.Length <= damageCapacityBytes;
+        var capacity = canPatch ? damageCapacityBytes : damage ? GeometryPatch.ReserveCapacity(geometry.Bytes.Length) : geometry.Bytes.Length;
+        var info = new
         {
-            width, height, faceCount = geometry.FaceCount, voxelCount = geometry.VoxelCount,
+            width, height, faceCount = geometry.FaceCount, voxelCount = geometry.VoxelCount, bufferCapacityBytes = capacity,
             spriteCount = visual ? scene.SpriteCount : 0,
             treeCount = visual ? scene.TreeCount : 0, vegetationCount = visual ? scene.VegetationCount : 0,
-            worldSize = scene.Size, depthRange = camera.DepthRange,
+            worldSize = scene.Size, depthRange = camera.DepthRange, culling, referencePacking, cullingMetrics = culled?.Metrics, totalFaceCount = scene.FaceCount,
             worldDigest = geometry.WorldDigest, geometryDigest = geometry.GeometryDigest,
             prepMs = geometry.PreparationMs, originX = camera.OriginX, originY = camera.OriginY,
-            scale = camera.Scale, revision = ++revision, canonical, reverseFaces, visual, effects,
+            scale = camera.Scale, revision = ++revision, canonical, reverseFaces, visual, effects, damage, impactFocus, elevatedVoxelCount = damage ? scene.ElevatedVoxelCount : 0, impact = lastImpact,
             fireFrames = visual && !canonical ? VoxelScene.FireFrames(camera) : Array.Empty<FireFrame>(),
             ambient = 0.91f, sunlight = 0.31f, fireLight = 0.67f
-        });
+        };
+        // Only a mutation at the same camera can reuse the last visual batch.
+        if (canPatch && previous is not null)
+        {
+            var patch = GeometryPatch.Create(previous.Bytes,geometry.Bytes);
+            await module!.InvokeVoidAsync("uploadPatch",patch.Changed,info,new
+            {
+                patch.OldLength,patch.NewLength,patch.PrefixBytes,patch.SuffixBytes,
+                baseGeometryDigest = previous.GeometryDigest
+            });
+        }
+        else
+        {
+            await module!.InvokeVoidAsync("upload",geometry.Bytes,info);
+        }
+        previousDamageGeometry = damage ? geometry : null;
+        damageCapacityBytes = damage ? capacity : 0;
     }
 
     private async Task Backend(string name) => await module!.InvokeVoidAsync("choose", visual ? "webgl" : name);

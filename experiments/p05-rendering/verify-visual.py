@@ -130,6 +130,154 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
                             samples.append(sample)
                             (evidence/f"frames-{repeat}-{enabled}.json").write_text(json.dumps(raw,indent=2))
                             print(json.dumps(sample),flush=True)
+                # Bounded mutation baseline: compare real rendered pixels, not only digests.
+                page.evaluate("window.probe.setScene(-3)")
+                page.evaluate("window.probe.setEffects(false)")
+                before=info(page)
+                before_image=capture(page,f"impact-{w}-before")
+                page.evaluate("window.probe.focusImpact(true)")
+                close_before=info(page)
+                close_before_image=capture(page,f"impact-{w}-close-before")
+                assert close_before["worldDigest"]==before["worldDigest"] and close_before["scale"]>before["scale"]
+                page.evaluate("window.probe.focusImpact(false)")
+                before=info(page)
+                reference_removed=page.evaluate("window.probe.impact(false)")
+                reference=info(page)
+                reference_image=capture(page,f"impact-{w}-reference")
+                assert reference_removed>0 and before["voxelCount"]-reference["voxelCount"]==reference_removed
+                assert before["worldDigest"]!=reference["worldDigest"] and before["geometryDigest"]!=reference["geometryDigest"]
+                assert reference["impact"]["stoneRemoved"]>0 and reference["impact"]["groundRemoved"]>0
+                assert before["elevatedVoxelCount"]-reference["elevatedVoxelCount"]==reference["impact"]["stoneRemoved"]
+                assert reference["impact"]["stoneRemoved"]+reference["impact"]["groundRemoved"]==reference_removed
+                assert ImageChops.difference(before_image,reference_image).getbbox() is not None
+                page.evaluate("window.probe.setScene(-3)")
+                page.evaluate("window.probe.setEffects(false)")
+                reset=info(page)
+                assert reset["worldDigest"]==before["worldDigest"] and reset["geometryDigest"]==before["geometryDigest"]
+                local_removed=page.evaluate("window.probe.impact(true)")
+                local=info(page)
+                local_image=capture(page,f"impact-{w}-after")
+                assert local_removed==reference_removed and local["worldDigest"]==reference["worldDigest"]
+                assert local["geometryDigest"]==reference["geometryDigest"]
+                assert ImageChops.difference(reference_image,local_image).getbbox() is None
+                assert local["impact"]["candidateCells"]<reference["impact"]["candidateCells"]
+                assert local["impact"]["stoneRemoved"]==reference["impact"]["stoneRemoved"]
+                assert local["impact"]["groundRemoved"]==reference["impact"]["groundRemoved"]
+                print(json.dumps({"reference_mode":reference["lastUploadMode"],"localized_mode":local["lastUploadMode"],
+                    "before_capacity":reset["bufferCapacityBytes"],"after_capacity":local["bufferCapacityBytes"],
+                    "patch":local["lastPatch"]}),flush=True)
+                assert reference["lastUploadMode"]=="full" and local["lastUploadMode"]=="patch"
+                transfer=local["uploadBytes"]-reset["uploadBytes"]
+                reference_transfer=reference["uploadBytes"]-before["uploadBytes"]
+                assert 0<transfer<reference_transfer
+                assert transfer==local["lastPatch"]["transferredBytes"]
+                assert local["lastPatch"]["newLength"]==reference_transfer
+                assert local["lastPatch"]["capacityBytes"]>=reference_transfer
+                assert local["lastPatch"]["newLength"]>local["lastPatch"]["oldLength"]
+                assert local["lastPatch"]["capacityBytes"]==reset["bufferCapacityBytes"]==local["bufferCapacityBytes"]
+                assert 0<reset["bufferCapacityBytes"]-local["lastPatch"]["oldLength"]<=1024*1024
+                assert local["lastPatch"]["prefixBytes"]+transfer+local["lastPatch"]["suffixBytes"]==reference_transfer
+                assert page.evaluate("window.probe.impact(true)")==0
+                same_world(local,info(page))
+                page.evaluate("window.probe.setEffects(true)")
+                capture(page,f"impact-{w}-lit")
+                same_world(local,info(page))
+                tests[-1]["mutation"]={"removed":local_removed,"before_world":before["worldDigest"],
+                    "after_world":local["worldDigest"],"geometry":local["geometryDigest"],
+                    "reference":reference["impact"],"localized":local["impact"],
+                    "reference_full_upload_bytes":reference["uploadBytes"]-before["uploadBytes"],
+                    "localized_patch_upload_bytes":transfer,"patch":local["lastPatch"],
+                    "reference_upload_ms":reference["uploadMs"],"localized_upload_ms":local["uploadMs"]}
+                page.evaluate("window.probe.setEffects(false)")
+                page.evaluate("window.probe.focusImpact(true)")
+                close_after=info(page)
+                close_after_image=capture(page,f"impact-{w}-close-after")
+                assert close_after["worldDigest"]==local["worldDigest"]
+                assert close_after["scale"]==close_before["scale"]
+                assert ImageChops.difference(close_before_image,close_after_image).getbbox() is not None
+                page.evaluate("window.probe.setEffects(true)")
+                capture(page,f"impact-{w}-close-lit")
+                same_world(close_after,info(page))
+                # Compare the same committed scene and camera with culling disabled/enabled.
+                # All sprites remain in the batch; terrain remains one draw.
+                culling_results=[]
+                for focused in [False,True]:
+                    page.evaluate("window.probe.setCulling(false)")
+                    page.evaluate("(f)=>window.probe.focusImpact(f)",focused)
+                    for enabled in [False,True]:
+                        page.evaluate("(e)=>window.probe.setEffects(e)",enabled)
+                        page.evaluate("window.probe.setCulling(false)")
+                        full=info(page)
+                        full_img=capture(page,f"culling-{w}-{focused}-{enabled}-full")
+                        page.evaluate("window.probe.setCulling(true)")
+                        reduced=info(page)
+                        reduced_img=capture(page,f"culling-{w}-{focused}-{enabled}-reduced")
+                        assert full["worldDigest"]==reduced["worldDigest"]
+                        assert full["voxelCount"]==reduced["voxelCount"] and full["spriteCount"]==reduced["spriteCount"]
+                        assert 0<reduced["faceCount"]<full["faceCount"]
+                        assert reduced["cullingMetrics"]["submittedFaces"]==reduced["faceCount"]
+                        assert reduced["cullingMetrics"]["totalFaces"]==full["faceCount"]
+                        assert ImageChops.difference(full_img,reduced_img).getbbox() is None
+                        culling_results.append({"focused":focused,"effects":enabled,"full_faces":full["faceCount"],
+                            "submitted_faces":reduced["faceCount"],"full_prep_ms":full["prepMs"],"culled_prep_ms":reduced["prepMs"],
+                            "metrics":reduced["cullingMetrics"],"culled_upload_bytes":reduced["uploadBytes"]-full["uploadBytes"]})
+                # Pan near a region boundary and verify again at exactly the same camera.
+                page.evaluate("window.probe.setEffects(false)")
+                stage=page.locator("#stage").bounding_box()
+                page.mouse.move(stage["x"]+stage["width"]/2,stage["y"]+stage["height"]/2)
+                page.mouse.down()
+                page.mouse.move(stage["x"]+stage["width"]/2+37,stage["y"]+stage["height"]/2-21)
+                page.mouse.up()
+                page.wait_for_function("(r)=>window.probe.info().revision>r",arg=reduced["revision"])
+                panned=info(page)
+                panned_img=capture(page,f"culling-{w}-panned-reduced")
+                page.evaluate("window.probe.setCulling(false)")
+                panned_full=info(page)
+                assert panned["originX"]==panned_full["originX"] and panned["originY"]==panned_full["originY"]
+                assert panned["worldDigest"]==panned_full["worldDigest"]
+                assert ImageChops.difference(panned_img,capture(page,f"culling-{w}-panned-full")).getbbox() is None
+                # Combined mutation path from an already culled baseline.
+                page.evaluate("window.probe.setScene(-3)")
+                page.evaluate("window.probe.setEffects(false)")
+                page.evaluate("window.probe.setCulling(true)")
+                combined_before=info(page)
+                assert page.evaluate("window.probe.impact(true)")==local_removed
+                combined=info(page)
+                assert combined["worldDigest"]==local["worldDigest"]
+                assert combined["faceCount"]<local["faceCount"] and combined["culling"]
+                cache=combined["cullingMetrics"]
+                assert cache["cacheHit"] and 0<cache["rebuiltRegions"]<cache["reusedRegions"]
+                assert cache["reusedRegions"]+cache["rebuiltRegions"]==cache["totalRegions"]
+                combined_img=capture(page,f"culling-{w}-combined-impact")
+                assert ImageChops.difference(combined_img,local_image).getbbox() is None
+                tests[-1]["culling"]=culling_results
+                tests[-1]["combined"]={"before_faces":combined_before["faceCount"],"after_faces":combined["faceCount"],
+                    "mode":combined["lastUploadMode"],"transferred_bytes":combined["uploadBytes"]-combined_before["uploadBytes"],
+                    "cache":cache}
+                print(json.dumps({"viewport":w,"culling":culling_results,"combined":tests[-1]["combined"]}),flush=True)
+                # Actual browser parity and alternating preparation samples after the impact.
+                packing_samples=[]
+                for focused in [False,True]:
+                    page.evaluate("(f)=>window.probe.focusImpact(f)",focused)
+                    for culled_mode in [False,True]:
+                        page.evaluate("(e)=>window.probe.setCulling(e)",culled_mode)
+                        page.evaluate("window.probe.setReferencePacking(false)")
+                        expected=info(page)
+                        expected_img=capture(page,f"packing-{w}-{focused}-{culled_mode}-direct")
+                        for trial in range(3):
+                            for reference_mode in ([True,False] if trial%2==0 else [False,True]):
+                                page.evaluate("(e)=>window.probe.setReferencePacking(e)",reference_mode)
+                                packed=info(page)
+                                assert packed["referencePacking"]==reference_mode
+                                assert packed["worldDigest"]==expected["worldDigest"] and packed["geometryDigest"]==expected["geometryDigest"]
+                                assert packed["faceCount"]==expected["faceCount"]
+                                packing_samples.append({"focused":focused,"culled":culled_mode,"trial":trial,
+                                    "reference":reference_mode,"prep_ms":packed["prepMs"],"faces":packed["faceCount"]})
+                        page.evaluate("window.probe.setReferencePacking(true)")
+                        assert ImageChops.difference(expected_img,capture(page,f"packing-{w}-{focused}-{culled_mode}-reference")).getbbox() is None
+                        page.evaluate("window.probe.setReferencePacking(false)")
+                tests[-1]["packing"]=packing_samples
+                print(json.dumps({"viewport":w,"packing":packing_samples}),flush=True)
                 ctx.close()
             assert not errors,errors
             report={"result":"pass","browser":browser.version,"environment":"desktop Chromium SwiftShader software, not physical hardware",

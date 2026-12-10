@@ -41,28 +41,13 @@ public sealed partial class VoxelScene
     public int FaceCount => faces.Length;
     public string WorldDigest => digest;
 
-    private VoxelScene(int size, Dictionary<Cell, int> occupied, GroveObject[]? objectDefinitions = null)
+    private VoxelScene(int size, Dictionary<Cell, int> occupied, GroveObject[]? objectDefinitions = null, IEnumerable<Face>? preparedFaces = null, RegionCache? preparedRegions = null)
     {
         Size = size;
+        regionCache = preparedRegions;
         cells = new(occupied);
         objects = objectDefinitions is null ? [] : (GroveObject[])objectDefinitions.Clone();
-        var visible = new List<Face>();
-        foreach (var (cell, color) in cells)
-        {
-            for (var axis = 0; axis < 3; axis++)
-            {
-                var neighbor = axis switch
-                {
-                    0 => cell with { X = cell.X + 1 },
-                    1 => cell with { Y = cell.Y + 1 },
-                    _ => cell with { Z = cell.Z + 1 }
-                };
-                if (!cells.ContainsKey(neighbor))
-                {
-                    visible.Add(new(cell, axis, Shade(color, axis)));
-                }
-            }
-        }
+        var visible = preparedFaces ?? cells.Keys.SelectMany(cell => ExtractFaces(cells, cell));
         faces = visible.OrderBy(f => f.Depth).ThenBy(f => f.Cell.X).ThenBy(f => f.Cell.Y)
             .ThenBy(f => f.Cell.Z).ThenBy(f => f.Axis).ToArray();
         // Stable ordered occupied cells, independent of camera or presentation.
@@ -74,6 +59,27 @@ public sealed partial class VoxelScene
             state = state.Concat(objects.SelectMany(o => new[] { o.X, o.Y, o.Kind, o.Radius, o.Height })).ToArray();
         }
         digest = Convert.ToHexString(SHA256.HashData(MemoryMarshal.AsBytes(state.AsSpan()))).ToLowerInvariant();
+    }
+
+    private static IEnumerable<Face> ExtractFaces(Dictionary<Cell,int> occupied, Cell cell)
+    {
+        if (!occupied.TryGetValue(cell,out var color))
+        {
+            yield break;
+        }
+        for (var axis=0;axis<3;axis++)
+        {
+            var neighbor=axis switch
+            {
+                0 => cell with { X=cell.X+1 },
+                1 => cell with { Y=cell.Y+1 },
+                _ => cell with { Z=cell.Z+1 }
+            };
+            if (!occupied.ContainsKey(neighbor))
+            {
+                yield return new Face(cell,axis,Shade(color,axis));
+            }
+        }
     }
 
     public static VoxelScene Canonical(bool overlap = true)
@@ -152,37 +158,18 @@ public sealed partial class VoxelScene
     }
 
     /// <summary>One packed batch: six vertices per face, each x/y/depth/r/g/b float32.</summary>
-    public Geometry Build(Camera camera, bool reverseFaces = false)
+    public Geometry Build(Camera camera, bool reverseFaces = false) => BuildFaces(camera, faces, reverseFaces);
+
+    private Geometry BuildFaces(Camera camera, Face[] selected, bool reverseFaces = false)
     {
         var watch = Stopwatch.StartNew();
-        var values = new float[faces.Length * 36];
+        var values = new float[selected.Length * 36];
         var cursor = 0;
         Span<Point> quad = stackalloc Point[4];
-        for (var index = 0; index < faces.Length; index++)
+        for (var index = 0; index < selected.Length; index++)
         {
-            var f = faces[reverseFaces ? faces.Length - 1 - index : index];
-            var (x, y, z) = f.Cell;
-            switch (f.Axis)
-            {
-                case 0:
-                    quad[0] = camera.Project(x + 1, y, z);
-                    quad[1] = camera.Project(x + 1, y + 1, z);
-                    quad[2] = camera.Project(x + 1, y + 1, z + 1);
-                    quad[3] = camera.Project(x + 1, y, z + 1);
-                    break;
-                case 1:
-                    quad[0] = camera.Project(x, y + 1, z);
-                    quad[1] = camera.Project(x + 1, y + 1, z);
-                    quad[2] = camera.Project(x + 1, y + 1, z + 1);
-                    quad[3] = camera.Project(x, y + 1, z + 1);
-                    break;
-                default:
-                    quad[0] = camera.Project(x, y, z + 1);
-                    quad[1] = camera.Project(x + 1, y, z + 1);
-                    quad[2] = camera.Project(x + 1, y + 1, z + 1);
-                    quad[3] = camera.Project(x, y + 1, z + 1);
-                    break;
-            }
+            var f = selected[reverseFaces ? selected.Length - 1 - index : index];
+            ProjectFace(camera,f,quad);
             Write(quad[0]); Write(quad[1]); Write(quad[2]);
             Write(quad[0]); Write(quad[2]); Write(quad[3]);
             void Write(Point p)
@@ -197,6 +184,32 @@ public sealed partial class VoxelScene
         }
         var bytes = MemoryMarshal.AsBytes(values.AsSpan()).ToArray();
         var hash = Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();
-        return new(bytes, faces.Length, cells.Count, digest, hash, watch.Elapsed.TotalMilliseconds);
+        return new(bytes, selected.Length, cells.Count, digest, hash, watch.Elapsed.TotalMilliseconds);
+    }
+
+    private static void ProjectFace(Camera camera, Face f, Span<Point> quad)
+    {
+        var (x, y, z) = f.Cell;
+        switch (f.Axis)
+        {
+            case 0:
+                quad[0] = camera.Project(x + 1, y, z);
+                quad[1] = camera.Project(x + 1, y + 1, z);
+                quad[2] = camera.Project(x + 1, y + 1, z + 1);
+                quad[3] = camera.Project(x + 1, y, z + 1);
+                break;
+            case 1:
+                quad[0] = camera.Project(x, y + 1, z);
+                quad[1] = camera.Project(x + 1, y + 1, z);
+                quad[2] = camera.Project(x + 1, y + 1, z + 1);
+                quad[3] = camera.Project(x, y + 1, z + 1);
+                break;
+            default:
+                quad[0] = camera.Project(x, y, z + 1);
+                quad[1] = camera.Project(x + 1, y, z + 1);
+                quad[2] = camera.Project(x + 1, y + 1, z + 1);
+                quad[3] = camera.Project(x, y + 1, z + 1);
+                break;
+        }
     }
 }
