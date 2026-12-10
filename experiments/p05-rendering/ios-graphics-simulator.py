@@ -73,10 +73,18 @@ def main():
     try:
         sim("boot", udid, seconds=90, log="boot.txt")
         sim("bootstatus", udid, "-b", seconds=300, log="bootstatus.txt")
-        # Confirm responsiveness and retain runtime/device state after boot.
-        sim("list", "devices", "-j", log="devices-after-boot.json")
-        sim("list", "runtimes", "-j", log="runtimes-after-boot.json")
-        sim("spawn", udid, "launchctl", "list", seconds=60, log="services-before-install.txt")
+        # Global device enumeration can stall on a busy CoreSimulator service
+        # even after this exact device has booted. Check the selected device,
+        # not unrelated installed runtimes or simulator profiles.
+        for attempt in range(1,3):
+            try:
+                sim("spawn", udid, "launchctl", "list", seconds=75,
+                    log=f"services-before-install-{attempt}.txt")
+                break
+            except subprocess.TimeoutExpired:
+                if attempt==2:
+                    raise
+                print("Selected-device readiness timed out once; retrying only the read-only probe", flush=True)
         sim("install", udid, str(app), seconds=300, log="install.txt")
         data = pathlib.Path(sim("get_app_container", udid, bundle, "data", log="container.txt").strip())
         result = data / "Documents" / "graphics-result.txt"
@@ -88,6 +96,9 @@ def main():
         assert result.is_file(), "No result published by the launched native app"
         target = evidence / "graphics.txt"
         target.write_bytes(result.read_bytes())
+        result_lines=target.read_text().splitlines()
+        if result_lines.count("PASS")!=1 or any("FAIL:" in line for line in result_lines):
+            raise RuntimeError("Native Metal probe failed or incomplete:\n"+target.read_text())
         for name in ("canonical","reverse","forest","repeated"):
             (evidence / (name+".rgba")).write_bytes((result.parent / (name+".rgba")).read_bytes())
         # Save real simulator screen in addition to raw Metal texture evidence.
@@ -97,8 +108,7 @@ def main():
         print(summary)
     finally:
         for args, limit, log in [
-            (["list", "devices", "-j"], 30, "devices-final.json"),
-            (["list", "runtimes", "-j"], 30, "runtimes-final.json"),
+            # Avoid global enumeration in cleanup; retain selected-device logs.
             (["spawn", udid, "log", "show", "--last", "10m", "--style", "compact", "--predicate",
               'process == "installd" OR process == "mobile_installation_proxy" OR subsystem == "com.apple.MobileInstallation"'], 45, "installation-log.txt"),
             (["spawn", udid, "log", "show", "--last", "5m", "--predicate",
