@@ -51,3 +51,7 @@ Owner approved the provisional experimental runtime direction and P05.2a scope o
 ## P05.2c technical assessment (2026-12-09)
 
 [Verified P05.2c mutation and scaling evidence](P05-MUTATION-EVIDENCE.md): bounded objectives demonstrated; owner acceptance and merge pending. No physical-device performance or final renderer decision. P05.2d remains proposed.
+
+## P05.2d native graphics evidence and remaining gate (2026-12-11)
+
+[PR #298](https://github.com/pjotrcasteel/Aetherion/pull/298): all four CI checks passed at `6a2713b834dd0d9665450e5e00635a754099c4b4`. Native iOS [run 48672225963](https://github.com/pjotrcasteel/Aetherion/actions/runs/48672225963) and [artifact 16469480820](https://github.com/pjotrcasteel/Aetherion/actions/runs/48672225963/artifacts/16469480820) independently checked. Same shared geometry and prepared atlas as Android; exact native depth reversal, repeated render, resource recreation and quality restoration on each backend. Android uses actual emulator touch and context recreation, iOS has a preview gesture but no automated touch evidence; cold process relaunch test pending, not equivalent to OS suspension. Actual device performance, continuous native rendering, thermal behavior and independent review remain open; no cross-runner FPS comparison. Static browser subpath/input feasibility already exercised by browser CI; actual Pages deployment requires authorization. No final backend choice or P05 exit yet.

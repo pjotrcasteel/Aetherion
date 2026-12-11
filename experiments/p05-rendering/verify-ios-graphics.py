@@ -3,10 +3,29 @@ import hashlib
 import json
 from pathlib import Path
 import sys
-from PIL import Image, ImageChops
+from PIL import Image, ImageChops, ImageStat
 
 target=Path(sys.argv[1])
 root=target.parent
+
+def verify_screen():
+    screen=Image.open(root/"simulator.png").convert("RGB")
+    reference=Image.frombytes("RGBA",(320,640),(root/"grove-lit.rgba").read_bytes()).convert("RGB")
+    assert screen.width<screen.height
+    scale=min(screen.width/reference.width,screen.height/reference.height)
+    w,h=round(reference.width*scale),round(reference.height*scale)
+    x,y=(screen.width-w)//2,(screen.height-h)//2
+    sampled=screen.crop((x,y,x+w,y+h)).resize(reference.size,Image.Resampling.BOX)
+    # Omit status bar, edges and home indicator; tolerate display scaling/color rounding.
+    interior=(16,64,304,576)
+    error=ImageStat.Stat(ImageChops.difference(sampled.crop(interior),reference.crop(interior)))
+    assert max(error.mean)<6 and max(error.rms)<12,(error.mean,error.rms)
+    return screen.size,error.mean,error.rms
+
+if len(sys.argv)==3 and sys.argv[2]=="--screen-ready":
+    print(verify_screen())
+    sys.exit(0)
+
 lines=target.read_text().splitlines()
 assert not any("FAIL:" in line for line in lines),lines
 assert lines.count("PASS")==1
@@ -47,8 +66,7 @@ assert ImageChops.difference(images["grove"],images["grove-terrain"]).getbbox() 
 assert ImageChops.difference(images["grove"],images["grove-lit"]).getbbox() is not None
 assert ImageChops.difference(images["grove"],images["grove-restored"]).getbbox() is None
 assert ImageChops.difference(images["grove"],images["grove-recreated"]).getbbox() is None
-screen=Image.open(root/"simulator.png").convert("RGB")
-assert screen.width<screen.height and len(screen.getcolors(maxcolors=screen.width*screen.height))>10
+screen_size,screen_mean,screen_rms=verify_screen()
 print(json.dumps({"result":"pass","environment":"iOS ARM64 simulator, not physical hardware",
     "device":next(line for line in lines if line.startswith("DEVICE|")),"frames":frames,
-    "screenshot_size":screen.size},indent=2))
+    "screenshot_size":screen_size,"screen_mean_error":screen_mean,"screen_rms_error":screen_rms},indent=2))

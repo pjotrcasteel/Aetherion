@@ -88,24 +88,54 @@ def main():
         sim("install", udid, str(app), seconds=300, log="install.txt")
         data = pathlib.Path(sim("get_app_container", udid, bundle, "data", log="container.txt").strip())
         result = data / "Documents" / "graphics-result.txt"
-        assert not result.exists(), "Stale app result"
-        sim("launch", udid, bundle, seconds=90, log="launch.txt")
-        deadline = time.monotonic() + 120
-        while not result.is_file() and time.monotonic() < deadline:
-            time.sleep(1)
-        assert result.is_file(), "No result published by the launched native app"
-        target = evidence / "graphics.txt"
-        target.write_bytes(result.read_bytes())
-        result_lines=target.read_text().splitlines()
-        if result_lines.count("PASS")!=1 or any("FAIL:" in line for line in result_lines):
-            raise RuntimeError("Native Metal probe failed or incomplete:\n"+target.read_text())
-        for name in ("canonical","reverse","forest","repeated","grove","grove-terrain","grove-lit","grove-restored","grove-recreated"):
-            (evidence / (name+".rgba")).write_bytes((result.parent / (name+".rgba")).read_bytes())
-        # Save real simulator screen in addition to raw Metal texture evidence.
-        sim("io",udid,"screenshot",str(evidence / "simulator.png"),seconds=30,log="screenshot.txt")
-        summary = run([sys.executable, str(root / "verify-ios-graphics.py"), str(target)],
-                      seconds=30, log="summary.json")
-        print(summary)
+        names=("canonical","reverse","forest","repeated","grove","grove-terrain","grove-lit","grove-restored","grove-recreated")
+        verifier=str(root / "verify-ios-graphics.py")
+        def capture(destination,tag):
+            destination.mkdir(parents=True,exist_ok=True)
+            assert not result.exists(), "Stale app result"
+            launched=sim("launch",udid,bundle,seconds=90,log=f"launch{tag}.txt")
+            deadline=time.monotonic()+120
+            while not result.is_file() and time.monotonic()<deadline:
+                time.sleep(1)
+            assert result.is_file(), "No result published by the launched native app"
+            target=destination/"graphics.txt"
+            target.write_bytes(result.read_bytes())
+            result_lines=target.read_text().splitlines()
+            if result_lines.count("PASS")!=1 or any("FAIL:" in line for line in result_lines):
+                raise RuntimeError("Native Metal probe failed or incomplete:\n"+target.read_text())
+            for name in names:
+                (destination/(name+".rgba")).write_bytes((result.parent/(name+".rgba")).read_bytes())
+            # The result file can appear before UIKit commits the preview to the screen.
+            # Poll the actual screen against the raw lit frame, retaining failed attempts.
+            deadline=time.monotonic()+45
+            attempt=0
+            while True:
+                attempt+=1
+                sim("io",udid,"screenshot",str(destination/"simulator.png"),seconds=20,log=f"screenshot{tag}-{attempt}.txt")
+                try:
+                    run([sys.executable,verifier,str(target),"--screen-ready"],seconds=15,log=f"screen{tag}-{attempt}.txt")
+                    break
+                except RuntimeError:
+                    (destination/f"screen-rejected-{attempt}.png").write_bytes((destination/"simulator.png").read_bytes())
+                    if time.monotonic()>=deadline:
+                        raise
+                    time.sleep(1)
+            summary=run([sys.executable,verifier,str(target)],seconds=30,log=f"summary{tag}.json")
+            print(summary)
+            return launched.strip()
+        first=capture(evidence,"")
+        sim("terminate",udid,bundle,seconds=60,log="terminate.txt")
+        # Remove every prior native output so a stale file cannot satisfy the new process.
+        for path in [result,result.with_suffix(".txt.tmp"),*(result.parent/(name+".rgba") for name in names)]:
+            path.unlink(missing_ok=True)
+        relaunched=evidence/"relaunch"
+        second=capture(relaunched,"-relaunch")
+        assert first!=second, "Expected a new process identifier after terminate"
+        assert (evidence/"graphics.txt").read_bytes()==(relaunched/"graphics.txt").read_bytes()
+        for name in names:
+            assert (evidence/(name+".rgba")).read_bytes()==(relaunched/(name+".rgba")).read_bytes(),name
+        (evidence/"lifecycle.json").write_text(json.dumps({"result":"pass","first_launch":first,"second_launch":second,
+            "exact_rgba_matches":len(names),"lifecycle":"terminate and cold process relaunch, not suspension/resumption"},indent=2))
     finally:
         for args, limit, log in [
             # Avoid global enumeration in cleanup; retain selected-device logs.
