@@ -173,7 +173,7 @@
             prepMs = geometry.PreparationMs, originX = camera.OriginX, originY = camera.OriginY,
             scale = camera.Scale, revision = ++revision, canonical, reverseFaces, visual, effects, damage, impactFocus, elevatedVoxelCount = damage ? scene.ElevatedVoxelCount : 0, impact = lastImpact,
             fireFrames = visual && !canonical ? VoxelScene.FireFrames(camera) : Array.Empty<FireFrame>(),
-            ambient = 0.91f, sunlight = 0.31f, fireLight = 0.67f
+            ambient = VoxelScene.VisualLight.Ambient, sunlight = VoxelScene.VisualLight.Sunlight, fireLight = VoxelScene.VisualLight.FireLight
         };
         // Only a mutation at the same camera can reuse the last visual batch.
         if (canPatch && previous is not null)

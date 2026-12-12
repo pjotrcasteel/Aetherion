@@ -11,7 +11,9 @@ public sealed partial class VoxelScene
     // The previously accepted visual fixture is not altered.
     public static VoxelScene DamageFixture()
     {
-        var forest=Clearing();
+        // Deliberately retain the historical impact target to keep the benchmark comparable.
+        // The ordinary Clearing() fixture uses its protected, unobstructed trail layout.
+        var forest=BuildClearing(true);
         var occupied=new Dictionary<Cell,int>(forest.cells);
         for(var x=114;x<=150;x++)
         for(var y=114;y<=150;y++)

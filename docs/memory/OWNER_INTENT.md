@@ -308,3 +308,9 @@ The owner authorized P00 documentation setup in the newly created repository. No
 
 
 2026-12-09 — Owner strongly liked the verified rock/soil close-up (56704b9, 71 assertions, both CI passed, 619 elevated stone + 2011 ground voxels removed; identical reference/local pixels, artifact 16331030199). Directional acceptance of this visual baseline; P05.2c not complete. Next scoped candidate: retain packed GPU buffer, C# computes complete-record common prefix/suffix and changed middle; WebGL adapter applies one bufferSubData and nonoverlapping scratch-buffer copies for shifted suffix, preserving exact reference submission order. Record transferred bytes separately from internal GPU copies and scratch capacity. Full reference retained; C# still packs full geometry, and culling/chunk-local mesh packing remain pending. No new gameplay, architecture change or final device performance claim. Exact-head tests and pixel equivalence pending.
+
+
+2026-12-10 — Owner explicitly accepted P05.2c and approved bounded P05.2d native graphics feasibility. No production implementation or final backend selection authorized.
+
+
+2026-12-12 — Owner explicitly reiterated: continue preparation and isolated experiments in the normal chat; transition to ChatGPT Work when actual production code is to be created, after explicit P10 architecture/implementation authorization. Do not treat experimental code, positive visual feedback, or a request to continue as authorization for production or early Work delegation. Preserve existing P05–P10 phase gates. Prepare a repository-grounded handover for Work at the approved implementation boundary.

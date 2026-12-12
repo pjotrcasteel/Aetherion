@@ -9,7 +9,11 @@ public readonly record struct FireFrame(float X, float Y, float Depth, float Rad
 public sealed partial class VoxelScene
 {
     // Fixed handcrafted-style fixture; every occupied coordinate is one source-artwork voxel.
-    public static VoxelScene Clearing()
+    public static VoxelScene Clearing() => BuildClearing(false);
+
+    // Keep the accepted historical mutation workload reproducible; it is a separate
+    // diagnostic fixture, not the normal traversal/forest placement layout.
+    private static VoxelScene BuildClearing(bool historicalImpactLayout)
     {
         const int size = 224;
         static int At(int coordinate) => coordinate * 7 / 4;
@@ -40,10 +44,8 @@ public sealed partial class VoxelScene
         for (var x = 0; x < size; x++)
         for (var y = 0; y < size; y++)
         {
-            var along = (x + y) * 4.0 / 7;
-            var offset = (x - y) * 4.0 / 7 - 5 * Math.Sin(along * 0.052) - 2 * Math.Sin(along * 0.12);
+            var (along,offset,pathWidth)=TrailProfile(x,y);
             var distance = Math.Abs(offset);
-            var pathWidth = 5.4 + 1.6 * Math.Sin(along * 0.035);
             var field = Field(x,y);
             var random = Scatter(x,y);
             var grain = (random & 255)/255.0;
@@ -75,14 +77,23 @@ public sealed partial class VoxelScene
         // Objects have explicit independent fixture descriptors, not baked tree canopy terrain voxels.
         var entities = trees.Select((t,i) => new GroveObject(At(t.X),At(t.Y),(i*5+i/3)%TreeVariantCount,3,At(t.H))).ToList();
 
-        foreach (var (oldX,oldY,oldRadius) in new (int,int,int)[] {(50,58,4),(73,83,3),(81,73,4),(44,35,3)})
+        // Whole rocks are placed beside the nominal trail, not clipped against it.
+        // Coordinates use the actual shared unit-voxel grid.
+        (int X,int Y,int R)[] rocks = historicalImpactLayout
+            ? [(87,101,7),(127,145,5),(141,127,7),(77,61,5)]
+            : [(84,108,7),(127,145,5),(155,125,7),(77,61,5)];
+        foreach (var (cx,cy,radius) in rocks)
         {
-            var (cx,cy,radius) = (At(oldX),At(oldY),At(oldRadius));
+            var volume=new List<Cell>();
             for (var dx=-radius;dx<=radius;dx++)
             for (var dy=-radius;dy<=radius;dy++)
             for (var z=1;z<=radius;z++)
                 if (dx*dx+dy*dy+z*z <= radius*radius+2)
-                    occupied[new(cx+dx,cy+dy,z)] = Pick(stone,cx+dx,cy+dy,z);
+                    volume.Add(new(cx+dx,cy+dy,z));
+            if(!historicalImpactLayout && !volume.All(TrailAllowsStone))
+                throw new InvalidOperationException($"Rock at {cx},{cy} intrudes into protected trail");
+            foreach(var cell in volume)
+                occupied[cell]=Pick(stone,cell.X,cell.Y,cell.Z);
         }
 
         // Broken stone gateway: volumetric pillars and stepped arch, not billboard art.
@@ -98,6 +109,8 @@ public sealed partial class VoxelScene
         // Decide decoration placement only after all elevated stone voxels have been committed.
         // Check both physical footprint clearance and the fixed isometric projected artwork bounds.
         var elevatedStone = occupied.Keys.Where(cell => cell.Z > 0).ToArray();
+        if(!historicalImpactLayout && elevatedStone.Any(cell=>!TrailAllowsStone(cell)))
+            throw new InvalidOperationException("Elevated stone intrudes into protected trail");
         var regions = TreeRegions();
         var understory = vegetation.Where(v =>
             entities.All(t => Math.Abs(t.X-v.X)+Math.Abs(t.Y-v.Y)>5) &&
@@ -109,6 +122,30 @@ public sealed partial class VoxelScene
         entities.Add(new GroveObject(At(64),At(64),MageKind,1,8));
         return new(size,occupied,entities.ToArray());
     }
+
+    private static (double Along,double Offset,double Width) TrailProfile(double x,double y)
+    {
+        var along=(x+y)*4.0/7;
+        var offset=(x-y)*4.0/7-5*Math.Sin(along*.052)-2*Math.Sin(along*.12);
+        return (along,offset,5.4+1.6*Math.Sin(along*.035));
+    }
+
+    // Conservative fixture-level clearance against the nominal trail, including the
+    // complete horizontal voxel footprint. Extra margin covers between-corner curvature.
+    // Grass encroachment does not reduce the protected corridor.
+    public static bool TrailAllowsStone(Cell cell)
+    {
+        if(cell.Z<=0) return true;
+        for(var dx=0;dx<=1;dx++)
+        for(var dy=0;dy<=1;dy++)
+        {
+            var (_,offset,width)=TrailProfile(cell.X+dx,cell.Y+dy);
+            if(Math.Abs(offset)<width+1) return false;
+        }
+        return true;
+    }
+
+    public int TrailStoneOverlapCount() => cells.Keys.Count(cell=>!TrailAllowsStone(cell));
 
     // A coherent, asymmetric edge field rather than a uniform smooth fade or square patches.
     public static double TrailGrassCoverage(double distance,double pathWidth,double along,double grain,int side)
@@ -286,6 +323,8 @@ public sealed partial class VoxelScene
         return new(bytes,selected.Length,cells.Count,digest,
             Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant(),watch.Elapsed.TotalMilliseconds);
     }
+
+    public static (float Ambient,float Sunlight,float FireLight) VisualLight => (0.91f,0.31f,0.67f);
 
     public static FireFrame[] FireFrames(Camera camera)
     {

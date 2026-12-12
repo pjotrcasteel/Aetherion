@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-ios</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RuntimeIdentifier>iossimulator-arm64</RuntimeIdentifier>
+    <UseCurrentRuntimeIdentifier>false</UseCurrentRuntimeIdentifier>
+    <UseDefaultPublishRuntimeIdentifier>false</UseDefaultPublishRuntimeIdentifier>
+    <SupportedOSPlatformVersion>15.0</SupportedOSPlatformVersion>
+    <ApplicationId>org.aetherion.iosgraphicsprobe</ApplicationId>
+    <ApplicationTitle>Aetherion graphics probe</ApplicationTitle>
+    <ApplicationVersion>1</ApplicationVersion>
+    <ApplicationDisplayVersion>0.1</ApplicationDisplayVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Scene/Scene.csproj" />
+    <!-- Build-time PNG decoding only. C# owns atlas regions and nearest crop sampling. -->
+    <BundleResource Include="Generated/live-trees.rgba" LogicalName="live-trees.rgba" />
+    <BundleResource Include="Generated/forest-kit.rgba" LogicalName="forest-kit.rgba" />
+  </ItemGroup>
+</Project>
