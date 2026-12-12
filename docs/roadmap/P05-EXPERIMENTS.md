@@ -35,3 +35,6 @@ Record experiment evidence and limitations, select or reject candidate technolog
 ## P05.1 assessment / P05.2 proposed experiment detail
 
 See [runtime and rendering proposal](P05-RUNTIME-RENDERING-PROPOSAL.md). This records completed runtime feasibility evidence and proposed bounded rendering experiments, pending owner review. No final technology commitment or new implementation authorization.
+
+
+P05.2 bounded rendering feasibility accepted; see [comparative assessment](P05-RUNTIME-RENDERING-PROPOSAL.md#p052e--comparative-assessment-2026-12-12). P05.3 authorized, issue #299; first slice typed routing/batching; remaining experiments and P05 exit separately gated. Physical-device validation and iOS automated touch/suspend deferred to P05.9 with owner approval.

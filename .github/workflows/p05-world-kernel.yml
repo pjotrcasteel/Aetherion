@@ -1,0 +1,39 @@
+name: P05 World Kernel feasibility
+on:
+  pull_request:
+    paths:
+      - 'experiments/p05-kernel/**'
+      - '.github/workflows/p05-world-kernel.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+        working-directory: experiments/p05-kernel
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.404'
+      - name: Verify typed routing and record paired samples
+        run: |
+          mkdir -p evidence
+          git rev-parse HEAD > evidence/source-sha.txt
+          dotnet --info > evidence/dotnet-info.txt
+          dotnet run --project Checks -c Release -- evidence/samples.json | tee evidence/checks.txt
+          grep -Fx 'PASS ALL' evidence/checks.txt
+          test -s evidence/samples.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p05-world-kernel-evidence
+          path: experiments/p05-kernel/evidence/
+          if-no-files-found: warn
