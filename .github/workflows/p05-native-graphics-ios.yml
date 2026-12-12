@@ -15,7 +15,7 @@ permissions:
 jobs:
   native:
     runs-on: xcode-27
-    timeout-minutes: 35
+    timeout-minutes: 45
     defaults:
       run:
         shell: bash
@@ -53,7 +53,7 @@ jobs:
           python prepare-ios-art.py
           dotnet build IosGraphics/IosGraphics.csproj -c Release -f net10.0-ios -r iossimulator-arm64 | tee evidence/ios-graphics/build.log
       - name: Execute native iOS simulator
-        timeout-minutes: 18
+        timeout-minutes: 28
         run: python ios-graphics-simulator.py
       - uses: actions/upload-artifact@v4
         if: always()

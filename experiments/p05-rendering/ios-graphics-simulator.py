@@ -107,17 +107,22 @@ def main():
                 (destination/(name+".rgba")).write_bytes((result.parent/(name+".rgba")).read_bytes())
             # The result file can appear before UIKit commits the preview to the screen.
             # Poll the actual screen against the raw lit frame, retaining failed attempts.
-            deadline=time.monotonic()+45
-            attempt=0
-            while True:
-                attempt+=1
-                sim("io",udid,"screenshot",str(destination/"simulator.png"),seconds=20,log=f"screenshot{tag}-{attempt}.txt")
+            # CoreSimulator screenshot itself can stall on a loaded hosted runner.
+            # Retry only this read-only operation, with a unique capture per attempt.
+            # Keep the unchanged visual comparison mandatory for both launches.
+            for attempt in range(1,4):
+                candidate=destination/f"screen-attempt-{attempt}.png"
                 try:
+                    sim("io",udid,"screenshot",str(candidate),seconds=60,log=f"screenshot{tag}-{attempt}.txt")
+                    candidate.replace(destination/"simulator.png")
                     run([sys.executable,verifier,str(target),"--screen-ready"],seconds=15,log=f"screen{tag}-{attempt}.txt")
                     break
-                except RuntimeError:
-                    (destination/f"screen-rejected-{attempt}.png").write_bytes((destination/"simulator.png").read_bytes())
-                    if time.monotonic()>=deadline:
+                except (subprocess.TimeoutExpired,RuntimeError) as exc:
+                    screen=destination/"simulator.png"
+                    if screen.exists():
+                        screen.replace(destination/f"screen-rejected-{attempt}.png")
+                    print(f"Capture attempt {attempt} failed: {exc}",flush=True)
+                    if attempt==3:
                         raise
                     time.sleep(1)
             summary=run([sys.executable,verifier,str(target)],seconds=30,log=f"summary{tag}.json")
