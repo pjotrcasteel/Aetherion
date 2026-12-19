@@ -77,6 +77,10 @@ var incompatible = new TypedRouter();
 incompatible.RegisterCommand<Add, CounterChanged>(owner.Apply);
 incompatible.RegisterQuery<ReadCounter, long>(_ => 0);
 Reject(() => Seal(incompatible), "wrong query signature rejected at seal");
+var wrongCommand = new TypedRouter();
+wrongCommand.RegisterCommand<Add, CounterState>(_ => default);
+wrongCommand.RegisterQuery<ReadCounter, CounterState>(owner.Read);
+Reject(() => Seal(wrongCommand), "wrong command signature rejected at seal");
 var noObserver = Compose(new CounterOwner());
 Seal(noObserver);
 Check(noObserver.Send<Add, CounterChanged>(new Add(2, 3)).Completed, "zero subscribers allowed");
@@ -151,6 +155,19 @@ Check(!typeof(ScalarCounter).Assembly.GetReferencedAssemblies().Any(a => a.Name 
       !typeof(CommitObserver).Assembly.GetReferencedAssemblies().Any(a => a.Name == "AlternateOwner") &&
       !typeof(BoundedScheduler).Assembly.GetReferencedAssemblies().Any(a => a.Name is "Owner" or "Observer" or "AlternateOwner"),
     "substitution and scheduler preserve implementation isolation");
+
+// Distinguish a sealed cohort from a full queue: capacity remains available.
+var partial = new BoundedScheduler(3);
+int drained = 0;
+Check(partial.TryEnqueue(1, -1, () => drained++) &&
+      partial.TryEnqueue(1, 0, () => drained++), "partially filled cohort admitted");
+Check(partial.Run(1) == 1 && partial.Pending == 1, "partial cohort started");
+Check(!partial.TryEnqueue(99, -1, () => drained++) && partial.Pending == 1,
+    "sealed cohort rejects arrivals despite spare capacity");
+Check(partial.Run(1) == 1 && drained == 2, "partial cohort drains");
+partial.Reset();
+Check(partial.TryEnqueue(1, -1, () => drained++) && partial.Run(1) == 1 && drained == 3,
+    "admission reopens only after reset");
 
 var broken = new BoundedScheduler(2);
 Reject(() => broken.TryEnqueue(1, 0, () => { }), "missing/self dependency rejected");
