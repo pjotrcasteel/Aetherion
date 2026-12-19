@@ -12,11 +12,14 @@ sealed record Recipe(int Version, uint Seed, int Width, int Height, Node[] Nodes
     {
         int left = 20 + (int)(Fields.Hash(seed, 0, 0, 11) % 12);
         int right = 65 + (int)(Fields.Hash(seed, 0, 0, 12) % 12);
+        int gate = 38 + (int)(Fields.Hash(seed,0,0,13)%21);
+        int boss = 36 + (int)(Fields.Hash(seed,0,0,14)%25);
+        int end = 30 + (int)(Fields.Hash(seed,0,0,15)%36);
         return new(1, seed, 96, 144,
-            [new(0,new(48,8)), new(1,new(left,32)), new(2,new(right,34)), new(3,new(48,63)),
-             new(4,new(48,64)), new(5,new(48,101)), new(6,new(48,103)), new(7,new(48,104)), new(8,new(48,136))],
+            [new(0,new(48,8)), new(1,new(left,32)), new(2,new(right,34)), new(3,new(gate,63)),
+             new(4,new(gate,64)), new(5,new(boss,101)), new(6,new(boss,103)), new(7,new(boss,104)), new(8,new(end,136))],
             [new(0,1),new(0,2),new(1,3),new(2,3),new(3,4),new(4,5),new(5,6),new(6,7),new(7,8)],
-            0,8,[3,5],[new(64,48,3),new(104,48,5)]);
+            0,8,[3,5],[new(64,gate,3),new(104,boss,5)]);
     }
 }
 
@@ -61,17 +64,18 @@ sealed class Plan
     public bool Road(Point p) => roadDistance[Index(p)] <= 1;
     public int Influence(Point p) => p.Y * 100 / (Height - 1);
 
-    public Plan(Recipe recipe, bool shaped)
+    public Plan(Recipe recipe, bool shaped, bool reversePlanning=false)
     {
         if (recipe.Version != 1 || recipe.Width != 96 || recipe.Height != 144)
             throw new ArgumentException("Unsupported diagnostic recipe version or size.");
         this.recipe = recipe;
         var nodes = recipe.Nodes.ToDictionary(n => n.Id, n => n.Position);
         if (nodes.Values.Any(p => !Inside(p))) throw new ArgumentException("Node outside world.");
-        Paths = recipe.Links.Select(l => Trace(nodes[l.From], nodes[l.To])).ToArray();
+        Paths = recipe.Links.Select(l => Trace(nodes[l.From], nodes[l.To],recipe.Seed,(uint)(100+l.From*31+l.To))).ToArray();
         roadDistance = new byte[Width * Height];
         Array.Fill(roadDistance, byte.MaxValue);
-        foreach (var p in Paths.SelectMany(p => p))
+        IEnumerable<Point[]> orderedPaths=reversePlanning?Paths.Reverse():Paths;
+        foreach (var p in orderedPaths.SelectMany(p => p))
             for (int dy = -5; dy <= 5; dy++)
             for (int dx = -5; dx <= 5; dx++)
             {
@@ -83,11 +87,12 @@ sealed class Plan
         surfaces = new byte[roadDistance.Length];
         caverns = new bool[roadDistance.Length];
         deposits = new bool[roadDistance.Length];
-        for (int y=0;y<Height;y++)
-        for (int x=0;x<Width;x++)
+        for(int ordinal=0;ordinal<Width*Height;ordinal++)
         {
+            int i=reversePlanning?Width*Height-1-ordinal:ordinal;
+            int x=i%Width,y=i/Width;
             var p = new Point(x,y);
-            int i = Index(p), influence = Influence(p);
+            int influence = Influence(p);
             int macro = Fields.Noise(recipe.Seed,x,y,32,1);
             int meso = Fields.Noise(recipe.Seed,x,y,12,2);
             int micro = Fields.Noise(recipe.Seed,x,y,4,3);
@@ -102,22 +107,26 @@ sealed class Plan
             int blend = Math.Clamp(roadDistance[i]-1,0,4);
             tops[i] = shaped ? (TargetTop(p)*(4-blend) + relief*blend)/4 : relief;
             // Continuous influence and coherent environmental/material fields.
-            surfaces[i] = shaped && Road(p) ? (byte)4 : influence + (50-moisture)/2 > 67 ? (byte)3 :
-                moisture > 48 ? (byte)2 : (byte)1;
+            int band=Math.Clamp((influence+(50-moisture)/3)/7,0,15);
+            surfaces[i] = shaped && Road(p) ? (byte)4 : (byte)(16+band*2+(moisture>48?1:0));
             caverns[i] = shaped && roadDistance[i]>5 && Fields.Noise(recipe.Seed,x,y,10,5)>72;
             deposits[i] = Fields.Noise(recipe.Seed,x,y,8,6)>76;
         }
     }
 
-    private static Point[] Trace(Point a, Point b)
+    private static Point[] Trace(Point a, Point b,uint seed,uint stream)
     {
         if (b.Y <= a.Y) throw new ArgumentException("Recipe edges must advance.");
         var points = new List<Point> { a };
-        int x=a.X;
+        int x=a.X,span=b.Y-a.Y;
+        int bend=span>=8?(int)(Fields.Hash(seed,a.X,a.Y,stream)%19)-9:0;
+        int wiggle=span>=8?(int)(Fields.Hash(seed,b.X,b.Y,stream+101)%15)-7:0;
         for (int y=a.Y+1;y<=b.Y;y++)
         {
             points.Add(new(x,y));
-            int target=a.X+(b.X-a.X)*(y-a.Y)/(b.Y-a.Y);
+            int n=y-a.Y;
+            int target=a.X+(b.X-a.X)*n/span + bend*4*n*(span-n)/(span*span) +
+                wiggle*8*n*(span-n)*(2*n-span)/(span*span*span);
             while(x!=target)
             {
                 x+=Math.Sign(target-x);
@@ -219,6 +228,33 @@ static class Validation
         var reachable=Reach(recipe.Start,null);
         return reachable.SetEquals(ids) && ids.All(id=>Reach(id,null).Contains(recipe.Goal)) &&
             recipe.Required.All(id=>!Reach(recipe.Start,id).Contains(recipe.Goal));
+    }
+
+    public static bool PortalEdges(Recipe recipe,Plan plan)
+    {
+        var ids=recipe.Nodes.Select(n=>n.Id).ToHashSet();
+        if(recipe.Portals.Any(p=>!ids.Contains(p.RequiredNode)||!recipe.Required.Contains(p.RequiredNode)))return false;
+        bool CanReachWithout(int target,int forbidden)
+        {
+            var seen=new HashSet<int>();
+            var queue=new Queue<int>();
+            if(recipe.Start!=forbidden){seen.Add(recipe.Start);queue.Enqueue(recipe.Start);}
+            while(queue.TryDequeue(out int id))
+                foreach(var e in recipe.Links.Where(l=>l.From==id))
+                    if(e.To!=forbidden&&seen.Add(e.To))queue.Enqueue(e.To);
+            return seen.Contains(target);
+        }
+        var crossed=new HashSet<Portal>();
+        for(int i=0;i<recipe.Links.Length;i++)
+        foreach(var pair in plan.Paths[i].Zip(plan.Paths[i].Skip(1)))
+        foreach(var portal in recipe.Portals)
+        {
+            var (a,b)=pair;
+            if((a.Y<portal.Row)==(b.Y<portal.Row))continue;
+            if(a.Y>=portal.Row||a.X!=portal.X||b.X!=portal.X||CanReachWithout(recipe.Links[i].From,portal.RequiredNode))return false;
+            crossed.Add(portal);
+        }
+        return crossed.SetEquals(recipe.Portals);
     }
 
     private static bool Step(Volume volume,Point a,Point b)

@@ -22,6 +22,7 @@ string Digest(Volume volume)=>Convert.ToHexString(SHA256.HashData(volume.Bytes))
 
 var samples=new List<Sample>();
 var summaries=new List<SeedResult>();
+var shapeSamples=new List<ShapeSample>();
 uint[] seeds=[17,31,42,99,1234,2026,7331,104729];
 foreach(uint seed in seeds)
 {
@@ -32,6 +33,10 @@ foreach(uint seed in seeds)
     var deadEnd=recipe with{Links=recipe.Links.Where(l=>l.From!=2).ToArray()};
     Check(!Validation.Graph(deadEnd),$"{seed}: dead-end branch rejected");
     var plan=new Plan(recipe,true);
+    Check(Validation.PortalEdges(recipe,plan),$"{seed}: every authored portal edge obeys prerequisite and coordinates");
+    var wrongPortal=recipe with{Portals=[recipe.Portals[0] with{X=recipe.Portals[0].X+1},recipe.Portals[1]]};
+    var wrongPrerequisite=recipe with{Portals=[recipe.Portals[0] with{RequiredNode=5},recipe.Portals[1]]};
+    Check(!Validation.PortalEdges(wrongPortal,plan)&&!Validation.PortalEdges(wrongPrerequisite,plan),$"{seed}: malformed portal coordinates and prerequisite rejected");
     var direct=Volume.Direct(plan);
     string digest=Digest(direct);
     Check(Validation.Edges(plan,direct),$"{seed}: every realized authored route traversable");
@@ -39,6 +44,7 @@ foreach(uint seed in seeds)
     foreach(int id in recipe.Required)
         Check(!Validation.Reach(recipe,plan,direct,id,out _),$"{seed}: physical route cannot bypass required node {id}");
     Check(Volume.Direct(new Plan(recipe,true)).Bytes.SequenceEqual(direct.Bytes),$"{seed}: versioned seed replay exact");
+    Check(Volume.Direct(new Plan(recipe,true,true)).Bytes.SequenceEqual(direct.Bytes),$"{seed}: reversed route-mask accumulation and field planning order exact");
     Check(ChunkRealization.Assemble(plan,false).Bytes.SequenceEqual(direct.Bytes)&&
           ChunkRealization.Assemble(plan,true).Bytes.SequenceEqual(direct.Bytes),$"{seed}: forward/reverse chunk order exact");
     byte[] first=ChunkRealization.Load(plan,2,3);
@@ -86,7 +92,31 @@ foreach(uint seed in seeds)
           Validation.Reach(recipe,plan,direct,null,out _),$"{seed}: bounded deterministic repair restores exact candidate");
     var baseline=Volume.Direct(new Plan(recipe,false));
     summaries.Add(new(seed,digest,solid,cavities,ore,roughness,states,Validation.Edges(new Plan(recipe,false),baseline)));
-    if(seed is 17 or 42 or 2026)Preview.Write(Path.Combine(evidence,$"world-{seed}.png"),recipe,direct);
+    if(seed is 17 or 42 or 2026)
+    {
+        Preview.Write(Path.Combine(evidence,$"world-{seed}.png"),recipe,direct);
+        Preview.WriteIso(Path.Combine(evidence,$"world-{seed}-iso.png"),direct);
+    }
+    for(int trial=-1;trial<3;trial++)
+    {
+        bool[] shapes=trial%2==0?[false,true]:[true,false];
+        foreach(bool shaped in shapes)
+        {
+            var (planning,planned)=Timed(()=>new Plan(recipe,shaped));
+            var (realization,realized)=Timed(()=>Volume.Direct(planned));
+            int rough=0;
+            for(int y=0;y<planned.Height;y++)
+            for(int x=0;x<planned.Width;x++)
+            {
+                int top=realized.Top(new(x,y));
+                if(x>0)rough+=Math.Abs(top-realized.Top(new(x-1,y)));
+                if(y>0)rough+=Math.Abs(top-realized.Top(new(x,y-1)));
+            }
+            bool routes=Validation.Edges(planned,realized);
+            if(shaped)Check(routes&&Digest(realized)==digest,$"{seed}: shaped comparison {trial} exact and reachable");
+            if(trial>=0)shapeSamples.Add(new(seed,shaped,trial,planning,realization,rough,routes,Digest(realized)));
+        }
+    }
     // Compare identical versions/seeds via direct versus chunk realization. Planning is included.
     for(int trial=-2;trial<5;trial++)
     {
@@ -102,7 +132,8 @@ foreach(uint seed in seeds)
 }
 Check(summaries.Select(s=>s.Digest).Distinct().Count()==seeds.Length,"all seed worlds distinct");
 Check(samples.Count==80,"80 measured paired samples");
-var json=JsonSerializer.Serialize(new{Checks=checks,Runtime=Environment.Version.ToString(),Seeds=summaries,Samples=samples},
+Check(shapeSamples.Count==48,"48 shaped/unshaped comparison samples");
+var json=JsonSerializer.Serialize(new{Checks=checks,Runtime=Environment.Version.ToString(),Seeds=summaries,Samples=samples,ShapeSamples=shapeSamples},
     new JsonSerializerOptions{WriteIndented=true});
 File.WriteAllText(Path.Combine(evidence,"samples.json"),json);
 Console.WriteLine(json);
@@ -110,3 +141,5 @@ Console.WriteLine("PASS ALL");
 readonly record struct Stage(double Milliseconds,long AllocatedBytes);
 readonly record struct Sample(uint Seed,string Mode,int Trial,Stage Planning,Stage Realization,int Bytes,string Digest);
 readonly record struct SeedResult(uint Seed,string Digest,int Solid,int Cavities,int Ore,int Roughness,int ReachStates,bool UnshapedRoutesPass);
+
+readonly record struct ShapeSample(uint Seed,bool Shaped,int Trial,Stage Planning,Stage Realization,int Roughness,bool RoutesPass,string Digest);

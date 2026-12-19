@@ -34,6 +34,9 @@ jobs:
           test -s evidence/world-17.png
           test -s evidence/world-42.png
           test -s evidence/world-2026.png
+          test -s evidence/world-17-iso.png
+          test -s evidence/world-42-iso.png
+          test -s evidence/world-2026-iso.png
       - uses: actions/upload-artifact@v4
         if: always()
         with:
