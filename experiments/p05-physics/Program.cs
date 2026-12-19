@@ -57,6 +57,32 @@ foreach(bool localized in new[]{false,true})
 
 foreach(int distant in new[]{0,512,4096})
 {
+    // Untimed exact trace comparison, including overlap, deferred work, wake and collision.
+    var reference=World.Fixture(distant);var candidate=World.Fixture(distant);
+    void Same(string stage)=>Check(reference.Canonical()==candidate.Canonical()&&reference.Conserved()&&candidate.Conserved(),$"trace {distant}: {stage}");
+    void Apply(Impact impact,int capacity)
+    {
+        var a=reference.TryImpact(impact,false,capacity);var b=candidate.TryImpact(impact,true,capacity);
+        Check(a.Accepted==b.Accepted&&a.Removed==b.Removed&&a.Detached==b.Detached,$"trace {distant}: same receipt effect {impact.Id}");
+        Same($"impact {impact.Id}");
+    }
+    Apply(left,1);Apply(left,int.MaxValue);
+    Apply(new(50,[new(6,2,2),new(35,2,12)],"distinct overlap"),int.MaxValue);
+    Apply(right with{Cells=[..right.Cells,..left.Cells]},int.MaxValue);
+    Check(reference.BodyCount==1&&candidate.BodyCount==1&&candidate.DestroyedCount==2,"distinct overlapping impact preserves new effect only");
+    void Drain()
+    {
+        int step=0;
+        while(reference.ActiveBodies>0||candidate.ActiveBodies>0)
+        {
+            Check(step++<16,"trace settles within fixture bound");
+            Check(reference.TryTick(1,out int a)&&candidate.TryTick(1,out int b)&&a==b,"equal gravity work");
+            Same($"gravity {step}");
+        }
+    }
+    Check(!reference.TryTick(0,out _)&&!candidate.TryTick(0,out _),"both refuse zero motion budget");Same("motion deferral");
+    Drain();Apply(platform,int.MaxValue);Drain();
+    Check(reference.TryTick(0,out int zeroA)&&candidate.TryTick(0,out int zeroB)&&zeroA==0&&zeroB==0,"both stable inactive");Same("sleep");
     string? baseline=null;
     for(int trial=-2;trial<5;trial++)
     {
@@ -86,6 +112,7 @@ for(int x=0;x<4;x++)
 for(int z=1;z<=new[]{1,5,6,1}[x];z++)terrain.Add(new(x,0,z),2);
 var capable=new Capability(1,5,5);
 var limited=new Capability(1,2,2);
+Check(Traversal.CanStand(terrain,new(0,0,2))&&!Traversal.CanStand(terrain,new(1,0,2)),"explicit occupancy rejects blocked feet/headroom");
 Check(Traversal.Move(terrain,new(0,0,2),new(1,0,0),capable,true)==MoveKind.Climb,"capable climbs deep crater wall");
 Check(Traversal.Move(terrain,new(0,0,2),new(1,0,0),limited,true)==MoveKind.Blocked,"limited actor cannot climb same wall");
 Check(Traversal.Move(terrain,new(1,0,6),new(2,0,0),capable,true)==MoveKind.Step,"minor elevation is a step");
@@ -108,6 +135,11 @@ Check(fluid.TryTick(2,out _)&&fluid.Has(new(16,0,16))&&fluid.Volume==2,"barrier 
 for(int i=0;i<32&&fluid.Awake;i++)fluid.TryTick(2,out _);
 Check(!fluid.Awake&&fluid.Has(new(16,0,0))&&fluid.Volume==2&&fluid.TryTick(0,out int fluidIdle)&&fluidIdle==0,"fluid settles and remains inactive without volume loss");
 
+// Independent diagonal-down candidate: conflict-free downhill flow crosses x=16.
+var slope=new HashSet<Cell>{new(14,0,1),new(14,0,2),new(15,0,1)};
+var downhill=new Fluid([new(15,0,2)],slope.Contains,32,8,true);
+Check(downhill.TryTick(1,out _)&&downhill.Has(new(16,0,1))&&downhill.Volume==1,"downhill flow crosses horizontal chunk seam without penetrating barrier");
+Check(downhill.TryTick(1,out _)&&downhill.Has(new(16,0,0))&&downhill.Volume==1,"downhill flow conserves volume and continues gravity");
 // Material eligibility, bounded propagation, then explicit support change request.
 var heated=new World();
 heated.Add(new(15,0,0),1,true);heated.Add(new(16,0,0),1,true);

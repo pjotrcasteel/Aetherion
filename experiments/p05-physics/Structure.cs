@@ -143,7 +143,7 @@ sealed class World
     {
         var occupied=Occupancy.ToArray();
         return occupied.Select(p=>p.Cell).Distinct().Count()==occupied.Length&&
-            occupied.Select(p=>p.Voxel.Id).Concat(destroyed).Distinct().Count()==InitialCount&&
+            occupied.Select(p=>p.Voxel.Id).Concat(destroyed).ToHashSet().SetEquals(Enumerable.Range(1,InitialCount))&&
             occupied.Length+destroyed.Count==InitialCount;
     }
     public string Canonical()

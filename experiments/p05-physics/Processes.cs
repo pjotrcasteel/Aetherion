@@ -4,12 +4,13 @@ readonly record struct Capability(int Step,int Climb,int Descent);
 enum MoveKind { Blocked, Step, Climb, ControlledDescent, Fall }
 static class Traversal
 {
-    // Point-footprint surface proxy, two cells of clearance. No general actor solver.
+    // Point-footprint standability and exposed-top classification. No swept actor solver.
+    public static bool CanStand(World world,Cell feet)=>world.Solid(feet.Below)&&!world.Solid(feet)&&!world.Solid(feet.Above);
     public static MoveKind Move(World world,Cell feet,Cell target,Capability profile,bool intentional)
     {
         if(intentional&&Math.Abs(target.X-feet.X)+Math.Abs(target.Y-feet.Y)!=1)return MoveKind.Blocked;
         int top=world.Top(target.X,target.Y);
-        if(top<0||world.Solid(new(target.X,target.Y,top+1))||world.Solid(new(target.X,target.Y,top+2)))return MoveKind.Blocked;
+        if(top<0||!CanStand(world,new(target.X,target.Y,top+1)))return MoveKind.Blocked;
         int delta=top+1-feet.Z;
         if(delta<0)
             return intentional&&-delta<=profile.Descent?MoveKind.ControlledDescent:MoveKind.Fall;
@@ -18,7 +19,7 @@ static class Traversal
     }
 }
 
-sealed class Fluid(IEnumerable<Cell> water,Func<Cell,bool> solid,int width,int height)
+sealed class Fluid(IEnumerable<Cell> water,Func<Cell,bool> solid,int width,int height,bool downhill=false)
 {
     private HashSet<Cell> cells=water.ToHashSet();
     public int Volume=>cells.Count;
@@ -26,7 +27,7 @@ sealed class Fluid(IEnumerable<Cell> water,Func<Cell,bool> solid,int width,int h
     public bool Awake { get; private set; }=true;
     public void NotifyTerrainChanged()=>Awake=true;
     public string Canonical()=>string.Join(';',cells.OrderBy(c=>c.X).ThenBy(c=>c.Y).ThenBy(c=>c.Z));
-    // Downward unit-volume transport in a sealed 2D slice; no lateral pressure solver.
+    // Downward and optional diagonal-down transport in a sealed 2D slice; no lateral pressure solver.
     // Stable fluid is inactive until notified; admission budget is number of fluid cells.
     public bool TryTick(int capacity,out int work)
     {
@@ -40,9 +41,17 @@ sealed class Fluid(IEnumerable<Cell> water,Func<Cell,bool> solid,int width,int h
             work++;
             var down=c.Below;
             bool Inside(Cell p)=>p.X>=0&&p.X<width&&p.Z>=0&&p.Z<height&&p.Y==0;
-            if(Inside(down)&&!solid(down)&&!cells.Contains(down)&&!next.Contains(down))
+            bool Free(Cell p)=>Inside(p)&&!solid(p)&&!cells.Contains(p)&&!next.Contains(p);
+            Cell? destination=Free(down)?down:null;
+            if(destination is null&&downhill)
+                foreach(int dx in new[]{-1,1})
+                {
+                    var side=c with{X=c.X+dx};
+                    if(Free(side)&&Free(side.Below)){destination=side.Below;break;}
+                }
+            if(destination is Cell d)
             {
-                next.Remove(c);next.Add(down);changed=true;
+                next.Remove(c);next.Add(d);changed=true;
             }
         }
         cells=next;Awake=changed;return true;
