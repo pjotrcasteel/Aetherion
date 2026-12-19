@@ -1,0 +1,40 @@
+name: P05 Creature Intelligence feasibility
+on:
+  pull_request:
+    paths:
+      - 'experiments/p05-intelligence/**'
+      - '.github/workflows/p05-intelligence.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  intelligence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+        working-directory: experiments/p05-intelligence
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.404'
+      - name: Validate intelligence experiment
+        run: |
+          mkdir -p evidence
+          git rev-parse HEAD > evidence/source-sha.txt
+          dotnet --info > evidence/dotnet-info.txt
+          dotnet run --project IntelligenceChecks.csproj -c Release -- evidence | tee evidence/checks.txt
+          grep -Fx 'PASS ALL' evidence/checks.txt
+          test -s evidence/samples.json
+          test -s evidence/trace.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p05-intelligence-evidence
+          path: experiments/p05-intelligence/evidence/
+          if-no-files-found: warn
