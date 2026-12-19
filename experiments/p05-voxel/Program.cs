@@ -118,6 +118,44 @@ Cell[] Queries(int size)
         read.Output, surface.Output);
 }
 
+// Independently account for retained chunk payload from reference occupancy, including
+// negative positions. Correctness probes are not included in the paired timings.
+void VerifyMutationPasses(Voxel[] input, Voxel[] mutations, string label)
+{
+    IGrid reference = new ReferenceGrid();
+    IGrid candidate = new ChunkGrid();
+    void CheckState(string phase)
+    {
+        var expected = Ordered(reference);
+        long occupiedChunks = expected.Select(v => (
+            Math.Floor(v.Cell.X / 8.0), Math.Floor(v.Cell.Y / 8.0), Math.Floor(v.Cell.Z / 8.0)))
+            .Distinct().LongCount();
+        Check(expected.SequenceEqual(Ordered(candidate)), $"{label} material state {phase}");
+        Check(candidate.PayloadBytes == occupiedChunks * 528 &&
+              reference.PayloadBytes == expected.LongLength * 13, $"{label} independent payload accounting {phase}");
+    }
+    foreach (var v in input)
+    {
+        reference.Set(v.Cell, v.Material);
+        candidate.Set(v.Cell, v.Material);
+    }
+    CheckState("build");
+    foreach (var v in mutations)
+    {
+        reference.Set(v.Cell, v.Material);
+        candidate.Set(v.Cell, v.Material);
+    }
+    CheckState("first mutation pass");
+    var previous = Ordered(reference);
+    foreach (var v in mutations)
+    {
+        reference.Set(v.Cell, v.Material);
+        candidate.Set(v.Cell, v.Material);
+    }
+    CheckState("repeated mutation pass");
+    Check(previous.SequenceEqual(Ordered(reference)), $"{label} identical second pass is idempotent");
+}
+
 var samples = new List<Sample>();
 foreach (int size in new[] { 32, 64 })
 foreach (bool dense in new[] { false, true })
@@ -125,6 +163,7 @@ foreach (bool dense in new[] { false, true })
     var input = Fixture(size, dense);
     var mutations = Mutations(size);
     var queries = Queries(size);
+    VerifyMutationPasses(input, mutations, $"{size}/{dense}");
     for (int trial = -2; trial < 5; trial++)
     {
         var first = trial % 2 == 0 ? "reference" : "chunk";
