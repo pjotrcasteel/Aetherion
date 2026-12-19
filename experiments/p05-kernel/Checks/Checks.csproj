@@ -9,6 +9,7 @@
   <ItemGroup>
     <ProjectReference Include="../Contracts/Contracts.csproj" />
     <ProjectReference Include="../Owner/Owner.csproj" />
+    <ProjectReference Include="../AlternateOwner/AlternateOwner.csproj" />
     <ProjectReference Include="../Observer/Observer.csproj" />
     <ProjectReference Include="../Router/Router.csproj" />
   </ItemGroup>
