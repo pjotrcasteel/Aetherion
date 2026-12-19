@@ -2,6 +2,7 @@ namespace Aetherion.Experiments.Physics;
 
 readonly record struct Cell(int X,int Y,int Z)
 {
+    public override string ToString()=>$"{X},{Y},{Z}";
     public Cell Below=>this with{Z=Z-1};
     public Cell Above=>this with{Z=Z+1};
     public IEnumerable<Cell> Adjacent()
