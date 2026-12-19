@@ -1,14 +1,20 @@
 namespace CreatureFeasibility;
 
-public enum Profile { Grazer, Predator, Territorial }
 public enum Relevance { Dormant, Reduced, Detailed }
 public enum Intention { Graze, Patrol, Rest, Flee, Pursue, Investigate, Replan, Defend, Evade, SeekShelter, SeekFood }
 public enum Signal { ThreatSeen, ThreatLost, Disturbance, RouteBlocked, Hazard, Encounter, Approach, Quiet, SafeDormancy, RoutineCue }
 public readonly record struct Notice(int Id, Signal Kind, int Position);
-public sealed class Creature(int id, Profile profile)
+public sealed record BehaviorProfile(string Name, Intention Calm, Intention Threat, Intention Disturbance, bool SeeksFood)
+{
+    public static BehaviorProfile Grazer { get; } = new("Grazer",Intention.Graze,Intention.Flee,Intention.Flee,true);
+    public static BehaviorProfile Predator { get; } = new("Predator",Intention.Patrol,Intention.Pursue,Intention.Investigate,false);
+    public static BehaviorProfile Territorial { get; } = new("Territorial",Intention.Patrol,Intention.Defend,Intention.Investigate,false);
+    public static BehaviorProfile Default(int id) => (id%3) switch { 0=>Grazer,1=>Predator,_=>Territorial };
+}
+public sealed class Creature(int id, BehaviorProfile profile)
 {
     public int Id { get; } = id;
-    public Profile Profile { get; } = profile;
+    public BehaviorProfile Profile { get; } = profile;
     public int Position { get; private set; }
     public int? LastObservation { get; private set; }
     public int? LastThreat { get; private set; }
@@ -46,7 +52,7 @@ public sealed class Creature(int id, Profile profile)
                 if (urgentSource is Signal.Hazard or Signal.Encounter) break;
                 RetainedTarget = n.Position;
                 Urgent = true; urgentSource = Signal.ThreatSeen;
-                Intention = Profile == Profile.Predator ? Intention.Pursue : Profile == Profile.Territorial ? Intention.Defend : Intention.Flee;
+                Intention = Profile.Threat;
                 Relevance = Relevance.Detailed; break;
             case Signal.ThreatLost:
                 ThreatVisible = false;
@@ -54,7 +60,7 @@ public sealed class Creature(int id, Profile profile)
                 Relevance = Relevance.Detailed; break;
             case Signal.Disturbance:
                 LastObservation = n.Position; DisturbanceTarget = n.Position;
-                if (!Urgent) { RetainedTarget = n.Position; Intention = Profile == Profile.Grazer ? Intention.Flee : Intention.Investigate; }
+                if (!Urgent) { RetainedTarget = n.Position; Intention = Profile.Disturbance; }
                 Relevance = Relevance.Detailed; break;
             case Signal.RouteBlocked:
                 if (!Urgent) Intention = Intention.Replan;
@@ -75,7 +81,7 @@ public sealed class Creature(int id, Profile profile)
         if (activation && Relevance == Relevance.Detailed)
             MaxWakeLatency = Math.Max(MaxWakeLatency, tick - ActivatedAt!.Value);
     }
-    private Intention RoutineIntention() => Profile == Profile.Grazer ? Intention.Graze : Intention.Patrol;
+    private Intention RoutineIntention() => Profile.Calm;
     // Routine evaluation must not erase a retained response before an explicit resolution observation.
     public void Routine(int tick)
     {
@@ -84,7 +90,7 @@ public sealed class Creature(int id, Profile profile)
         // A bounded synthetic local observation query: a single supplied cue, never global world state.
         RoutineQueries++; LastRoutineTick = tick;
         Intention = routineCue < 0 ? Intention.SeekShelter :
-            routineCue > 0 && Profile == Profile.Grazer ? Intention.SeekFood : RoutineIntention();
+            routineCue > 0 && Profile.SeeksFood ? Intention.SeekFood : RoutineIntention();
     }
     // A movement observation is authoritative input, not a navigation or physics calculation.
     public void PositionObserved(int position) => Position = position;
@@ -104,11 +110,11 @@ public sealed class Simulation
     public int MaxWakeLatency => creatures.Max(c=>c.MaxWakeLatency);
     public int Tick { get; private set; }
     public Creature At(int id) => creatures[id];
-    public Simulation(int count, bool adaptive, int budget)
+    public Simulation(int count, bool adaptive, int budget, Func<int,BehaviorProfile>? profileFor = null)
     {
         if (count < 1 || budget < 1) throw new ArgumentOutOfRangeException();
         this.adaptive = adaptive; this.budget = budget;
-        creatures = Enumerable.Range(0,count).Select(id=>new Creature(id,(Profile)(id%3))).ToArray();
+        creatures = Enumerable.Range(0,count).Select(id=>new Creature(id,profileFor?.Invoke(id) ?? BehaviorProfile.Default(id))).ToArray();
     }
     public void Step(IReadOnlyList<Notice> observations)
     {

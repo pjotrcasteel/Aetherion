@@ -78,7 +78,12 @@ Check(reduced.At(16).Intention==Intention.SeekShelter && reduced.Tick-cueTick<=4
 trace.Add(new {optionalLagTicks=delayed,reducedLagTicks=reduced.Tick-cueTick-1,limitedQueries=limited.RoutineQueries,referenceQueries=reference.RoutineQueries,overlapState=limited.At(15).Snapshot(),reversedState=reversed.At(15).Snapshot()});
 File.WriteAllText(Path.Combine(dir,"trace.json"),JsonSerializer.Serialize(trace,new JsonSerializerOptions{WriteIndented=true}));
 
+var custom = new BehaviorProfile("Custom",Intention.Patrol,Intention.Flee,Intention.Defend,true);
+var customSim=new Simulation(2,true,1,_=>custom);
+customSim.Step(new[]{new Notice(0,Signal.Disturbance,6),new Notice(1,Signal.ThreatSeen,7)});
+Check(customSim.At(0).Profile==custom && customSim.At(0).Intention==Intention.Defend && customSim.At(1).Intention==Intention.Flee,"configured profile alters decisions without policy code changes");
 var samples = new List<object>();
+using var process = Process.GetCurrentProcess();
 foreach(int n in new[]{128,1024,8192})
 foreach(bool dense in new[]{false,true})
 {
@@ -97,16 +102,20 @@ foreach(bool dense in new[]{false,true})
             var priorVisits=sim.RoutineVisits;
             var priorDecisions=sim.RoutineDecisions;
             var priorQueries=sim.RoutineQueries;
+            process.Refresh();
+            var cpuBefore=process.TotalProcessorTime;
             var allocatedBefore=GC.GetAllocatedBytesForCurrentThread();
             var start=Stopwatch.GetTimestamp();
             foreach(var e in events) sim.Step(e);
             var elapsed=Stopwatch.GetElapsedTime(start).TotalMilliseconds;
             var allocated=GC.GetAllocatedBytesForCurrentThread()-allocatedBefore;
+            process.Refresh();
+            var processCpuMs=(process.TotalProcessorTime-cpuBefore).TotalMilliseconds;
             string state=sim.Snapshot();
             baseline??=state;
             Check(state==baseline,$"repeat/reference equivalence n={n} rep={rep}");
             Check(sim.Notices-priorNotices==events.Sum(e=>e.Length),"all mandatory events processed");
-            if(rep>=0) samples.Add(new{population=n,dense,rep,adaptive,elapsedMs=elapsed,allocatedBytes=allocated,routineVisits=sim.RoutineVisits-priorVisits,routineDecisions=sim.RoutineDecisions-priorDecisions,routineQueries=sim.RoutineQueries-priorQueries,notices=sim.Notices-priorNotices,sim.PeakRoutineVisits,sim.MaxWakeLatency});
+            if(rep>=0) samples.Add(new{population=n,dense,rep,adaptive,elapsedMs=elapsed,processCpuMs,allocatedBytes=allocated,routineVisits=sim.RoutineVisits-priorVisits,routineDecisions=sim.RoutineDecisions-priorDecisions,routineQueries=sim.RoutineQueries-priorQueries,notices=sim.Notices-priorNotices,sim.PeakRoutineVisits,sim.MaxWakeLatency});
         }
     }
 }
