@@ -2,8 +2,8 @@ namespace CreatureFeasibility;
 
 public enum Profile { Grazer, Predator, Territorial }
 public enum Relevance { Dormant, Reduced, Detailed }
-public enum Intention { Graze, Patrol, Rest, Flee, Pursue, Investigate, Replan, Defend, Evade }
-public enum Signal { ThreatSeen, ThreatLost, Disturbance, RouteBlocked, Hazard, Encounter, Approach, Quiet }
+public enum Intention { Graze, Patrol, Rest, Flee, Pursue, Investigate, Replan, Defend, Evade, SeekShelter, SeekFood }
+public enum Signal { ThreatSeen, ThreatLost, Disturbance, RouteBlocked, Hazard, Encounter, Approach, Quiet, SafeDormancy, RoutineCue }
 public readonly record struct Notice(int Id, Signal Kind, int Position);
 public sealed class Creature(int id, Profile profile)
 {
@@ -11,6 +11,10 @@ public sealed class Creature(int id, Profile profile)
     public Profile Profile { get; } = profile;
     public int Position { get; private set; }
     public int? LastObservation { get; private set; }
+    public int? LastThreat { get; private set; }
+    public int? HazardTarget { get; private set; }
+    public int? EncounterTarget { get; private set; }
+    public int? DisturbanceTarget { get; private set; }
     public bool ThreatVisible { get; private set; }
     public Relevance Relevance { get; private set; } = Relevance.Dormant;
     public Intention Intention { get; private set; } = Intention.Rest;
@@ -18,17 +22,29 @@ public sealed class Creature(int id, Profile profile)
     public int? ActivatedAt { get; private set; }
     private Signal? urgentSource;
     private bool hazardActive, encounterActive;
+    private int routineCue;
+    public int LastRoutineTick { get; private set; } = -1;
+    public int RoutineQueries { get; private set; }
+    public int MaxWakeLatency { get; private set; }
     public int? RetainedTarget { get; private set; }
     public bool Urgent { get; private set; }
     public void Observe(Notice n, int tick)
     {
         if (n.Id != Id) throw new InvalidOperationException("misrouted observation");
-        if (n.Kind != Signal.Quiet && Relevance != Relevance.Detailed) ActivatedAt = tick;
+        if (n.Kind == Signal.RoutineCue) { routineCue = n.Position; return; }
+        if (n.Kind == Signal.SafeDormancy)
+        {
+            if (!Urgent && !ThreatVisible && Relevance == Relevance.Reduced) Relevance = Relevance.Dormant;
+            return;
+        }
+        bool activation = n.Kind != Signal.Quiet && Relevance != Relevance.Detailed;
+        if (activation) ActivatedAt = tick;
         switch(n.Kind)
         {
             case Signal.ThreatSeen:
-                ThreatVisible = true; LastObservation = n.Position; RetainedTarget = n.Position;
+                ThreatVisible = true; LastObservation = n.Position; LastThreat = n.Position;
                 if (urgentSource is Signal.Hazard or Signal.Encounter) break;
+                RetainedTarget = n.Position;
                 Urgent = true; urgentSource = Signal.ThreatSeen;
                 Intention = Profile == Profile.Predator ? Intention.Pursue : Profile == Profile.Territorial ? Intention.Defend : Intention.Flee;
                 Relevance = Relevance.Detailed; break;
@@ -37,36 +53,42 @@ public sealed class Creature(int id, Profile profile)
                 if (urgentSource == Signal.ThreatSeen) { Urgent = false; urgentSource = null; Intention = Intention.Investigate; }
                 Relevance = Relevance.Detailed; break;
             case Signal.Disturbance:
-                LastObservation = n.Position; RetainedTarget = n.Position;
-                if (!Urgent) Intention = Profile == Profile.Grazer ? Intention.Flee : Intention.Investigate;
+                LastObservation = n.Position; DisturbanceTarget = n.Position;
+                if (!Urgent) { RetainedTarget = n.Position; Intention = Profile == Profile.Grazer ? Intention.Flee : Intention.Investigate; }
                 Relevance = Relevance.Detailed; break;
             case Signal.RouteBlocked:
                 if (!Urgent) Intention = Intention.Replan;
                 Relevance = Relevance.Detailed; Consequences++; break;
             case Signal.Hazard:
-                hazardActive = true; Urgent = true; urgentSource = Signal.Hazard; Intention = Intention.Evade; Relevance = Relevance.Detailed; Consequences++; break;
+                hazardActive = true; HazardTarget = n.Position; RetainedTarget = n.Position; Urgent = true; urgentSource = Signal.Hazard; Intention = Intention.Evade; Relevance = Relevance.Detailed; Consequences++; break;
             case Signal.Encounter:
-                encounterActive = true; Urgent = true;
-                if (!hazardActive) { urgentSource = Signal.Encounter; Intention = Intention.Defend; } Relevance = Relevance.Detailed; Consequences++; break;
+                encounterActive = true; EncounterTarget = n.Position; Urgent = true;
+                if (!hazardActive) { RetainedTarget = n.Position; urgentSource = Signal.Encounter; Intention = Intention.Defend; } Relevance = Relevance.Detailed; Consequences++; break;
             case Signal.Approach:
-                Relevance = Relevance.Detailed; Routine(); break;
+                Relevance = Relevance.Detailed; if (Intention == Intention.Rest) Intention = RoutineIntention(); break;
             case Signal.Quiet:
-                Urgent = false; hazardActive = false; encounterActive = false; urgentSource = null; ThreatVisible = false; RetainedTarget = null;
+                Urgent = false; hazardActive = false; encounterActive = false; urgentSource = null; ThreatVisible = false; RetainedTarget = null; HazardTarget = null; EncounterTarget = null;
                 Relevance = Relevance.Reduced;
                 Intention = RoutineIntention(); break;
             default: throw new ArgumentOutOfRangeException(nameof(n));
         }
-        Routine();
+        if (activation && Relevance == Relevance.Detailed)
+            MaxWakeLatency = Math.Max(MaxWakeLatency, tick - ActivatedAt!.Value);
     }
     private Intention RoutineIntention() => Profile == Profile.Grazer ? Intention.Graze : Intention.Patrol;
     // Routine evaluation must not erase a retained response before an explicit resolution observation.
-    public void Routine()
+    public void Routine(int tick)
     {
-        if (Intention == Intention.Rest && Relevance != Relevance.Dormant) Intention = RoutineIntention();
+        if (Relevance == Relevance.Dormant || Urgent) return;
+        if (Intention is not (Intention.Rest or Intention.Graze or Intention.Patrol or Intention.SeekShelter or Intention.SeekFood)) return;
+        // A bounded synthetic local observation query: a single supplied cue, never global world state.
+        RoutineQueries++; LastRoutineTick = tick;
+        Intention = routineCue < 0 ? Intention.SeekShelter :
+            routineCue > 0 && Profile == Profile.Grazer ? Intention.SeekFood : RoutineIntention();
     }
     // A movement observation is authoritative input, not a navigation or physics calculation.
     public void PositionObserved(int position) => Position = position;
-    public string Snapshot() => $"{Id}|{Profile}|{Position}|{LastObservation}|{ThreatVisible}|{Relevance}|{Intention}|{Consequences}|{RetainedTarget}|{Urgent}|{ActivatedAt}|{urgentSource}|{hazardActive}|{encounterActive}";
+    public string Snapshot() => $"{Id}|{Profile}|{Position}|{LastObservation}|{ThreatVisible}|{Relevance}|{Intention}|{Consequences}|{RetainedTarget}|{Urgent}|{ActivatedAt}|{urgentSource}|{hazardActive}|{encounterActive}|{routineCue}|{LastThreat}|{HazardTarget}|{EncounterTarget}|{DisturbanceTarget}";
 }
 public sealed class Simulation
 {
@@ -78,6 +100,8 @@ public sealed class Simulation
     public long RoutineDecisions { get; private set; }
     public long Notices { get; private set; }
     public int PeakRoutineVisits { get; private set; }
+    public long RoutineQueries => creatures.Sum(c => (long)c.RoutineQueries);
+    public int MaxWakeLatency => creatures.Max(c=>c.MaxWakeLatency);
     public int Tick { get; private set; }
     public Creature At(int id) => creatures[id];
     public Simulation(int count, bool adaptive, int budget)
@@ -98,8 +122,8 @@ public sealed class Simulation
             var c = creatures[id];
             RoutineVisits++;
             bool due = !adaptive || c.Relevance == Relevance.Detailed ||
-                (c.Relevance == Relevance.Reduced && ((Tick / Math.Max(1,(creatures.Length+budget-1)/budget)) + id)%4 == 0);
-            if (due) { c.Routine(); RoutineDecisions++; }
+                (c.Relevance == Relevance.Reduced && (c.LastRoutineTick < 0 || Tick - c.LastRoutineTick >= 4*Math.Max(1,(creatures.Length+budget-1)/budget)));
+            if (due) { c.Routine(Tick); RoutineDecisions++; }
             if(adaptive) cursor=(cursor+1)%creatures.Length;
         }
         Tick++;
