@@ -55,3 +55,17 @@ Owner approved the provisional experimental runtime direction and P05.2a scope o
 ## P05.2d native graphics evidence and remaining gate (2026-12-11)
 
 [PR #298](https://github.com/pjotrcasteel/Aetherion/pull/298): all four CI checks passed at `6a2713b834dd0d9665450e5e00635a754099c4b4`. Native iOS [run 48672225963](https://github.com/pjotrcasteel/Aetherion/actions/runs/48672225963) and [artifact 16469480820](https://github.com/pjotrcasteel/Aetherion/actions/runs/48672225963/artifacts/16469480820) independently checked. Same shared geometry and prepared atlas as Android; exact native depth reversal, repeated render, resource recreation and quality restoration on each backend. Android uses actual emulator touch and context recreation, iOS has a preview gesture but no automated touch evidence; cold process relaunch test pending, not equivalent to OS suspension. Actual device performance, continuous native rendering, thermal behavior and independent review remain open; no cross-runner FPS comparison. Static browser subpath/input feasibility already exercised by browser CI; actual Pages deployment requires authorization. No final backend choice or P05 exit yet.
+
+
+## P05.2e — Comparative assessment (2026-12-12)
+
+Owner accepted P05.2d and progression towards P05.3. [PR #298](https://github.com/pjotrcasteel/Aetherion/pull/298) merged as `b52d7414ab965235e95a3542889c5bffbf9daa77`, issue #297 closed, branch deleted. Exact tested head `7eaa84b11b8a0e1f847b1a5e394732813d98cc7f`, identical merge tree. All four checks passed: [iOS 48903700258](https://github.com/pjotrcasteel/Aetherion/actions/runs/48903700258), [Android 48903700406](https://github.com/pjotrcasteel/Aetherion/actions/runs/48903700406), [browser 48903700350](https://github.com/pjotrcasteel/Aetherion/actions/runs/48903700350), [runtime 48903700248](https://github.com/pjotrcasteel/Aetherion/actions/runs/48903700248). 117 headless assertions. iOS artifact 16584834861, SHA256 b0457edcdcfa7cd58794317be0b15d15c7d1f2051df87cc0bcd154c957677323; nine exact cold-relaunch frame comparisons and real screen checks. See final PR evidence comment. Independent review unavailable, self-review and server merge gate used.
+
+| Candidate | Verified evidence | Limitations |
+| --- | --- | --- |
+| Canvas 2D reference | Same C# geometry, portrait input, negative depth control | Painter ordering and high face-count cost |
+| WebGL 2 | Depth, textures, lighting, local mutation/culling/packing; actual static HTTP /Aetherion/ and touch/resize | Desktop software renderer, substantial mutation latency; no public Pages deployment |
+| Android GLES | Shared 51,584-face grove, 174 sprites, nearest textures, cosmetic lighting and context reconstruction | x64 emulator; ARM64 packaged not physically run |
+| iOS Metal | Shared geometry/atlas, depth reversal, lighting toggle, exact resource recreation and cold process relaunch | ARM64 simulator/offscreen diagnostic, not continuous gameplay renderer |
+
+Retain .NET 10 shared C# and these backend candidates for experiments; no final production commitment or FPS ranking across unlike runners. Actual physical-device, thermal/sustained performance, iOS automated touch and suspension/resumption explicitly deferred by owner to P05.9 (or earlier if blocker); public Pages deployment separately authorized only. Comparative feasibility record complete for bounded experiment, not final technology selection. P05.3 now authorized: [issue #299](https://github.com/pjotrcasteel/Aetherion/issues/299). No production code/Work until explicit P10.
