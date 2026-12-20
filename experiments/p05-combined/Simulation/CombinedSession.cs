@@ -54,6 +54,7 @@ public sealed class AdaptiveQuality(bool enabled)
 
 public sealed record FrameSample(int Frame,int Tick,int ElapsedUs,int Steps,long DebtUs,bool Pressure,int Profile,
     long GenerationUs,long ImpactUs,long BodiesUs,long FluidUs,long IntelligenceUs,long PersistenceUs,long OptionalUs,long PresentUs,long TotalUs,long AllocatedBytes,int OptionalCount);
+public sealed record PresentationPacket(int[] Voxels,int[] Effects);
 public sealed record FrameResult(int Tick,int Profile,long DebtUs,int Destroyed,int FluidVolume,int Pending,int[] Voxels,int[] Effects,FrameSample Sample);
 
 // Composition of bounded prior probes, not a production engine integration. Generation is a neighboring
@@ -109,13 +110,40 @@ public sealed class CombinedSession
     {
         foreach(byte b in bytes)state=unchecked((state^b)*16777619u);return state;
     }
-    public FrameResult Advance(int elapsedUs,bool injectedPressure=false)
+    // Legacy rule stays unchanged so the original physical report remains replayable.
+    public FrameResult Advance(int elapsedUs,bool injectedPressure=false)=>AdvanceCore(elapsedUs,injectedPressure,25_000);
+    // Calibrated pressure is relative to observed idle host cadence; absolute pacing is reported separately.
+    public static int CalibratePressure(int[] idleIntervalsUs)
+    {
+        if(idleIntervalsUs.Length<10||idleIntervalsUs.Any(i=>i<=0||i>2_000_000))throw new ArgumentException("invalid idle cadence sample");
+        var ordered=idleIntervalsUs.Order().ToArray();
+        int p95=ordered[(int)Math.Ceiling(ordered.Length*0.95)-1];
+        return Math.Clamp(p95+5_000,25_000,100_000);
+    }
+    public FrameResult AdvanceCalibrated(int elapsedUs,bool injectedPressure,int pressureThresholdUs)
+    {
+        if(pressureThresholdUs is <25_000 or >100_000)throw new ArgumentOutOfRangeException(nameof(pressureThresholdUs));
+        return AdvanceCore(elapsedUs,injectedPressure,pressureThresholdUs);
+    }
+    public PresentationPacket Preview()=>new(Voxels(),Effects(1024));
+    private int[] Effects(int count)
+    {
+        var effects=new int[count*2];
+        for(int p=0;p<count;p++)
+        {
+            uint h=Fields.Hash(17,p,tick,91);effects[2*p]=(int)(h%256);effects[2*p+1]=(int)((h>>16)%128);
+        }
+        return effects;
+    }
+    private int[] Voxels()=>physics.Occupancy.Where(p=>p.Cell.X<=35&&p.Cell.Y==2)
+        .OrderBy(p=>p.Cell.Z).ThenBy(p=>p.Cell.X).SelectMany(p=>new[]{p.Cell.X,p.Cell.Z,(int)p.Voxel.Material,p.Body?1:0}).ToArray();
+    private FrameResult AdvanceCore(int elapsedUs,bool injectedPressure,int pressureThresholdUs)
     {
         if(faulted || clock.Paused || frame>=MaxFrames) throw new InvalidOperationException("session not runnable (paused, faulted or sample bound reached)");
         int ticks=clock.Advance(elapsedUs);
         long all=Stopwatch.GetTimestamp(),allocation=GC.GetAllocatedBytesForCurrentThread();
         long generationUs=0,impactUs=0,bodiesUs=0,fluidUs=0,intelligenceUs=0,persistenceUs=0;
-        bool pressure=injectedPressure||elapsedUs>25_000||clock.DebtUs>=FrameClock.TickUs;
+        bool pressure=injectedPressure||elapsedUs>pressureThresholdUs||clock.DebtUs>=FrameClock.TickUs;
         quality.Observe(pressure);
         try
         {
@@ -172,14 +200,9 @@ public sealed class CombinedSession
         catch { faulted=true;throw; }
         // Profile scales only optional decorative sampling. Never remove/render-substitute protected voxel cells.
         long start=Stopwatch.GetTimestamp();
-        var effects=new int[quality.OptionalSamples*2];
-        for(int p=0;p<quality.OptionalSamples;p++)
-        {
-            uint h=Fields.Hash(17,p,tick,91);effects[2*p]=(int)(h%256);effects[2*p+1]=(int)((h>>16)%128);
-        }
+        var effects=Effects(quality.OptionalSamples);
         long optionalUs=Micros(start);start=Stopwatch.GetTimestamp();
-        int[] voxels=physics.Occupancy.Where(p=>p.Cell.X<=35&&p.Cell.Y==2)
-            .OrderBy(p=>p.Cell.Z).ThenBy(p=>p.Cell.X).SelectMany(p=>new[]{p.Cell.X,p.Cell.Z,(int)p.Voxel.Material,p.Body?1:0}).ToArray();
+        int[] voxels=Voxels();
         long presentUs=Micros(start);
         var sample=new FrameSample(++frame,tick,elapsedUs,ticks,clock.DebtUs,pressure,quality.Level,generationUs,impactUs,bodiesUs,fluidUs,intelligenceUs,persistenceUs,optionalUs,presentUs,Micros(all),GC.GetAllocatedBytesForCurrentThread()-allocation,quality.OptionalSamples);
         samples.Add(sample);

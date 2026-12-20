@@ -8,10 +8,10 @@
     <header><span>AETHERION · P05.9</span><h1>Combined load diagnostic</h1><p>Actual C# fixed-step workload. Mobile validation is not yet accepted.</p></header>
     <canvas id="stage" width="320" height="160" aria-label="Destructible voxel bridge diagnostic"></canvas>
     <div id="status" role="status" data-ready="false">Loading C#…</div>
-    <div class="controls"><button id="start">Start 5-minute run</button><button id="pause" disabled>Pause</button><button id="export" disabled>Export evidence</button></div>
+    <div class="controls"><button id="calibrate">Start 50-second calibration</button><button id="start">Start 5-minute run (legacy pressure)</button><button id="pause" disabled>Pause</button><button id="export" disabled>Export evidence</button></div>
     <label><input id="pressure" type="checkbox" checked /> Inject periodic optional-work pressure</label>
     <label for="device">Device model, OS version, thermal context (operator observation)</label><textarea id="device" rows="3" placeholder="Physical device model, OS, power state, case and temperature context"></textarea>
-    <small>Touch the stage to mark a presentation-only input. Background the app and reopen to exercise visibility suspension. Reports contain observed callback intervals, C# workload timings and input/lifecycle records, not GPU or thermal measurements.</small>
+    <small>Touch the stage to mark a presentation-only input. Background the app and reopen to exercise visibility suspension. Reports contain observed callback intervals, C# workload timings and input/lifecycle records, not GPU or thermal measurements. Export writes a local JSON file; on iPhone check Safari Downloads or Files → Downloads. Nothing is sent to a server.</small>
 </div>
 @code {
     private IJSObjectReference? module;
@@ -26,6 +26,9 @@
     }
     [JSInvokable] public void Start(){session=new CombinedSession(true);touches.Clear();}
     [JSInvokable] public FrameResult Advance(int elapsedUs,bool pressure)=>session!.Advance(elapsedUs,pressure);
+    [JSInvokable] public PresentationPacket Preview()=>session!.Preview();
+    [JSInvokable] public int CalibratePressure(int[] intervals)=>CombinedSession.CalibratePressure(intervals);
+    [JSInvokable] public FrameResult AdvanceCalibrated(int elapsedUs,bool pressure,int threshold)=>session!.AdvanceCalibrated(elapsedUs,pressure,threshold);
     [JSInvokable] public void Pause()=>session!.Pause();
     [JSInvokable] public void Resume()=>session!.Resume();
     [JSInvokable] public void Touch(int x,int y,string pointerType){if(session is not null)touches.Add($"{session.Tick},{x},{y},{(pointerType is "touch" or "mouse" or "pen"?pointerType:"other")}");}

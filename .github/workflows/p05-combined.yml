@@ -35,6 +35,8 @@ jobs:
           uname -a > evidence/os.txt
           dotnet run --project Checks -c Release -- evidence | tee evidence/checks.txt
           grep -Fx 'PASS ALL' evidence/checks.txt
+          node browser-lifecycle-test.mjs | tee evidence/browser-lifecycle-unit.txt
+          dotnet run --project Checks -c Release -- --replay evidence/calibrated-synthetic.json aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa | tee evidence/calibration-replay-unit.txt
       - name: Publish interpreted C# browser diagnostic
         run: |
           set -euo pipefail
