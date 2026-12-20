@@ -1,0 +1,42 @@
+name: P05 Persistence feasibility
+on:
+  pull_request:
+    paths:
+      - 'experiments/p05-persistence/**'
+      - '.github/workflows/p05-persistence.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  persistence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+        working-directory: experiments/p05-persistence
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.404'
+      - name: Validate persistence experiment
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          git rev-parse HEAD > evidence/source-sha.txt
+          dotnet --info > evidence/dotnet-info.txt
+          dotnet run --project PersistenceChecks.csproj -c Release -- evidence | tee evidence/checks.txt
+          grep -Fx 'PASS ALL' evidence/checks.txt
+          test -s evidence/samples.json
+          test -s evidence/trace.json
+          test -s evidence/environment.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p05-persistence-evidence
+          path: experiments/p05-persistence/evidence/
+          if-no-files-found: warn
