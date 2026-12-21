@@ -35,7 +35,7 @@ internal sealed class GlesRenderer(NativeDiagnostic diagnostic,Action<NativeStat
         var now=NativeDiagnostic.TimestampUs();
         var result=diagnostic.Frame(now,width,height,Draw);
         bool terminal=result.Completed||result.Error is not null;
-        if((terminal&&!terminalReported)||(!terminal&&now-lastUi>=1_000_000)){terminalReported=terminal;lastUi=now;status(result);}
+        if((terminal&&!terminalReported)||(!terminal&&now-lastUi>=2_000_000)){terminalReported=terminal;lastUi=now;status(result);}
     }
     private bool Draw(NativeGeometry geometry)
     {

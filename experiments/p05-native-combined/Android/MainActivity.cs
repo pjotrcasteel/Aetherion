@@ -9,7 +9,7 @@ using Aetherion.Experiments.Combined;
 
 namespace Aetherion.Experimental.NativeAndroid;
 
-[Activity(Name="org.aetherion.nativecombined.MainActivity", MainLauncher=true, Exported=true, Label="Aetherion native combined", ScreenOrientation=ScreenOrientation.Portrait)]
+[Activity(Name="org.aetherion.nativecombined.MainActivity", MainLauncher=true, Exported=true, Label="Aetherion native combined", Theme="@android:style/Theme.Material.NoActionBar", ScreenOrientation=ScreenOrientation.Portrait)]
 public sealed class MainActivity:Activity
 {
     private const int ExportRequest=91;
@@ -23,10 +23,20 @@ public sealed class MainActivity:Activity
     {
         base.OnCreate(state);Window!.AddFlags(WindowManagerFlags.KeepScreenOn);
         var root=new LinearLayout(this){Orientation=Orientation.Vertical};
-        label=new TextView(this){Text="Aetherion P05.9 — native GLES2\nFive-minute collection; touch stage and background/resume."};
+        root.SetBackgroundColor(Android.Graphics.Color.Rgb(26,29,32));
+        // API 35+ enforces edge-to-edge for the targeted SDK. Use actual stable system-bar
+        // and cutout insets, not a guessed status-bar height. Older platforms keep the normal
+        // decor-fitted content layout (including their default display-cutout handling).
+        if(OperatingSystem.IsAndroidVersionAtLeast(30))
+        {
+            if(!OperatingSystem.IsAndroidVersionAtLeast(35))Window.SetDecorFitsSystemWindows(false);
+            root.SetOnApplyWindowInsetsListener(new SafeAreaInsets());
+        }
+        label=new TextView(this){TextSize=14,Text="Aetherion P05.9 — native GLES2\nFive-minute collection; touch stage and background/resume."};
+        label.SetTextColor(Android.Graphics.Color.White);
         var export=new Button(this){Text="Export local evidence"};
         export.Click+=(_,_)=>Export();root.AddView(label);root.AddView(export);
-        surface=new GLSurfaceView(this);surface.SetEGLContextClientVersion(2);surface.SetEGLConfigChooser(8,8,8,8,0,0);
+        surface=new GLSurfaceView(this){ContentDescription="Native GLES preview",ImportantForAccessibility=ImportantForAccessibility.Yes};surface.SetEGLContextClientVersion(2);surface.SetEGLConfigChooser(8,8,8,8,0,0);
         renderer=new GlesRenderer(diagnostic,Status);surface.SetRenderer(renderer);
         surface.Touch+=(_,args)=>
         {
@@ -35,7 +45,24 @@ public sealed class MainActivity:Activity
                 diagnostic.Touch(Math.Clamp(e.GetX()/surface.Width,0f,1f),Math.Clamp(e.GetY()/surface.Height,0f,1f),"touch");
             args.Handled=true;
         };
-        root.AddView(surface,new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MatchParent,0,1));SetContentView(root);
+        root.AddView(surface,new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MatchParent,0,1));SetContentView(root);root.RequestApplyInsets();
+    }
+    private sealed class SafeAreaInsets:Java.Lang.Object,View.IOnApplyWindowInsetsListener
+    {
+        public WindowInsets OnApplyWindowInsets(View? view,WindowInsets? insets)
+        {
+            ArgumentNullException.ThrowIfNull(insets);
+            if(view is not null&&OperatingSystem.IsAndroidVersionAtLeast(30))
+            {
+                var safe=insets.GetInsetsIgnoringVisibility(WindowInsets.Type.SystemBars()|WindowInsets.Type.DisplayCutout());
+                if(view.PaddingLeft!=safe.Left||view.PaddingTop!=safe.Top||view.PaddingRight!=safe.Right||view.PaddingBottom!=safe.Bottom)
+                {
+                    view.SetPadding(safe.Left,safe.Top,safe.Right,safe.Bottom);
+                    Android.Util.Log.Info("AETH_NATIVE_UI",$"SAFE_INSETS|{safe.Left}|{safe.Top}|{safe.Right}|{safe.Bottom}");
+                }
+            }
+            return insets;
+        }
     }
     private void Status(NativeStatus s)=>RunOnUiThread(()=>
     {
