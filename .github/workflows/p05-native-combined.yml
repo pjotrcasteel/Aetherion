@@ -26,6 +26,7 @@ jobs:
       - run: |
           mkdir -p evidence/checks
           git rev-parse HEAD > evidence/checks/source-sha.txt
+          test "$(dotnet --version)" = 10.0.404
           dotnet --info > evidence/checks/dotnet.txt
           dotnet run --project ../p05-combined/Checks -c Release -- "$PWD/evidence/checks/combined" | tee evidence/checks/combined.log
           dotnet run --project Checks -c Release -- "$PWD/evidence/checks/native" | tee evidence/checks/native.log
@@ -46,6 +47,10 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
+      - name: Isolate SDK and workload installation
+        run: |
+          echo "DOTNET_INSTALL_DIR=$RUNNER_TEMP/aetherion-native-dotnet" >> "$GITHUB_ENV"
+          echo "DOTNET_ROOT=$RUNNER_TEMP/aetherion-native-dotnet" >> "$GITHUB_ENV"
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '10.0.404'
@@ -56,6 +61,10 @@ jobs:
       - run: |
           mkdir -p evidence/android
           git rev-parse HEAD > evidence/android/source-sha.txt
+          test "$(command -v dotnet)" = "$DOTNET_INSTALL_DIR/dotnet"
+          test "$(dotnet --version)" = 10.0.404
+          dotnet --list-sdks | tee evidence/android/sdks.txt
+          test "$(wc -l < evidence/android/sdks.txt | tr -d '[:space:]')" = 1
           dotnet --info > evidence/android/dotnet.txt
           java -version 2> evidence/android/java.txt
           dotnet workload install android --skip-manifest-update
@@ -103,6 +112,10 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
+      - name: Isolate SDK and workload installation
+        run: |
+          echo "DOTNET_INSTALL_DIR=$RUNNER_TEMP/aetherion-native-dotnet" >> "$GITHUB_ENV"
+          echo "DOTNET_ROOT=$RUNNER_TEMP/aetherion-native-dotnet" >> "$GITHUB_ENV"
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '10.0.404'
@@ -118,6 +131,10 @@ jobs:
           echo "DEVELOPER_DIR=$DEVELOPER_DIR" >> "$GITHUB_ENV"
           xcodebuild -version | tee evidence/ios/xcode.txt
           grep -Fx 'Xcode 27.2' evidence/ios/xcode.txt
+          test "$(command -v dotnet)" = "$DOTNET_INSTALL_DIR/dotnet"
+          test "$(dotnet --version)" = 10.0.404
+          dotnet --list-sdks | tee evidence/ios/sdks.txt
+          test "$(wc -l < evidence/ios/sdks.txt | tr -d '[:space:]')" = 1
           dotnet --info > evidence/ios/dotnet.txt
           dotnet workload install ios --version 10.0.404
           dotnet workload list > evidence/ios/workloads.txt

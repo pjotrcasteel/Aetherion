@@ -5,5 +5,5 @@
     <SupportedOSPlatformVersion>15.0</SupportedOSPlatformVersion><ApplicationId>org.aetherion.nativecombined.ios</ApplicationId><ApplicationTitle>Aetherion native combined</ApplicationTitle><ApplicationVersion>1</ApplicationVersion><ApplicationDisplayVersion>0.1</ApplicationDisplayVersion>
     <JsonSerializerIsReflectionEnabledByDefault>true</JsonSerializerIsReflectionEnabledByDefault><SourceSha Condition="'$(SourceSha)'==''">unavailable</SourceSha>
   </PropertyGroup>
-  <ItemGroup><ProjectReference Include="../Simulation/Simulation.csproj" /><AssemblyMetadata Include="SourceSha" Value="$(SourceSha)" /><TrimmerRootAssembly Include="Simulation" /></ItemGroup>
+  <ItemGroup><ProjectReference Include="../Simulation/Simulation.csproj" /><AssemblyMetadata Include="SourceSha" Value="$(SourceSha)" /><TrimmerRootAssembly Include="Simulation" RootMode="All" /></ItemGroup>
 </Project>

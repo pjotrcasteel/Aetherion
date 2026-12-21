@@ -7,5 +7,5 @@
     <AndroidPackageFormats>apk</AndroidPackageFormats><AndroidKeyStore>false</AndroidKeyStore><JsonSerializerIsReflectionEnabledByDefault>true</JsonSerializerIsReflectionEnabledByDefault>
     <SourceSha Condition="'$(SourceSha)'==''">unavailable</SourceSha>
   </PropertyGroup>
-  <ItemGroup><ProjectReference Include="../Simulation/Simulation.csproj" /><AssemblyMetadata Include="SourceSha" Value="$(SourceSha)" /><TrimmerRootAssembly Include="Simulation" /></ItemGroup>
+  <ItemGroup><ProjectReference Include="../Simulation/Simulation.csproj" /><AssemblyMetadata Include="SourceSha" Value="$(SourceSha)" /><TrimmerRootAssembly Include="Simulation" RootMode="All" /></ItemGroup>
 </Project>
