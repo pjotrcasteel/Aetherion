@@ -15,6 +15,7 @@ public sealed class SceneDelegate:UIWindowSceneDelegate
     private MetalRenderer? renderer;
     private UILabel? label;
     private UIViewController? controller;
+    private bool smokeExported;
     public override UIWindow? Window {get;set;}
     public override void WillConnect(UIScene scene,UISceneSession session,UISceneConnectionOptions connectionOptions)
     {
@@ -38,21 +39,30 @@ public sealed class SceneDelegate:UIWindowSceneDelegate
         catch(Exception ex){diagnostic.Fail("Metal setup: "+ex.Message);Status(diagnostic.Status());}
         Window=new UIWindow(windowScene){RootViewController=controller};Window.MakeKeyAndVisible();
     }
-    public override void DidBecomeActive(UIScene scene){diagnostic.Resume("iOS scene didBecomeActive");if(surface is not null)surface.Paused=false;}
+    public override void DidBecomeActive(UIScene scene){diagnostic.Resume("iOS scene didBecomeActive");if(surface is not null&&!diagnostic.Status().Paused)surface.Paused=false;}
     public override void WillResignActive(UIScene scene){if(surface is not null)surface.Paused=true;diagnostic.Pause("iOS scene willResignActive");Status(diagnostic.Status());}
-    public override void DidEnterBackground(UIScene scene){if(surface is not null)surface.Paused=true;diagnostic.Pause("iOS scene didEnterBackground");}
+    public override void DidEnterBackground(UIScene scene){if(surface is not null)surface.Paused=true;diagnostic.Pause("iOS scene didEnterBackground");diagnostic.MarkBackground("iOS scene didEnterBackground");}
     public override void DidDisconnect(UIScene scene){if(surface is not null)surface.Paused=true;diagnostic.Pause("iOS scene didDisconnect");}
     private void Status(NativeStatus s)=>label?.BeginInvokeOnMainThread(()=>
     {
+        if(!smokeExported&&s.ActiveUs>=3_000_000&&NSProcessInfo.ProcessInfo.Arguments.Contains("--native-smoke"))
+        {
+            smokeExported=true;
+            try{WriteReport("native-smoke.json");}catch(Exception ex){diagnostic.Fail("Smoke export: "+ex.Message);}
+        }
         if(label is not null)label.Text=$"Aetherion P05.9 — Metal\nTick {s.Tick} · profile {s.Profile}/2 · {s.ActiveUs/1_000_000}/300 s · debt {s.DebtUs} µs\nDestroyed {s.Destroyed} · "+(s.Error is not null?"FAILED: "+s.Error:s.Completed?"COLLECTION COMPLETE — export (not acceptance)":s.Paused?"Paused":"Running");
     });
+    private string WriteReport(string name)
+    {
+        var bytes=diagnostic.Export(NativeDiagnostic.SourceSha(typeof(SceneDelegate).Assembly),"ios",UIDevice.CurrentDevice.Model,UIDevice.CurrentDevice.SystemVersion,renderer?.RendererDescription??"Metal unavailable");
+        var folder=Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);if(string.IsNullOrEmpty(folder))throw new IOException("Documents unavailable");Directory.CreateDirectory(folder);
+        var path=Path.Combine(folder,name);File.WriteAllBytes(path+".tmp",bytes);File.Move(path+".tmp",path,true);return path;
+    }
     private void Export(UIButton button)
     {
         try
         {
-            var bytes=diagnostic.Export(NativeDiagnostic.SourceSha(typeof(SceneDelegate).Assembly),"ios",UIDevice.CurrentDevice.Model,UIDevice.CurrentDevice.SystemVersion,renderer?.Description??"Metal unavailable");
-            var folder=Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);if(string.IsNullOrEmpty(folder))throw new IOException("Documents unavailable");Directory.CreateDirectory(folder);
-            var path=Path.Combine(folder,"aetherion-p059-native-ios.json");File.WriteAllBytes(path+".tmp",bytes);File.Move(path+".tmp",path,true);
+            var path=WriteReport("aetherion-p059-native-ios.json");
             var share=new UIActivityViewController(new NSObject[]{NSUrl.FromFilename(path)},null);if(share.PopoverPresentationController is { } popover){popover.SourceView=button;popover.SourceRect=button.Bounds;}controller!.PresentViewController(share,true,null);
         }
         catch(Exception ex){if(label is not null)label.Text="Export failed: "+ex.Message;}

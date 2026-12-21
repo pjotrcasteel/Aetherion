@@ -16,17 +16,18 @@ internal static class NativeReplay
         Require(rows.Length>0&&rows.Length<=72_000,"frame count outside bound");
         var lifecycle=report.GetProperty("lifecycle").EnumerateArray().ToArray();var touches=report.GetProperty("touches").EnumerateArray().ToArray();
         var session=new CombinedSession(true);bool paused=true,reset=true;session.Pause();
-        int frame=0,li=0,ti=0,submitted=0;long elapsed=0;(float X,float Y)? marker=null;
+        int frame=0,li=0,ti=0,submitted=0;long elapsed=0,lastTimestamp=0;(float X,float Y)? marker=null;
         void Boundary()
         {
             while(li<lifecycle.Length&&lifecycle[li].GetProperty("frame").GetInt32()==frame)
             {
                 var e=lifecycle[li++];Require(e.GetProperty("tick").GetInt32()==session.Tick&&e.GetProperty("debt_us").GetInt64()==session.DebtUs,"lifecycle boundary mismatch");
                 Require(!string.IsNullOrWhiteSpace(e.GetProperty("reason").GetString()),"missing lifecycle reason");
+                long timestamp=e.GetProperty("timestamp_us").GetInt64();Require(timestamp>=lastTimestamp,"nonmonotonic lifecycle");lastTimestamp=timestamp;
                 string? type=e.GetProperty("event").GetString();
                 if(type=="resume"&&paused){paused=false;reset=true;session.Resume();}
                 else if(type=="pause"&&!paused){paused=true;reset=true;session.Pause();}
-                else throw new InvalidDataException("invalid lifecycle sequence");
+                else if(type!="background"||!paused)throw new InvalidDataException("invalid lifecycle sequence");
             }
             while(ti<touches.Length&&touches[ti].GetProperty("frame").GetInt32()==frame)
             {
@@ -40,7 +41,7 @@ internal static class NativeReplay
         foreach(var f in report.GetProperty("native_frames").EnumerateArray())
         {
             Boundary();Require(!paused&&frame<rows.Length&&elapsed<NativeDiagnostic.TargetUs,"frame outside active collection");
-            int interval=f.GetProperty("interval_us").GetInt32();Require(interval>=0&&interval<=2_000_000&&(!reset||interval==0),"invalid callback or resumed interval");reset=false;
+            int interval=f.GetProperty("interval_us").GetInt32();Require(interval>=0&&interval<=2_000_000&&(!reset||interval==0),"invalid callback or resumed interval");long timestamp=f.GetProperty("timestamp_us").GetInt64();Require(timestamp>=lastTimestamp&&(reset||timestamp-lastTimestamp==interval),"nonmonotonic callback timestamp or interval mismatch");lastTimestamp=timestamp;reset=false;
             elapsed+=interval;bool injected=elapsed/1_000_000%60 is >=20 and <40;
             var r=session.AdvanceCalibrated(interval,injected,NativeDiagnostic.PressureThresholdUs);
             int width=f.GetProperty("width").GetInt32(),height=f.GetProperty("height").GetInt32();Require(width>0&&height>0&&width<=16_384&&height<=16_384,"invalid viewport");

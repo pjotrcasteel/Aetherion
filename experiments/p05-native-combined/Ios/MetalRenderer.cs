@@ -13,10 +13,9 @@ internal sealed class MetalRenderer:MTKViewDelegate
     private readonly IMTLRenderPipelineState pipeline;
     private readonly NativeDiagnostic diagnostic;
     private readonly Action<NativeStatus> status;
-    private NativeGeometry? previous;
     private long lastUi;
     private bool terminalReported;
-    public string Description=>"Metal | "+device.Name;
+    public string RendererDescription=>"Metal | "+device.Name;
     public MetalRenderer(IMTLDevice device,MTKView view,NativeDiagnostic diagnostic,Action<NativeStatus> status)
     {
         this.device=device;this.diagnostic=diagnostic;this.status=status;
@@ -39,13 +38,9 @@ internal sealed class MetalRenderer:MTKViewDelegate
     public override void Draw(MTKView view)
     {
         int width=(int)view.DrawableSize.Width,height=(int)view.DrawableSize.Height;if(width<=0||height<=0)return;
-        var before=diagnostic.Status();long now=NativeDiagnostic.TimestampUs();
-        var result=diagnostic.Frame(now,width,height,geometry=>{previous=geometry;return Submit(view,geometry);});
-        if((before.Completed||before.Paused)&&previous is not null&&result.Error is null)
-        {
-            try{Submit(view,previous);}catch(Exception ex){diagnostic.Fail("Metal redraw: "+ex.Message);result=diagnostic.Status();}
-        }
-        bool terminal=result.Completed||result.Error is not null;if((terminal&&!terminalReported)||(!terminal&&now-lastUi>=1_000_000)){terminalReported=terminal;lastUi=now;status(result);}
+        long now=NativeDiagnostic.TimestampUs();
+        var result=diagnostic.Frame(now,width,height,geometry=>Submit(view,geometry));
+        bool terminal=result.Completed||result.Error is not null;if(terminal)view.Paused=true;if((terminal&&!terminalReported)||(!terminal&&now-lastUi>=1_000_000)){terminalReported=terminal;lastUi=now;status(result);}
     }
     private bool Submit(MTKView view,NativeGeometry geometry)
     {

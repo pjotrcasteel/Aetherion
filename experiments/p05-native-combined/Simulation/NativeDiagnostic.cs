@@ -42,7 +42,7 @@ public sealed record NativeGeometry(float[] Vertices,int VoxelCount,int Optional
         return new(vertices,voxels,effects);
     }
 }
-public sealed record NativeFrame(int Frame,int Tick,int IntervalUs,long ActiveUs,int Profile,long DebtUs,bool Injected,bool CadencePressure,bool DebtPressure,bool Miss60,bool Miss30,int Width,int Height,long GeometryUs,long SubmitUs,bool Submitted,int Vertices);
+public sealed record NativeFrame(int Frame,int Tick,long TimestampUs,int IntervalUs,long ActiveUs,int Profile,long DebtUs,bool Injected,bool CadencePressure,bool DebtPressure,bool Miss60,bool Miss30,int Width,int Height,long GeometryUs,long SubmitUs,bool Submitted,int Vertices);
 public sealed record NativeStatus(int Tick,int Profile,long ActiveUs,long DebtUs,bool Paused,bool Completed,string? Error,int Destroyed);
 
 // Platform adapters own API submission only. All protected work, clocks, input evidence and export share this synchronized host.
@@ -53,7 +53,9 @@ public sealed class NativeDiagnostic
     private readonly object gate=new();
     private readonly CombinedSession session=new(true);
     private readonly List<NativeFrame> frames=[];
-    private readonly List<(string Event,string Reason,int Frame,int Tick,long Debt)> lifecycle=[];
+    private readonly List<(string Event,string Reason,int Frame,int Tick,long Debt,long Timestamp)> lifecycle=[];
+    private readonly Func<long> clock;
+    private long eventTimestamp;
     private readonly List<(int Frame,int Tick,float X,float Y,string Kind)> touches=[];
     private long? last;
     private long activeUs;
@@ -61,7 +63,7 @@ public sealed class NativeDiagnostic
     private string? error;
     private int destroyed;
     private (float X,float Y)? touch;
-    public NativeDiagnostic(){session.Pause();}
+    public NativeDiagnostic(Func<long>? clock=null){this.clock=clock??TimestampUs;session.Pause();}
     public static long TimestampUs()=>Stopwatch.GetElapsedTime(0).Ticks/10;
     private static long Micros(long start)=>(long)(Stopwatch.GetElapsedTime(start).TotalMilliseconds*1000);
     public static string SourceSha(Assembly assembly)=>assembly.GetCustomAttributes<AssemblyMetadataAttribute>().SingleOrDefault(a=>a.Key=="SourceSha")?.Value??"unavailable";
@@ -69,11 +71,20 @@ public sealed class NativeDiagnostic
     private NativeStatus Snapshot()=>new(session.Tick,session.Profile,activeUs,session.DebtUs,suspended,completed,error,destroyed);
     public void Resume(string reason)
     {
-        lock(gate){if(!suspended||completed||error is not null)return;suspended=false;last=null;session.Resume();lifecycle.Add(("resume",reason,session.SampleCount,session.Tick,session.DebtUs));}
+        lock(gate){if(!suspended||completed||error is not null)return;suspended=false;last=null;session.Resume();RecordLifecycle("resume",reason);}
     }
     public void Pause(string reason)
     {
-        lock(gate){if(suspended)return;suspended=true;last=null;session.Pause();lifecycle.Add(("pause",reason,session.SampleCount,session.Tick,session.DebtUs));}
+        lock(gate){if(suspended)return;suspended=true;last=null;session.Pause();RecordLifecycle("pause",reason);}
+    }
+    private void RecordLifecycle(string kind,string reason)
+    {
+        eventTimestamp=Math.Max(eventTimestamp,clock());
+        lifecycle.Add((kind,reason,session.SampleCount,session.Tick,session.DebtUs,eventTimestamp));
+    }
+    public void MarkBackground(string reason)
+    {
+        lock(gate){if(suspended&&!completed&&error is null)RecordLifecycle("background",reason);}
     }
     public void Fail(string reason)
     {
@@ -89,7 +100,7 @@ public sealed class NativeDiagnostic
     {
         lock(gate)
         {
-            if(suspended||completed||error is not null)return Snapshot();
+            if(suspended||completed||error is not null||timestampUs<eventTimestamp)return Snapshot();
             try
             {
                 long delta=last.HasValue?timestampUs-last.Value:0;last=timestampUs;
@@ -99,7 +110,7 @@ public sealed class NativeDiagnostic
                 var r=session.AdvanceCalibrated((int)delta,injected,PressureThresholdUs);destroyed=r.Destroyed;
                 long start=Stopwatch.GetTimestamp();var geometry=NativeGeometry.Build(r,width,height,touch);long geometryUs=Micros(start);
                 start=Stopwatch.GetTimestamp();bool submitted=submit(geometry);long submitUs=Micros(start);
-                frames.Add(new(r.Sample.Frame,r.Tick,(int)delta,activeUs,r.Profile,r.DebtUs,injected,delta>PressureThresholdUs,r.DebtUs>=FrameClock.TickUs,delta>16_667,delta>33_333,width,height,geometryUs,submitUs,submitted,geometry.VertexCount));
+                frames.Add(new(r.Sample.Frame,r.Tick,timestampUs,(int)delta,activeUs,r.Profile,r.DebtUs,injected,delta>PressureThresholdUs,r.DebtUs>=FrameClock.TickUs,delta>16_667,delta>33_333,width,height,geometryUs,submitUs,submitted,geometry.VertexCount));
                 if(activeUs>=TargetUs){completed=true;Pause("collection complete");}
             }
             catch(Exception e){Fail(e.GetType().Name+": "+e.Message);}
@@ -119,9 +130,9 @@ public sealed class NativeDiagnostic
                 w.WriteString("workload_csv",session.SamplesCsv());w.WriteString("simulation_lifecycle_csv",session.LifecycleCsv());
                 w.WriteStartArray("native_frames");foreach(var f in frames)
                 {
-                    w.WriteStartObject();w.WriteNumber("frame",f.Frame);w.WriteNumber("tick",f.Tick);w.WriteNumber("interval_us",f.IntervalUs);w.WriteNumber("active_us",f.ActiveUs);w.WriteNumber("profile",f.Profile);w.WriteNumber("debt_us",f.DebtUs);w.WriteBoolean("injected_pressure",f.Injected);w.WriteBoolean("cadence_pressure",f.CadencePressure);w.WriteBoolean("debt_pressure",f.DebtPressure);w.WriteBoolean("absolute_miss_60",f.Miss60);w.WriteBoolean("absolute_miss_30",f.Miss30);w.WriteNumber("width",f.Width);w.WriteNumber("height",f.Height);w.WriteNumber("geometry_us",f.GeometryUs);w.WriteNumber("submit_us",f.SubmitUs);w.WriteBoolean("submitted",f.Submitted);w.WriteNumber("vertices",f.Vertices);w.WriteEndObject();
+                    w.WriteStartObject();w.WriteNumber("frame",f.Frame);w.WriteNumber("tick",f.Tick);w.WriteNumber("timestamp_us",f.TimestampUs);w.WriteNumber("interval_us",f.IntervalUs);w.WriteNumber("active_us",f.ActiveUs);w.WriteNumber("profile",f.Profile);w.WriteNumber("debt_us",f.DebtUs);w.WriteBoolean("injected_pressure",f.Injected);w.WriteBoolean("cadence_pressure",f.CadencePressure);w.WriteBoolean("debt_pressure",f.DebtPressure);w.WriteBoolean("absolute_miss_60",f.Miss60);w.WriteBoolean("absolute_miss_30",f.Miss30);w.WriteNumber("width",f.Width);w.WriteNumber("height",f.Height);w.WriteNumber("geometry_us",f.GeometryUs);w.WriteNumber("submit_us",f.SubmitUs);w.WriteBoolean("submitted",f.Submitted);w.WriteNumber("vertices",f.Vertices);w.WriteEndObject();
                 }w.WriteEndArray();
-                w.WriteStartArray("lifecycle");foreach(var e in lifecycle){w.WriteStartObject();w.WriteString("event",e.Event);w.WriteString("reason",e.Reason);w.WriteNumber("frame",e.Frame);w.WriteNumber("tick",e.Tick);w.WriteNumber("debt_us",e.Debt);w.WriteEndObject();}w.WriteEndArray();
+                w.WriteStartArray("lifecycle");foreach(var e in lifecycle){w.WriteStartObject();w.WriteString("event",e.Event);w.WriteString("reason",e.Reason);w.WriteNumber("frame",e.Frame);w.WriteNumber("tick",e.Tick);w.WriteNumber("debt_us",e.Debt);w.WriteNumber("timestamp_us",e.Timestamp);w.WriteEndObject();}w.WriteEndArray();
                 w.WriteStartArray("touches");foreach(var t in touches){w.WriteStartObject();w.WriteNumber("frame",t.Frame);w.WriteNumber("tick",t.Tick);w.WriteNumber("x",t.X);w.WriteNumber("y",t.Y);w.WriteString("kind",t.Kind);w.WriteEndObject();}w.WriteEndArray();w.WriteEndObject();
             }
             return stream.ToArray();

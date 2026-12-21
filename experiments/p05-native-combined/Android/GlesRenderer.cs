@@ -12,7 +12,6 @@ namespace Aetherion.Experimental.NativeAndroid;
 internal sealed class GlesRenderer(NativeDiagnostic diagnostic,Action<NativeStatus> status):Java.Lang.Object,GLSurfaceView.IRenderer
 {
     private int program,buffer,width,height;
-    private NativeGeometry? previous;
     private long lastUi;
     private bool terminalReported;
     public string Description {get;private set;}="GLES2 (context pending)";
@@ -33,12 +32,8 @@ internal sealed class GlesRenderer(NativeDiagnostic diagnostic,Action<NativeStat
     public void OnDrawFrame(IGL10? gl)
     {
         if(width<=0||height<=0||program==0)return;
-        var before=diagnostic.Status();var now=NativeDiagnostic.TimestampUs();
-        var result=diagnostic.Frame(now,width,height,geometry=>{previous=geometry;return Draw(geometry);});
-        if((before.Completed||before.Paused)&&previous is not null&&result.Error is null)
-        {
-            try{Draw(previous);}catch(Exception ex){diagnostic.Fail("GLES redraw: "+ex.Message);result=diagnostic.Status();}
-        }
+        var now=NativeDiagnostic.TimestampUs();
+        var result=diagnostic.Frame(now,width,height,Draw);
         bool terminal=result.Completed||result.Error is not null;
         if((terminal&&!terminalReported)||(!terminal&&now-lastUi>=1_000_000)){terminalReported=terminal;lastUi=now;status(result);}
     }

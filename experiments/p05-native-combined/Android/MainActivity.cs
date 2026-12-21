@@ -18,6 +18,7 @@ public sealed class MainActivity:Activity
     private GlesRenderer? renderer;
     private TextView? label;
     private byte[]? pendingExport;
+    private bool smokeExported;
     protected override void OnCreate(Bundle? state)
     {
         base.OnCreate(state);Window!.AddFlags(WindowManagerFlags.KeepScreenOn);
@@ -38,15 +39,28 @@ public sealed class MainActivity:Activity
     }
     private void Status(NativeStatus s)=>RunOnUiThread(()=>
     {
+        if(!smokeExported&&s.ActiveUs>=3_000_000&&Intent?.GetBooleanExtra("native-smoke",false)==true)
+        {
+            smokeExported=true;
+            try
+            {
+                var folder=GetExternalFilesDir(null)?.AbsolutePath??throw new IOException("App external files unavailable");
+                var path=Path.Combine(folder,"native-smoke.json");File.WriteAllBytes(path+".tmp",Report());File.Move(path+".tmp",path,true);
+            }
+            catch(Exception ex){diagnostic.Fail("Smoke export: "+ex.Message);}
+        }
+        if(surface is not null&&(s.Completed||s.Error is not null))surface.RenderMode=Rendermode.WhenDirty;
         if(label is not null)label.Text=$"Aetherion P05.9 — GLES2\nTick {s.Tick} · profile {s.Profile}/2 · {s.ActiveUs/1_000_000}/300 s · debt {s.DebtUs} µs\nDestroyed {s.Destroyed} · "+(s.Error is not null?"FAILED: "+s.Error:s.Completed?"COLLECTION COMPLETE — export (not acceptance)":s.Paused?"Paused":"Running");
     });
     protected override void OnPause(){diagnostic.Pause("Android activity onPause");surface?.OnPause();base.OnPause();}
+    protected override void OnStop(){diagnostic.MarkBackground("Android activity onStop");base.OnStop();}
     protected override void OnResume(){base.OnResume();diagnostic.Resume("Android activity onResume");surface?.OnResume();}
+    private byte[] Report()=>diagnostic.Export(NativeDiagnostic.SourceSha(typeof(MainActivity).Assembly),"android",Build.Model??"unknown",Build.VERSION.Release??"unknown",renderer?.Description??"GLES2 unavailable");
     private void Export()
     {
         try
         {
-            pendingExport=diagnostic.Export(NativeDiagnostic.SourceSha(typeof(MainActivity).Assembly),"android",Build.Model??"unknown",Build.VERSION.Release??"unknown",renderer?.Description??"GLES2 unavailable");
+            pendingExport=Report();
             using var intent=new Intent(Intent.ActionCreateDocument);intent.AddCategory(Intent.CategoryOpenable);intent.SetType("application/json");intent.PutExtra(Intent.ExtraTitle,"aetherion-p059-native-android.json");
 #pragma warning disable CS0618
             StartActivityForResult(intent,ExportRequest);
