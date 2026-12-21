@@ -70,14 +70,28 @@ sleep 2
 dump_ui picker-ui
 read -r x y < <(python verify-android-ui.py save "$out")
 timeout 10 adb -s "$device" shell input tap "$x" "$y"
-# A fresh emulator's CREATE_DOCUMENT local destination is normally Downloads.
-# Search only shared local directories, not app-private files.
+# DocumentsUI creates the empty path before delivering the callback. Require a native
+# post-close witness and exact length/hash + complete JSON before leaving the poll.
 file="aetherion-p059-native-android.json"
-deadline=$((SECONDS+30))
+source_sha="$(git rev-parse HEAD)"
+deadline=$((SECONDS+60))
 while ((SECONDS<deadline)); do
-  for dir in Download Documents; do
-    if timeout 10 adb -s "$device" pull "/sdcard/$dir/$file" "$out/ui-export.json" > "$out/ui-export-pull.txt" 2>&1; then break 2; fi
-  done
+  kill -0 "$emu"
+  timeout 10 adb -s "$device" logcat -d -s AETH_NATIVE_EXPORT:I -v raw > "$out/ui-export-witness.txt"
+  if grep -Eq '^FAILED\||^CANCELLED$' "$out/ui-export-witness.txt"; then
+    cat "$out/ui-export-witness.txt"
+    exit 1
+  fi
+  if grep -q '^SAVED|' "$out/ui-export-witness.txt"; then
+    for dir in Download Documents; do
+      rm -f "$out/ui-export-candidate.json"
+      if timeout 10 adb -s "$device" pull "/sdcard/$dir/$file" "$out/ui-export-candidate.json" >> "$out/ui-export-pull.txt" 2>&1 &&
+         python verify-android-export.py "$out/ui-export-candidate.json" "$out/ui-export-witness.txt" "$source_sha"; then
+        mv "$out/ui-export-candidate.json" "$out/ui-export.json"
+        break 2
+      fi
+    done
+  fi
   sleep 1
 done
 test -s "$out/ui-export.json"

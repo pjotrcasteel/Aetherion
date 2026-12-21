@@ -28,6 +28,7 @@ jobs:
           git rev-parse HEAD > evidence/checks/source-sha.txt
           test "$(dotnet --version)" = 10.0.404
           dotnet --info > evidence/checks/dotnet.txt
+          python verify-android-export.py --test 2>&1 | tee evidence/checks/android-export-readiness.txt
           dotnet run --project ../p05-combined/Checks -c Release -- "$PWD/evidence/checks/combined" | tee evidence/checks/combined.log
           dotnet run --project Checks -c Release -- "$PWD/evidence/checks/native" | tee evidence/checks/native.log
       - uses: actions/upload-artifact@v4

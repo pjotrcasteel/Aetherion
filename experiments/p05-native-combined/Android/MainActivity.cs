@@ -1,3 +1,4 @@
+using System.Security.Cryptography;
 using Android.App;
 using Android.Content;
 using Android.Content.PM;
@@ -93,7 +94,7 @@ public sealed class MainActivity:Activity
             StartActivityForResult(intent,ExportRequest);
 #pragma warning restore CS0618
         }
-        catch(Exception ex){if(label is not null)label.Text="Export failed: "+ex.Message;}
+        catch(Exception ex){pendingExport=null;Android.Util.Log.Error("AETH_NATIVE_EXPORT","FAILED|"+ex.GetType().Name);if(label is not null)label.Text="Export failed: "+ex.Message;}
     }
 #pragma warning disable CS0672, CS0618
     protected override void OnActivityResult(int requestCode,Result resultCode,Intent? data)
@@ -102,11 +103,19 @@ public sealed class MainActivity:Activity
         if(requestCode!=ExportRequest)return;
         try
         {
-            if(resultCode!=Result.Ok||data?.Data is null||pendingExport is null)return;
-            using var output=ContentResolver!.OpenOutputStream(data.Data)??throw new IOException("document stream unavailable");output.Write(pendingExport);
+            if(resultCode!=Result.Ok){Android.Util.Log.Info("AETH_NATIVE_EXPORT","CANCELLED");return;}
+            if(data?.Data is null||pendingExport is null)throw new IOException("document or pending report unavailable");
+            var bytes=pendingExport;
+            // DocumentsUI creates an empty file before delivering the result. Witness success only
+            // after writing AND disposing the provider stream, never when the path first appears.
+            using(var output=ContentResolver!.OpenOutputStream(data.Data)??throw new IOException("document stream unavailable"))
+            {
+                output.Write(bytes);
+            }
+            Android.Util.Log.Info("AETH_NATIVE_EXPORT",$"SAVED|{bytes.Length}|{Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant()}");
             Toast.MakeText(this,"Evidence saved locally",ToastLength.Long)?.Show();
         }
-        catch(Exception ex){Toast.MakeText(this,"Export failed: "+ex.Message,ToastLength.Long)?.Show();}
+        catch(Exception ex){Android.Util.Log.Error("AETH_NATIVE_EXPORT","FAILED|"+ex.GetType().Name);Toast.MakeText(this,"Export failed: "+ex.Message,ToastLength.Long)?.Show();}
         finally{pendingExport=null;}
     }
 #pragma warning restore CS0672, CS0618
