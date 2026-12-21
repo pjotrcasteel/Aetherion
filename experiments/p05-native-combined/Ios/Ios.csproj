@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-ios</TargetFramework><OutputType>Exe</OutputType><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>
+    <RuntimeIdentifier Condition="'$(RuntimeIdentifier)'==''">iossimulator-arm64</RuntimeIdentifier><UseCurrentRuntimeIdentifier>false</UseCurrentRuntimeIdentifier><UseDefaultPublishRuntimeIdentifier>false</UseDefaultPublishRuntimeIdentifier>
+    <SupportedOSPlatformVersion>15.0</SupportedOSPlatformVersion><ApplicationId>org.aetherion.nativecombined.ios</ApplicationId><ApplicationTitle>Aetherion native combined</ApplicationTitle><ApplicationVersion>1</ApplicationVersion><ApplicationDisplayVersion>0.1</ApplicationDisplayVersion>
+    <JsonSerializerIsReflectionEnabledByDefault>true</JsonSerializerIsReflectionEnabledByDefault><SourceSha Condition="'$(SourceSha)'==''">unavailable</SourceSha>
+  </PropertyGroup>
+  <ItemGroup><ProjectReference Include="../Simulation/Simulation.csproj" /><AssemblyMetadata Include="SourceSha" Value="$(SourceSha)" /><TrimmerRootAssembly Include="Simulation" /></ItemGroup>
+</Project>
