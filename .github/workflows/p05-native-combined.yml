@@ -95,6 +95,7 @@ jobs:
           bash android-smoke.sh
           python verify-smoke.py evidence/android android "$(git rev-parse HEAD)"
           dotnet run --project Checks -c Release -- --replay-native evidence/android/native-smoke.json "$(git rev-parse HEAD)" | tee evidence/android/replay.txt
+          dotnet run --project Checks -c Release -- --replay-native evidence/android/ui-export.json "$(git rev-parse HEAD)" | tee evidence/android/ui-export-replay.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:

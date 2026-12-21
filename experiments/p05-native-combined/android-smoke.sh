@@ -46,3 +46,38 @@ done
 test -s "$out/native-smoke.json"
 timeout 10 adb -s "$device" exec-out screencap -p > "$out/screenshot.png"
 test -s "$out/screenshot.png"
+# Verify actual status, export control and GLES surface do not intersect system bars.
+# uiautomator needs a quiet interval; the app updates status only every two seconds.
+dump_ui() {
+  local name="$1"
+  local path="/sdcard/aetherion-$name.xml"
+  timeout 10 adb -s "$device" shell rm -f "$path"
+  for attempt in 1 2 3; do
+    if timeout 20 adb -s "$device" shell uiautomator dump "$path" >> "$out/uiautomator.txt" 2>&1 &&
+       timeout 10 adb -s "$device" pull "$path" "$out/$name.xml" >> "$out/uiautomator.txt" 2>&1; then
+      test -s "$out/$name.xml" && return 0
+    fi
+    sleep 1
+  done
+  return 1
+}
+timeout 10 adb -s "$device" shell dumpsys window displays > "$out/display-insets.txt"
+dump_ui app-ui
+timeout 10 adb -s "$device" logcat -d -s AETH_NATIVE_UI:I -v raw > "$out/layout-insets.txt"
+read -r x y < <(python verify-android-ui.py export "$out")
+timeout 10 adb -s "$device" shell input tap "$x" "$y"
+sleep 2
+dump_ui picker-ui
+read -r x y < <(python verify-android-ui.py save "$out")
+timeout 10 adb -s "$device" shell input tap "$x" "$y"
+# A fresh emulator's CREATE_DOCUMENT local destination is normally Downloads.
+# Search only shared local directories, not app-private files.
+file="aetherion-p059-native-android.json"
+deadline=$((SECONDS+30))
+while ((SECONDS<deadline)); do
+  for dir in Download Documents; do
+    if timeout 10 adb -s "$device" pull "/sdcard/$dir/$file" "$out/ui-export.json" > "$out/ui-export-pull.txt" 2>&1; then break 2; fi
+  done
+  sleep 1
+done
+test -s "$out/ui-export.json"
