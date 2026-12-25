@@ -39,4 +39,5 @@ var bad=new NativeDiagnostic(()=>0);bad.Resume("start");bad.Frame(0,320,640,_=>t
 long ct=0;var complete=new NativeDiagnostic(()=>ct);complete.Resume("synthetic completion test");complete.Frame(0,320,640,_=>false);for(int i=1;i<=300;i++){ct=i*1_000_000L;complete.Frame(ct,320,640,_=>false);}
 var final=complete.Status();Check(final.Completed&&final.Paused&&final.DebtUs>0,"collection completion is not pacing success");Check(complete.Frame(400_000_000,320,640,_=>throw new Exception("unexpected render"))==final,"completed collection freezes");
 using(var doc=JsonDocument.Parse(complete.Export(source,"synthetic","test","test","stub")))Check(NativeReplay.Validate(doc.RootElement,source).Completed,"complete synthetic report replay");
+assertions+=ResolutionChecks.Run(Console.Out);
 Console.WriteLine($"{assertions} native diagnostic assertions; synthetic only; PASS ALL");

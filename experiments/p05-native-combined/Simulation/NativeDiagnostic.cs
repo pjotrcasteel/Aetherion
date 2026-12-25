@@ -6,6 +6,8 @@ namespace Aetherion.Experiments.Combined;
 
 public sealed record NativeGeometry(float[] Vertices,int VoxelCount,int OptionalCount)
 {
+    public const float SourcePixelWorldUnits=1f;
+    public const float DiagnosticCameraZoom=8f;
     public int VertexCount=>Vertices.Length/5;
     // Same visible voxel/effect packet as the other diagnostic host; no authority or gameplay in presentation.
     public static NativeGeometry Build(FrameResult report,int width,int height,(float X,float Y)? touch)
@@ -31,7 +33,10 @@ public sealed record NativeGeometry(float[] Vertices,int VoxelCount,int Optional
         {
             var rgb=report.Voxels[i+3]!=0?(0.86f,0.59f,0.38f):report.Voxels[i+2] switch
             {1=>(0.38f,0.46f,0.42f),2=>(0.67f,0.54f,0.35f),3=>(0.73f,0.63f,0.78f),_=>throw new InvalidDataException("invalid material")};
-            Rect(ox+(12+report.Voxels[i]*8)*scale,oy+(144-report.Voxels[i+1]*8)*scale,8*scale,8*scale,rgb.Item1,rgb.Item2,rgb.Item3);
+            float viewScale=SourcePixelWorldUnits*DiagnosticCameraZoom*scale;
+            Rect(ox+(12+report.Voxels[i]*SourcePixelWorldUnits)*DiagnosticCameraZoom*scale,
+                oy+(144-report.Voxels[i+1]*SourcePixelWorldUnits)*DiagnosticCameraZoom*scale,
+                viewScale,viewScale,rgb.Item1,rgb.Item2,rgb.Item3);
         }
         if(touch is { } mark)
         {

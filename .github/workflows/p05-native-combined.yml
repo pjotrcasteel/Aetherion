@@ -126,6 +126,7 @@ jobs:
           python-version: '3.12'
       - run: |
           mkdir -p evidence/ios
+          python -m unittest test_ios_smoke.py
           git rev-parse HEAD > evidence/ios/source-sha.txt
           test "$(uname -m)" = arm64
           export DEVELOPER_DIR=/Applications/Xcode_27.2.app/Contents/Developer
