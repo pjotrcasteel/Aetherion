@@ -74,3 +74,6 @@ P01 retrospective delivered and owner authorized P02. No new product/architectur
 | ID | Observation / evidence | Prevention candidate |
 | --- | --- | --- |
 | L27 | Owner observed in V2 that damaged voxel terrain sometimes became difficult to climb. No reproduction or technical root cause established in this session. | Retain pixel-scale voxels; reproduce representative damaged-terrain traversal scenarios, evaluate movement and navigation against actual occupancy, preserve meaningful obstacles and required reachability. Validate on mobile (V08.46). |
+
+
+- 2026-12-20: Target-platform alignment is mandatory before implementation. P05.9 browser measurements and calibration gave portability/replay evidence, not native graphics performance; optimizing the convenient browser host was a diversion from approved native iOS/Android targets. Preserve useful evidence, stop browser optimization and reuse P05.2d. Unavailable native tooling must never silently redefine acceptance.

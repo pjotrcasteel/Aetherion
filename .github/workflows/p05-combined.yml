@@ -1,0 +1,62 @@
+name: P05 Combined performance feasibility
+on:
+  pull_request:
+    paths:
+      - 'experiments/p05-combined/**'
+      - '.github/workflows/p05-combined.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  combined:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+        working-directory: experiments/p05-combined
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.404'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate headless combined diagnostic
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          git rev-parse HEAD > evidence/source-sha.txt
+          dotnet --info > evidence/dotnet-info.txt
+          uname -a > evidence/os.txt
+          dotnet run --project Checks -c Release -- evidence | tee evidence/checks.txt
+          grep -Fx 'PASS ALL' evidence/checks.txt
+          node browser-lifecycle-test.mjs | tee evidence/browser-lifecycle-unit.txt
+          dotnet run --project Checks -c Release -- --replay evidence/calibrated-synthetic.json aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa | tee evidence/calibration-replay-unit.txt
+      - name: Publish interpreted C# browser diagnostic
+        run: |
+          set -euo pipefail
+          dotnet publish Browser -c Release -o site-build
+          cp evidence/source-sha.txt site-build/wwwroot/source-sha.txt
+      - name: Actual desktop Chromium smoke (not physical device)
+        run: |
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium
+          python browser-smoke.py site-build/wwwroot evidence
+          dotnet run --project Checks -c Release -- --replay evidence/desktop-browser-export.json "$(cat evidence/source-sha.txt)" | tee evidence/browser-replay.txt
+          grep -F "PASS replay:" evidence/browser-replay.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p05-combined-evidence
+          path: experiments/p05-combined/evidence/
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p05-combined-browser-diagnostic
+          path: experiments/p05-combined/site-build/wwwroot/
+          if-no-files-found: error

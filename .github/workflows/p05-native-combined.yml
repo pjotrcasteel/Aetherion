@@ -1,0 +1,159 @@
+name: P05 native combined
+on:
+  pull_request:
+    paths:
+      - 'experiments/p05-native-combined/**'
+      - '.github/workflows/p05-native-combined.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+        working-directory: experiments/p05-native-combined
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.404'
+      - run: |
+          mkdir -p evidence/checks
+          git rev-parse HEAD > evidence/checks/source-sha.txt
+          test "$(dotnet --version)" = 10.0.404
+          dotnet --info > evidence/checks/dotnet.txt
+          python verify-android-export.py --test 2>&1 | tee evidence/checks/android-export-readiness.txt
+          dotnet run --project ../p05-combined/Checks -c Release -- "$PWD/evidence/checks/combined" | tee evidence/checks/combined.log
+          dotnet run --project Checks -c Release -- "$PWD/evidence/checks/native" | tee evidence/checks/native.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p05-native-combined-shared-checks
+          path: experiments/p05-native-combined/evidence/checks
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        shell: bash
+        working-directory: experiments/p05-native-combined
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Isolate SDK and workload installation
+        run: |
+          echo "DOTNET_INSTALL_DIR=$RUNNER_TEMP/aetherion-native-dotnet" >> "$GITHUB_ENV"
+          echo "DOTNET_ROOT=$RUNNER_TEMP/aetherion-native-dotnet" >> "$GITHUB_ENV"
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.404'
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: |
+          mkdir -p evidence/android
+          git rev-parse HEAD > evidence/android/source-sha.txt
+          test "$(command -v dotnet)" = "$DOTNET_INSTALL_DIR/dotnet"
+          test "$(dotnet --version)" = 10.0.404
+          dotnet --list-sdks | tee evidence/android/sdks.txt
+          test "$(wc -l < evidence/android/sdks.txt | tr -d '[:space:]')" = 1
+          dotnet --info > evidence/android/dotnet.txt
+          java -version 2> evidence/android/java.txt
+          dotnet workload install android --skip-manifest-update
+          dotnet workload list > evidence/android/workloads.txt
+          dotnet build Android -t:InstallAndroidDependencies -f net10.0-android -p:AndroidSdkDirectory="$ANDROID_HOME" -p:JavaSdkDirectory="$JAVA_HOME" -p:AcceptAndroidSDKLicenses=true
+          dotnet build Android/Android.csproj -c Release -f net10.0-android -t:SignAndroidPackage -p:SourceSha="$(git rev-parse HEAD)" -p:AndroidSdkDirectory="$ANDROID_HOME" -p:JavaSdkDirectory="$JAVA_HOME" | tee evidence/android/build.log
+          apk="$(find Android/bin -name '*-Signed.apk' -type f -print -quit)"
+          test -s "$apk"
+          cp "$apk" evidence/android/aetherion-native-combined-signed.apk
+          sha256sum evidence/android/aetherion-native-combined-signed.apk > evidence/android/apk-sha256.txt
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose --print-certs "$apk" > evidence/android/apk-signature.txt
+          python - "$apk" <<'PY'
+          import sys,zipfile
+          with zipfile.ZipFile(sys.argv[1]) as z:
+              for abi in ('x86_64','arm64-v8a'):
+                  assert any(n.startswith('lib/'+abi+'/') and n.endswith('.so') for n in z.namelist()),abi
+          PY
+      - name: Enable emulator
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libpulse0 libglu1-mesa libgl1 libegl1 libnss3 libx11-6 libx11-xcb1 libxcb1 libxcursor1 libxcomposite1 libxi6 libxtst6 libasound2t64 libxkbfile1 libxdamage1
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Execute Android emulator
+        timeout-minutes: 16
+        run: |
+          bash android-smoke.sh
+          python verify-smoke.py evidence/android android "$(git rev-parse HEAD)"
+          dotnet run --project Checks -c Release -- --replay-native evidence/android/native-smoke.json "$(git rev-parse HEAD)" | tee evidence/android/replay.txt
+          dotnet run --project Checks -c Release -- --replay-native evidence/android/ui-export.json "$(git rev-parse HEAD)" | tee evidence/android/ui-export-replay.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p05-native-combined-android
+          path: experiments/p05-native-combined/evidence/android
+  ios:
+    runs-on: xcode-27
+    timeout-minutes: 35
+    defaults:
+      run:
+        shell: bash
+        working-directory: experiments/p05-native-combined
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Isolate SDK and workload installation
+        run: |
+          echo "DOTNET_INSTALL_DIR=$RUNNER_TEMP/aetherion-native-dotnet" >> "$GITHUB_ENV"
+          echo "DOTNET_ROOT=$RUNNER_TEMP/aetherion-native-dotnet" >> "$GITHUB_ENV"
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.404'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          mkdir -p evidence/ios
+          python -m unittest test_ios_smoke.py
+          git rev-parse HEAD > evidence/ios/source-sha.txt
+          test "$(uname -m)" = arm64
+          export DEVELOPER_DIR=/Applications/Xcode_27.2.app/Contents/Developer
+          test -d "$DEVELOPER_DIR"
+          echo "DEVELOPER_DIR=$DEVELOPER_DIR" >> "$GITHUB_ENV"
+          xcodebuild -version | tee evidence/ios/xcode.txt
+          grep -Fx 'Xcode 27.2' evidence/ios/xcode.txt
+          test "$(command -v dotnet)" = "$DOTNET_INSTALL_DIR/dotnet"
+          test "$(dotnet --version)" = 10.0.404
+          dotnet --list-sdks | tee evidence/ios/sdks.txt
+          test "$(wc -l < evidence/ios/sdks.txt | tr -d '[:space:]')" = 1
+          dotnet --info > evidence/ios/dotnet.txt
+          dotnet workload install ios --version 10.0.404
+          dotnet workload list > evidence/ios/workloads.txt
+          dotnet build Ios/Ios.csproj -c Release -r iossimulator-arm64 -p:SourceSha="$(git rev-parse HEAD)" | tee evidence/ios/build.log
+          app="$(find Ios/bin/Release -maxdepth 4 -type d -name '*.app' -print -quit)"
+          test -d "$app"
+          ditto -c -k --keepParent "$app" evidence/ios/aetherion-native-combined-simulator.zip
+          shasum -a 256 evidence/ios/aetherion-native-combined-simulator.zip > evidence/ios/app-sha256.txt
+      - name: Execute iOS simulator
+        timeout-minutes: 18
+        run: |
+          python ios-smoke.py
+          python verify-smoke.py evidence/ios ios "$(git rev-parse HEAD)"
+          dotnet run --project Checks -c Release -- --replay-native evidence/ios/native-smoke.json "$(git rev-parse HEAD)" | tee evidence/ios/replay.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p05-native-combined-ios-simulator
+          path: experiments/p05-native-combined/evidence/ios

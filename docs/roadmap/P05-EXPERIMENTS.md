@@ -18,7 +18,7 @@ C# engine implementation; World Kernel-only inter-engine coordination; singular 
 | P05.6 Physical simulation | Representative destruction, collapse, traversal, fluid and environmental interactions with bounded costs; no scope expansion. |
 | P05.7 Creature intelligence | Natural behavior and relevance-based workload control, correctness and measured overhead. |
 | P05.8 Persistence | Coherent checkpoints, interrupted writes, repeatable reward settlement, retention and restore costs. |
-| P05.9 Combined performance | Sustained representative combined workloads, actual mobile measurements, adaptive performance and repeatable evidence. |
+| P05.9 Combined performance | Sustained representative combined workloads on native iOS and Android, physical-device measurements, adaptive presentation performance, lifecycle and repeatable evidence. Browser evidence is secondary.  |
 
 Sequence and groupings may change with evidence and explicit owner review. Earlier prototypes do not establish later feasibility.
 
@@ -38,3 +38,8 @@ See [runtime and rendering proposal](P05-RUNTIME-RENDERING-PROPOSAL.md). This re
 
 
 P05.2 bounded rendering feasibility accepted; see [comparative assessment](P05-RUNTIME-RENDERING-PROPOSAL.md#p052e--comparative-assessment-2026-12-12). P05.3 authorized, issue #299; first slice typed routing/batching; remaining experiments and P05 exit separately gated. Physical-device validation and iOS automated touch/suspend deferred to P05.9 with owner approval.
+
+
+### Native-first scope gate (owner reaffirmed 2026-12-20)
+
+Native-first product direction is binding: native iOS and Android are the intended application platforms. Browser execution is secondary preview/testing. Preserve existing browser functionality and evidence; do not extend Safari, Blazor or browser-specific presentation optimization for native acceptance. Required physical native-device performance and lifecycle evidence cannot be replaced with headless, browser, emulator or simulator measurements. This is not final technology selection. Before each experiment reconcile proposed work and evidence against the approved native product direction. P05.9 reuses P05.2d Metal/Android candidates with the shared combined C# workload.

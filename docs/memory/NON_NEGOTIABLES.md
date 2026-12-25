@@ -16,4 +16,6 @@
 
 13. Performance is a cross-cutting architectural priority from the outset. Consider all useful optimization techniques; retain measured improvements within approved correctness, state ownership, simulation/presentation, pixel-scale voxel and preparation constraints. No optimization may silently change accepted gameplay or bypass an architectural boundary. See [ADR-0013](../architecture/decisions/ADR-0013-performance-first.md).
 
+14. Native-first product direction is binding: native iOS and Android are the intended application platforms. Browser execution is secondary preview/testing. Preserve existing browser functionality and evidence; do not extend Safari, Blazor or browser-specific presentation optimization for native acceptance. Required physical native-device performance and lifecycle evidence cannot be replaced with headless, browser, emulator or simulator measurements. This is not final technology selection. Verify alignment before every milestone.
+
 If a conflict arises, record it and resolve it with the owner before changing the affected boundary. These requirements may not be silently weakened by an AI.

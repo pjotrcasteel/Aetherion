@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net10.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../p05-generation/Generation.cs" Link="Prior/Generation.cs" />
+    <Compile Include="../../p05-physics/Structure.cs" Link="Prior/Structure.cs" />
+    <Compile Include="../../p05-physics/Processes.cs" Link="Prior/Processes.cs" />
+    <Compile Include="../../p05-intelligence/Intelligence.cs" Link="Prior/Intelligence.cs" />
+    <Compile Include="../../p05-persistence/Model.cs" Link="Prior/Model.cs" />
+    <Compile Include="../../p05-persistence/Codec.cs" Link="Prior/Codec.cs" />
+    <Compile Include="../../p05-kernel/Router/BoundedScheduler.cs" Link="Prior/BoundedScheduler.cs" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-android</TargetFramework><OutputType>Exe</OutputType><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>
+    <ApplicationId>org.aetherion.nativecombined</ApplicationId><ApplicationTitle>Aetherion native combined</ApplicationTitle><ApplicationVersion>1</ApplicationVersion><ApplicationDisplayVersion>0.1</ApplicationDisplayVersion>
+    <SupportedOSPlatformVersion>24</SupportedOSPlatformVersion><RuntimeIdentifiers>android-x64;android-arm64</RuntimeIdentifiers>
+    <UseCurrentRuntimeIdentifier>false</UseCurrentRuntimeIdentifier><UseDefaultPublishRuntimeIdentifier>false</UseDefaultPublishRuntimeIdentifier>
+    <AndroidPackageFormats>apk</AndroidPackageFormats><AndroidKeyStore>false</AndroidKeyStore><JsonSerializerIsReflectionEnabledByDefault>true</JsonSerializerIsReflectionEnabledByDefault>
+    <SourceSha Condition="'$(SourceSha)'==''">unavailable</SourceSha>
+  </PropertyGroup>
+  <ItemGroup><ProjectReference Include="../Simulation/Simulation.csproj" /><AssemblyMetadata Include="SourceSha" Value="$(SourceSha)" /><TrimmerRootAssembly Include="Simulation" RootMode="All" /></ItemGroup>
+</Project>
