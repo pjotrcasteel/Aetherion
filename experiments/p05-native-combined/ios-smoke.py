@@ -5,6 +5,19 @@ def run(*args, timeout=30):
     return subprocess.check_output(args, text=True, stderr=subprocess.STDOUT, timeout=timeout)
 def sim(*args, timeout=30):
     return run("xcrun","simctl",*args,timeout=timeout)
+def app_container(udid, bundle, query=sim, sleep=time.sleep):
+    # Retry transient CoreSimulator timeouts, not definitive command errors.
+    for attempt in range(3):
+        try:
+            value = query("get_app_container", udid, bundle, "data", timeout=30).strip()
+            if not value or not pathlib.Path(value).is_absolute():
+                raise RuntimeError("Invalid simulator data container: " + repr(value))
+            return pathlib.Path(value)
+        except subprocess.TimeoutExpired:
+            if attempt == 2:
+                raise
+            print(f"Simulator container lookup timed out; retry {attempt + 1}/2", flush=True)
+            sleep(2)
 app,=list(pathlib.Path("Ios/bin/Release").glob("*/iossimulator-arm64/*.app"))
 info=plistlib.loads((app/"Info.plist").read_bytes())
 bundle=info["CFBundleIdentifier"]
@@ -24,7 +37,7 @@ try:
     (out/"boot.txt").write_text(sim("boot",udid,timeout=90))
     (out/"bootstatus.txt").write_text(sim("bootstatus",udid,"-b",timeout=300))
     (out/"install.txt").write_text(sim("install",udid,str(app),timeout=300))
-    data=pathlib.Path(sim("get_app_container",udid,bundle,"data").strip())
+    data=app_container(udid,bundle)
     (out/"launch.txt").write_text(sim("launch",udid,bundle,"--native-smoke",timeout=90))
     result=data/"Documents"/"native-smoke.json"
     deadline=time.monotonic()+120
